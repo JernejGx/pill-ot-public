@@ -40,7 +40,7 @@ import llm_provider as LP  # noqa: E402
 
 _BEAT_EVERY_S = 10.0
 
-ENGINE_VERSION = "8.20.2"
+ENGINE_VERSION: str = "8.20.2"   # the release this build was made from
 
 # What app.py reads from the engine module. The real values come from the corpus.
 R = SimpleNamespace(

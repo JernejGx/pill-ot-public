@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main() -> int:
     checks = []
     engine = (ROOT / "webapp" / "backend" / "engine.py").read_text(encoding="utf-8")
-    ev = re.search(r'^ENGINE_VERSION = "([^"]+)"', engine, re.M)
+    ev = re.search(r'^ENGINE_VERSION(?:: str)? = "([^"]+)"', engine, re.M)
     fv = json.loads((ROOT / "webapp" / "frontend" / "package.json").read_text(encoding="utf-8"))["version"]
     notes = (ROOT / "RELEASES.md").read_text(encoding="utf-8")
     heads = re.findall(r"^## (\d+\.\d+\.\d+) — ", notes, re.M)
