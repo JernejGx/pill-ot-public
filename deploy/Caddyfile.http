@@ -1,0 +1,20 @@
+# Stage-3 config: serve the app over plain HTTP on port 80 so we can test by IP
+# BEFORE the domain + HTTPS are wired. Swap to Caddyfile.https once DNS is set.
+:80 {
+	encode gzip
+	root * /opt/pillot/app/webapp/frontend/dist
+
+	# API endpoints -> uvicorn (flush_interval -1 keeps SSE streaming unbuffered)
+	@api path /chat /config /health /stats /document /document_clear
+	handle @api {
+		reverse_proxy 127.0.0.1:8000 {
+			flush_interval -1
+		}
+	}
+
+	# everything else -> the SPA
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}

@@ -1,0 +1,21 @@
+[Unit]
+Description=Pill-ot Stats (FastAPI/uvicorn) — stats.pill-ot.com
+After=network.target
+
+# Pill-ot Stats v0.1 (owner's plan 2026-11-07, S3): its own service and port on the same
+# server, same bundle and Python as Knows (/opt/pillot/app, /opt/pillot/venv). It serves the
+# built page and the API; Caddy proxies stats.pill-ot.com to it. No secrets: the optional
+# settings file holds the Cloudflare Access team and AUD (access.py) and the daily limit.
+[Service]
+Type=simple
+User=pillot
+Group=pillot
+Environment=HOME=/opt/pillot
+EnvironmentFile=-/etc/pillot/stats.env
+WorkingDirectory=/opt/pillot/app/webapp/stats/backend
+ExecStart=/opt/pillot/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8792
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

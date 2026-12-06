@@ -1,0 +1,7 @@
+# core.autocrlf=true rewrites checked-out files to CRLF, which breaks any file that is
+# executed by a Unix shell: `set -euo pipefail\r` fails with "invalid option name", and
+# the server runs these verbatim. Force LF for anything that will be interpreted by bash,
+# on this machine and on the server alike.
+*.sh text eol=lf
+Caddyfile* text eol=lf
+*.service text eol=lf

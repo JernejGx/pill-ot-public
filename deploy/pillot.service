@@ -1,0 +1,19 @@
+[Unit]
+Description=Pill-ot backend (FastAPI/uvicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=pillot
+Group=pillot
+Environment=HOME=/opt/pillot
+EnvironmentFile=/etc/pillot/pillot.env
+WorkingDirectory=/opt/pillot/app/webapp/backend
+ExecStart=/opt/pillot/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+# first boot downloads the embedding + reranker models (~600 MB) before it serves
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

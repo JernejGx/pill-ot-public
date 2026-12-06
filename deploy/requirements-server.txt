@@ -1,0 +1,25 @@
+# Pinned to match the environment the ChromaDB store was built with (local mewpdf env,
+# Python 3.10). torch, sentence-transformers, transformers and rank-bm25 left in 8.5.0
+# (2026-11-13): nothing imports them since Pill-ot 7 was retired (8.2.3); search embeds
+# questions through the OpenAI and Voyage APIs. tokenizers stays: chromadb needs it.
+anthropic==0.46.0
+openai==1.109.1
+chromadb==1.5.7
+tokenizers==0.22.2
+RapidFuzz==3.13.0
+einops==0.8.2
+numpy==1.24.4
+scipy==1.15.2
+fastapi==0.139.0
+uvicorn[standard]==0.44.0
+# Pill-ot Stats (2026-11-07): Excel uploads (intake.py) and the Cloudflare Access token
+# check (access.py). Not yet installed on the server: `uv pip install` them at the first
+# Stats deploy (MAINTENANCE.md "Pill-ot Stats").
+openpyxl==3.1.5
+cryptography==44.0.2
+# Attached documents (8.18.0, pillot/documents.py): PDF text for the quote check, Word as Markdown,
+# long PDFs split in parts. NOT on the server until the 8.18.0 deploy: `uv pip install` them then.
+pdfplumber==0.11.6
+pdfminer.six==20250327
+markitdown[docx]==0.1.9
+pypdf==5.4.0

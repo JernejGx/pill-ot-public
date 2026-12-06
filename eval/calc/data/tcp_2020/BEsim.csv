@@ -1,0 +1,13 @@
+# Park G, Kim H, Bae KS. Bioequivalence data analysis. Transl Clin Pharmacol 2020;28(4):175-180, Figure 1
+# (simulated 2x2, subjects 3 and 6 dropped out after period 1). Transcribed 2026-11-05.
+Subject,Group,Period,Treatment,Cmax
+1,TR,1,T,269.3
+1,TR,2,R,410.4
+2,TR,1,T,120.2
+2,TR,2,R,137.3
+3,TR,1,T,105.2
+4,RT,1,R,90.9
+4,RT,2,T,68.9
+5,RT,1,R,228.3
+5,RT,2,T,301.5
+6,RT,1,R,105.3

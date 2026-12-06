@@ -1,0 +1,90 @@
+# Stage-4 config: HTTPS via a Cloudflare Origin Certificate (15-year cert, no renewal
+# headaches, works behind Cloudflare's proxy with SSL mode "Full (strict)").
+# Generate the cert in Cloudflare: SSL/TLS -> Origin Server -> Create Certificate,
+# then paste the two blocks into /etc/caddy/origin.crt and /etc/caddy/origin.key.
+pill-ot.com, www.pill-ot.com {
+	encode gzip
+	tls /etc/caddy/origin.crt /etc/caddy/origin.key
+	root * /opt/pillot/app/webapp/frontend/dist
+
+
+	# The private corpus viewer (/corpus) was removed on 2026-10-24: the working corpus
+	# is not served publicly. Build it locally and open the file instead (MAINTENANCE.md).
+
+	# ---- corpus payload -------------------------------------------------------
+	# 13 MB of JSON, 2.6 MB gzipped, fetched once by every visitor to fill the search
+	# and lists rail. It has no Cache-Control of its own, so Caddy's file_server leaves
+	# the browser to guess (heuristic caching off last-modified) — which is why a repeat
+	# visitor saw it instantly and a first-time one sat on "Loading the corpus…".
+	#
+	# WAS max-age=86400, on the reasoning that the corpus changes a few times a year and
+	# a stale day costs nothing. It cost a day: the 2026-08-24 rebuild took the corpus to
+	# 2,450 and every returning visitor kept serving themselves the 2,426 payload out of
+	# cache, unreachable by any number of refreshes. A corpus release is exactly when
+	# people look, so it is exactly when staleness is least affordable.
+	#
+	# no-cache does NOT mean "do not cache" — it means "revalidate before use". The
+	# browser keeps the file and sends If-None-Match; unchanged, Caddy answers 304 with no
+	# body, which is one small round trip rather than 2.6 MB. Repeat visits stay fast and
+	# a rebuild is picked up immediately.
+	#
+	# This alone does NOT make Cloudflare cache it — .json is not in Cloudflare's default
+	# cacheable extension list, so it stays cf-cache-status: DYNAMIC and every visitor
+	# still pulls it from this box. That needs a Cache Rule in the dashboard; see
+	# MAINTENANCE.md "Corpus payload is slow to load".
+	@corpus_data path /corpus_data.json
+	handle @corpus_data {
+		header Cache-Control "no-cache"
+		file_server
+	}
+
+	# /document, /document_clear: an attached document (8.18.0), up to 32 MB as base64 JSON
+	@api path /chat /config /health /stats /document /document_clear
+	handle @api {
+		reverse_proxy 127.0.0.1:8000 {
+			flush_interval -1
+		}
+	}
+
+	# ---- hashed assets: cache hard ---------------------------------------------
+	# Vite content-hashes every filename (index-Bg5JAw62.js), so a changed file is a
+	# changed URL and the old one is never wanted again. Safe to cache for a year.
+	#
+	# THE BROWSER WILL NOT SEE A YEAR. Cloudflare rewrites this to its Browser Cache TTL,
+	# 4 hours by default, so `curl -I` against the live site reports max-age=14400 and not
+	# what is written here. Harmless - a hashed filename cannot go stale, so a shorter TTL
+	# only costs a revalidation. It respects the no-cache below, which is the one that
+	# matters. To make the year real: Cloudflare -> Caching -> Browser Cache TTL ->
+	# "Respect Existing Headers".
+	@assets path /assets/*
+	handle @assets {
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# ---- everything else, index.html above all ---------------------------------
+	# index.html is the POINTER to those hashed filenames, so it is the one file that
+	# must never be held: a cached copy names last release's bundle and the browser never
+	# asks for the new one. That is what made the 6.2 frontend take several manual
+	# refreshes to appear — and what would have shown testers a fixed bug as still broken.
+	handle {
+		header Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+# ---- Pill-ot Stats (owner's plan 2026-11-07, S1-S3) ---------------------------------------
+# stats.pill-ot.com, behind Cloudflare Access (any email, one-time code). The Stats service
+# (deploy/pillot-stats.service, 127.0.0.1:8792) serves both the page and /api, so everything
+# is proxied. The origin certificate must cover stats.pill-ot.com (a "*.pill-ot.com" origin
+# certificate does; see MAINTENANCE.md "Pill-ot Stats"). No `log` directive: Caddy keeps no
+# access log here, and the app logs routes only.
+stats.pill-ot.com {
+	encode gzip
+	tls /etc/caddy/origin.crt /etc/caddy/origin.key
+	request_body {
+		max_size 8MB
+	}
+	reverse_proxy 127.0.0.1:8792
+}

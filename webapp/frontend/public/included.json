@@ -1,0 +1,4113 @@
+{
+ "built": "2026-12-01T18:51:12",
+ "psgs": {
+  "n": 2465,
+  "fda_release": "2026-11-19",
+  "missing": [
+   "013790",
+   "019716",
+   "021844",
+   "050813"
+  ],
+  "index_url": "https://www.accessdata.fda.gov/scripts/cder/psg/index.cfm"
+ },
+ "guidances": [
+  {
+   "id": "G71304",
+   "title": "180-Day Exclusivity When Multiple ANDAs Are Submitted on the Same Day",
+   "status": "Final",
+   "date": "2003-07-01",
+   "url": "https://www.fda.gov/media/71304/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/180-day-exclusivity-when-multiple-andas-are-submitted-same-day"
+  },
+  {
+   "id": "G72414",
+   "title": "180-Day Generic Drug Exclusivity Under the Hatch-Waxman Amendments to the Federal Food, Drug, and Cosmetic Act",
+   "status": "Final",
+   "date": "1998-06-01",
+   "url": "https://www.fda.gov/media/72414/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/180-day-generic-drug-exclusivity-under-hatch-waxman-amendments-federal-food-drug-and-cosmetic-act"
+  },
+  {
+   "id": "G102638",
+   "title": "2016 Medical Gas Container-Closure Rule Questions and Answers Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2017-01-17",
+   "url": "https://www.fda.gov/media/102638/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/2016-medical-gas-container-closure-rule-questions-and-answers-guidance-industry"
+  },
+  {
+   "id": "G93971",
+   "title": "Acceptability of Draft Labeling to Support Abbreviated New Drug Application Approval; Guidance for Industry",
+   "status": "Draft",
+   "date": "2015-10-07",
+   "url": "https://www.fda.gov/media/93971/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/acceptability-draft-labeling-support-abbreviated-new-drug-application-approval-guidance-industry"
+  },
+  {
+   "id": "G71152",
+   "title": "Acne Vulgaris: Establishing Effectiveness of Drugs Intended for Treatment",
+   "status": "Final",
+   "date": "2018-05-22",
+   "url": "https://www.fda.gov/media/71152/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/acne-vulgaris-establishing-effectiveness-drugs-intended-treatment"
+  },
+  {
+   "id": "G78495",
+   "title": "Adaptive Design Clinical Trials for Drugs and Biologics Guidance for Industry",
+   "status": "Final",
+   "date": "2019-12-02",
+   "url": "https://www.fda.gov/media/78495/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/adaptive-design-clinical-trials-drugs-and-biologics-guidance-industry"
+  },
+  {
+   "id": "G174651",
+   "title": "Advanced Manufacturing Technologies Designation Program",
+   "status": "Final",
+   "date": "2024-12-31",
+   "url": "https://www.fda.gov/media/174651/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/advanced-manufacturing-technologies-designation-program"
+  },
+  {
+   "id": "G95444",
+   "title": "Advancement of Emerging Technology Applications for Pharmaceutical Innovation and Modernization Guidance for Industry",
+   "status": "Final",
+   "date": "2017-09-29",
+   "url": "https://www.fda.gov/media/95444/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/advancement-emerging-technology-applications-pharmaceutical-innovation-and-modernization-guidance"
+  },
+  {
+   "id": "G72139",
+   "title": "Adverse Reactions Section of Labeling for Human Prescription Drug and Biological Products — Content and Format",
+   "status": "Final",
+   "date": "2006-01-24",
+   "url": "https://www.fda.gov/media/72139/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/adverse-reactions-section-labeling-human-prescription-drug-and-biological-products-content-and"
+  },
+  {
+   "id": "G71158",
+   "title": "Allergic Rhinitis: Developing Drug Products for Treatment Guidance for Industry",
+   "status": "Final",
+   "date": "2018-09-06",
+   "url": "https://www.fda.gov/media/71158/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/allergic-rhinitis-developing-drug-products-treatment-guidance-industry"
+  },
+  {
+   "id": "G88138",
+   "title": "Allowable Excess Volume and Labeled Vial Fill Size in Injectable Drug and Biological Products",
+   "status": "Final",
+   "date": "2015-06-25",
+   "url": "https://www.fda.gov/media/88138/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/allowable-excess-volume-and-labeled-vial-fill-size-injectable-drug-and-biological-products"
+  },
+  {
+   "id": "G71321",
+   "title": "Alternate Source of the Active Pharmaceutical Ingredient in Pending ANDAs: Guidance for Industry",
+   "status": "Final",
+   "date": "2000-12-01",
+   "url": "https://www.fda.gov/media/71321/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/alternate-source-active-pharmaceutical-ingredient-pending-andas"
+  },
+  {
+   "id": "G172290",
+   "title": "Alternative Tools: Assessing Drug Manufacturing Facilities Identified in Pending Applications",
+   "status": "Final",
+   "date": "2025-09-11",
+   "url": "https://www.fda.gov/media/172290/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/alternative-tools-assessing-drug-manufacturing-facilities-identified-pending-applications"
+  },
+  {
+   "id": "G87801",
+   "title": "Analytical Procedures and Methods Validation for Drugs and Biologics",
+   "status": "Final",
+   "date": "2015-07-27",
+   "url": "https://www.fda.gov/media/87801/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/analytical-procedures-and-methods-validation-drugs-and-biologics"
+  },
+  {
+   "id": "G107637",
+   "title": "ANDA Submissions - Refuse-to-Receive Standards: Questions and Answers Guidance for Industry",
+   "status": "Draft",
+   "date": "2017-10-03",
+   "url": "https://www.fda.gov/media/107637/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/anda-submissions-refuse-receive-standards-questions-and-answers-guidance-industry"
+  },
+  {
+   "id": "G86660",
+   "title": "ANDA Submissions -- Refuse-to-Receive Standards Rev.2",
+   "status": "Final",
+   "date": "2016-12-28",
+   "url": "https://www.fda.gov/media/86660/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/anda-submissions-refuse-receive-standards-rev2"
+  },
+  {
+   "id": "G89258",
+   "title": "ANDA Submissions | Amendments to Abbreviated New Drug Applications Under GDUFA: Guidance for Industry",
+   "status": "Final",
+   "date": "2024-09-11",
+   "url": "https://www.fda.gov/media/89258/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/anda-submissions-amendments-abbreviated-new-drug-applications-under-gdufa"
+  },
+  {
+   "id": "G119718",
+   "title": "ANDA Submissions – Amendments and Requests for Final Approval to Tentatively Approved ANDAs: Guidance for Industry",
+   "status": "Final",
+   "date": "2025-12-16",
+   "url": "https://www.fda.gov/media/119718/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/anda-submissions-amendments-and-requests-final-approval-tentatively-approved-andas"
+  },
+  {
+   "id": "G89263",
+   "title": "ANDA Submissions – Prior Approval Supplements Under GDUFA: Guidance for Industry",
+   "status": "Final",
+   "date": "2022-10-14",
+   "url": "https://www.fda.gov/media/89263/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/anda-submissions-prior-approval-supplements-under-gdufa"
+  },
+  {
+   "id": "G128127",
+   "title": "ANDA Submissions — Content and Format of Abbreviated New Drug Applications: Guidance for Industry",
+   "status": "Final",
+   "date": "2019-06-20",
+   "url": "https://www.fda.gov/media/128127/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/anda-submissions-content-and-format-abbreviated-new-drug-applications"
+  },
+  {
+   "id": "G89932",
+   "title": "ANDA Submissions — Refuse to Receive for Lack of Justification of Impurity Limits: Guidance for Industry",
+   "status": "Final",
+   "date": "2016-09-14",
+   "url": "https://www.fda.gov/media/89932/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/anda-submissions-refuse-receive-lack-justification-impurity-limits"
+  },
+  {
+   "id": "G71351",
+   "title": "ANDAs: Impurities in Drug Products: Guidance for Industry",
+   "status": "Final",
+   "date": "2010-11-29",
+   "url": "https://www.fda.gov/media/71351/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/andas-impurities-drug-products"
+  },
+  {
+   "id": "G183885",
+   "title": "ANDAs: Impurities in Drug Substances: Guidance for Industry",
+   "status": "Final",
+   "date": "2009-07-15",
+   "url": "https://www.fda.gov/media/183885/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/andas-impurities-drug-substances"
+  },
+  {
+   "id": "G187029",
+   "title": "ANDAs: Pre-Submission Facility Correspondence Related to Prioritized Generic Drug Submissions",
+   "status": "Final",
+   "date": "2025-06-16",
+   "url": "https://www.fda.gov/media/187029/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/andas-pre-submission-facility-correspondence-related-prioritized-generic-drug-submissions"
+  },
+  {
+   "id": "G84437",
+   "title": "ANDAs: Stability Testing of Drug Substances and Products",
+   "status": "Final",
+   "date": "2013-06-20",
+   "url": "https://www.fda.gov/media/84437/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/andas-stability-testing-drug-substances-and-products"
+  },
+  {
+   "id": "G87051",
+   "title": "ANDAs: Stability Testing of Drug Substances and Products, Questions and Answers",
+   "status": "Final",
+   "date": "2014-05-15",
+   "url": "https://www.fda.gov/media/87051/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/andas-stability-testing-drug-substances-and-products-questions-and-answers"
+  },
+  {
+   "id": "G71375",
+   "title": "ANDAs:Pharmaceutical Solid Polymorphism: Chemistry, Manufacturing, and Controls Information: Guidance for Industry",
+   "status": "Final",
+   "date": "2007-07-09",
+   "url": "https://www.fda.gov/media/71375/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/andaspharmaceutical-solid-polymorphism-chemistry-manufacturing-and-controls-information"
+  },
+  {
+   "id": "G167043",
+   "title": "Assessing Adhesion With Transdermal and Topical Delivery Systems for ANDAs: Guidance for Industry",
+   "status": "Final",
+   "date": "2026-07-31",
+   "url": "https://www.fda.gov/media/167043/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/assessing-adhesion-transdermal-and-topical-delivery-systems-andas"
+  },
+  {
+   "id": "G121313",
+   "title": "Assessing the Effects of Food on Drugs in INDs and NDAs – Clinical Pharmacology Considerations",
+   "status": "Final",
+   "date": "2026-05-20",
+   "url": "https://www.fda.gov/media/121313/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/assessing-effects-food-drugs-inds-and-ndas-clinical-pharmacology-considerations"
+  },
+  {
+   "id": "G167073",
+   "title": "Assessing the Irritation and Sensitization Potential of Transdermal and Topical Delivery Systems for ANDAs: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2026-07-31",
+   "url": "https://www.fda.gov/media/167073/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/assessing-irritation-and-sensitization-potential-transdermal-and-topical-delivery-systems-andas"
+  },
+  {
+   "id": "G132138",
+   "title": "Assessing User Fees Under the Generic Drug User Fee Amendments of 2022",
+   "status": "Final",
+   "date": "2023-06-09",
+   "url": "https://www.fda.gov/media/132138/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/assessing-user-fees-under-generic-drug-user-fee-amendments-2022"
+  },
+  {
+   "id": "G117570",
+   "title": "Atopic Dermatitis: Timing of Pediatric Studies During Development of Systemic Drugs",
+   "status": "Final",
+   "date": "2018-10-03",
+   "url": "https://www.fda.gov/media/117570/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/atopic-dermatitis-timing-pediatric-studies-during-development-systemic-drugs"
+  },
+  {
+   "id": "G129530",
+   "title": "Bacterial Vaginosis: Developing Drugs for Treatment Guidance for Industry",
+   "status": "Final",
+   "date": "2019-08-01",
+   "url": "https://www.fda.gov/media/129530/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bacterial-vaginosis-developing-drugs-treatment-guidance-industry"
+  },
+  {
+   "id": "G158204",
+   "title": "Benefit-Risk Considerations for Product Quality Assessments",
+   "status": "Draft",
+   "date": "2022-05-09",
+   "url": "https://www.fda.gov/media/158204/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/benefit-risk-considerations-product-quality-assessments"
+  },
+  {
+   "id": "G185276",
+   "title": "Bioanalytical Method Validation for Biomarkers",
+   "status": "Final",
+   "date": "2026-04-10",
+   "url": "https://www.fda.gov/media/185276/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bioanalytical-method-validation-biomarkers"
+  },
+  {
+   "id": "G70858",
+   "title": "Bioanalytical Method Validation Guidance for Industry",
+   "status": "Final",
+   "date": "2018-05-22",
+   "url": "https://www.fda.gov/media/70858/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bioanalytical-method-validation-guidance-industry"
+  },
+  {
+   "id": "G70867",
+   "title": "Bioavailability and Bioequivalence Studies for Nasal Aerosols and Nasal Sprays for Local Action",
+   "status": "Draft",
+   "date": "2003-04-03",
+   "url": "https://www.fda.gov/media/70867/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bioavailability-and-bioequivalence-studies-nasal-aerosols-and-nasal-sprays-local-action"
+  },
+  {
+   "id": "G88254",
+   "title": "Bioavailability and Bioequivalence Studies Submitted in NDAs or INDs — General Considerations",
+   "status": "Draft",
+   "date": "2014-03-18",
+   "url": "https://www.fda.gov/media/88254/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bioavailability-and-bioequivalence-studies-submitted-ndas-or-inds-general-considerations"
+  },
+  {
+   "id": "G121311",
+   "title": "Bioavailability Studies Submitted in NDAs or INDs – General Considerations",
+   "status": "Final",
+   "date": "2022-04-15",
+   "url": "https://www.fda.gov/media/121311/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bioavailability-studies-submitted-ndas-or-inds-general-considerations"
+  },
+  {
+   "id": "G192774",
+   "title": "Bioequivalence Studies With Pharmacokinetic Endpoints for Drugs Submitted Under an Abbreviated New Drug Application",
+   "status": "Final",
+   "date": "2026-05-29",
+   "url": "https://www.fda.gov/media/192774/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bioequivalence-studies-pharmacokinetic-endpoints-drugs-submitted-under-abbreviated-new-drug"
+  },
+  {
+   "id": "G76309",
+   "title": "Biological Product Deviation Reporting for Licensed Manufacturers of Biological Products Other than Blood and Blood Components",
+   "status": "Final",
+   "date": "2006-10-19",
+   "url": "https://www.fda.gov/media/76309/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/biological-product-deviation-reporting-licensed-manufacturers-biological-products-other-blood-and"
+  },
+  {
+   "id": "G193917",
+   "title": "Biosimilar and Interchangeable Biosimilar Products: Considerations for Container Closure Systems and Device Constituent Parts",
+   "status": "Draft",
+   "date": "2026-07-31",
+   "url": "https://www.fda.gov/media/193917/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/biosimilar-and-interchangeable-biosimilar-products-considerations-container-closure-systems-and"
+  },
+  {
+   "id": "G172169",
+   "title": "Biosimilarity and Interchangeability: Additional Draft Q&As on Biosimilar Development and the BPCI Act (Revision 1): Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2023-09-18",
+   "url": "https://www.fda.gov/media/172169/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/biosimilarity-and-interchangeability-additional-draft-qas-biosimilar-development-and-bpci-act"
+  },
+  {
+   "id": "G134932",
+   "title": "Biosimilars and Interchangeable Biosimilars: Licensure for Fewer Than All Conditions of Use for Which the Reference Product Has Been Licensed Guidance for Industry: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2020-02-07",
+   "url": "https://www.fda.gov/media/134932/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/biosimilars-and-interchangeable-biosimilars-licensure-fewer-all-conditions-use-which-reference"
+  },
+  {
+   "id": "G123313",
+   "title": "Bispecific Antibody Development Programs Guidance for Industry",
+   "status": "Final",
+   "date": "2021-05-24",
+   "url": "https://www.fda.gov/media/123313/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bispecific-antibody-development-programs-guidance-industry"
+  },
+  {
+   "id": "G93113",
+   "title": "Botanical Drug Development: Guidance for Industry",
+   "status": "Final",
+   "date": "2016-12-29",
+   "url": "https://www.fda.gov/media/93113/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/botanical-drug-development-guidance-industry"
+  },
+  {
+   "id": "G133676",
+   "title": "Bridging for Drug-Device and Biologic-Device Combination Products: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2019-12-19",
+   "url": "https://www.fda.gov/media/133676/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/bridging-drug-device-and-biologic-device-combination-products"
+  },
+  {
+   "id": "G164690",
+   "title": "Cannabis and Cannabis-Derived Compounds: Quality Considerations for Clinical Research Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2023-01-23",
+   "url": "https://www.fda.gov/media/164690/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cannabis-and-cannabis-derived-compounds-quality-considerations-clinical-research-guidance-industry"
+  },
+  {
+   "id": "G121305",
+   "title": "CDER’s Program for the Recognition of Voluntary Consensus Standards Related to Pharmaceutical Quality",
+   "status": "Final",
+   "date": "2023-07-26",
+   "url": "https://www.fda.gov/media/121305/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cders-program-recognition-voluntary-consensus-standards-related-pharmaceutical-quality"
+  },
+  {
+   "id": "G157067",
+   "title": "Certain Ophthalmic Products: Policy Regarding Compliance With 21 CFR Part 4 Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2022-03-22",
+   "url": "https://www.fda.gov/media/157067/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/certain-ophthalmic-products-policy-regarding-compliance-21-cfr-part-4-guidance-industry"
+  },
+  {
+   "id": "G192866",
+   "title": "Certain Postapproval Requirements and Resources for ANDAs",
+   "status": "Final",
+   "date": "2026-06-04",
+   "url": "https://www.fda.gov/media/192866/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/certain-postapproval-requirements-and-resources-andas"
+  },
+  {
+   "id": "G75318",
+   "title": "Changes to an Approved Application for Specified Biotechnology and Specified Synthetic Biological Products",
+   "status": "Final",
+   "date": "1997-07-01",
+   "url": "https://www.fda.gov/media/75318/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/changes-approved-application-specified-biotechnology-and-specified-synthetic-biological-products"
+  },
+  {
+   "id": "G71846",
+   "title": "Changes to an Approved NDA or ANDA: Guidance for Industry",
+   "status": "Final",
+   "date": "2004-04-08",
+   "url": "https://www.fda.gov/media/71846/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/changes-approved-nda-or-anda"
+  },
+  {
+   "id": "G75058",
+   "title": "Changes to an Approved NDA or ANDA: Questions and Answers: Guidance for Industry",
+   "status": "Final",
+   "date": "2001-01-01",
+   "url": "https://www.fda.gov/media/75058/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/changes-approved-nda-or-anda-questions-and-answers"
+  },
+  {
+   "id": "G70772",
+   "title": "Changes to an Approved NDA or ANDA; Specifications – Use of Enforcement Discretion for Compendial Changes: Guidance for Industry",
+   "status": "Final",
+   "date": "2004-11-22",
+   "url": "https://www.fda.gov/media/70772/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/changes-approved-nda-or-anda-specifications-use-enforcement-discretion-compendial-changes"
+  },
+  {
+   "id": "G160300",
+   "title": "Changes to Disposable Manufacturing Materials: Questions and Answers Guidance for Industry",
+   "status": "Final",
+   "date": "2022-07-29",
+   "url": "https://www.fda.gov/media/160300/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/changes-disposable-manufacturing-materials-questions-and-answers-guidance-industry"
+  },
+  {
+   "id": "G71121",
+   "title": "Chronic Obstructive Pulmonary Disease: Use of the St. George’s Respiratory Questionnaire as a PRO Assessment Tool Guidance for Industry",
+   "status": "Final",
+   "date": "2018-03-26",
+   "url": "https://www.fda.gov/media/71121/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/chronic-obstructive-pulmonary-disease-use-st-georges-respiratory-questionnaire-pro-assessment-tool"
+  },
+  {
+   "id": "G130878",
+   "title": "Citizen Petitions and Petitions for Stay of Action Subject to Section 505(q) of the Federal Food, Drug, and Cosmetic Act: Guidance for Industry",
+   "status": "Final",
+   "date": "2019-09-19",
+   "url": "https://www.fda.gov/media/130878/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/citizen-petitions-and-petitions-stay-action-subject-section-505q-federal-food-drug-and-cosmetic-act"
+  },
+  {
+   "id": "G170906",
+   "title": "Classification Categories for Certain Supplements Under BsUFA III",
+   "status": "Final",
+   "date": "2025-09-08",
+   "url": "https://www.fda.gov/media/170906/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/classification-categories-certain-supplements-under-bsufa-iii"
+  },
+  {
+   "id": "G143849",
+   "title": "Clinical Drug Interaction Studies With Combined Oral Contraceptives Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2023-06-08",
+   "url": "https://www.fda.gov/media/143849/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-drug-interaction-studies-combined-oral-contraceptives-guidance-industry"
+  },
+  {
+   "id": "G133014",
+   "title": "Clinical Immunogenicity Considerations for Biosimilar and Interchangeable Insulin Products",
+   "status": "Draft",
+   "date": "2019-11-25",
+   "url": "https://www.fda.gov/media/133014/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-immunogenicity-considerations-biosimilar-and-interchangeable-insulin-products"
+  },
+  {
+   "id": "G124749",
+   "title": "Clinical Lactation Studies: Considerations for Study Design",
+   "status": "Draft",
+   "date": "2019-05-09",
+   "url": "https://www.fda.gov/media/124749/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-lactation-studies-considerations-study-design"
+  },
+  {
+   "id": "G84923",
+   "title": "Clinical Pharmacogenomics: Premarket Evaluation in Early-Phase Clinical Studies and Recommendations for Labeling",
+   "status": "Final",
+   "date": "2013-01-28",
+   "url": "https://www.fda.gov/media/84923/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-pharmacogenomics-premarket-evaluation-early-phase-clinical-studies-and-recommendations"
+  },
+  {
+   "id": "G155997",
+   "title": "Clinical Pharmacology Considerations for Antibody-Drug Conjugates Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2024-03-01",
+   "url": "https://www.fda.gov/media/155997/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-pharmacology-considerations-antibody-drug-conjugates-guidance-industry"
+  },
+  {
+   "id": "G158178",
+   "title": "Clinical Pharmacology Considerations for Human Radiolabeled Mass Balance Studies",
+   "status": "Final",
+   "date": "2024-09-26",
+   "url": "https://www.fda.gov/media/158178/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-pharmacology-considerations-human-radiolabeled-mass-balance-studies"
+  },
+  {
+   "id": "G171901",
+   "title": "Clinical Pharmacology Considerations for Peptide Drug Products",
+   "status": "Draft",
+   "date": "2023-12-14",
+   "url": "https://www.fda.gov/media/171901/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-pharmacology-considerations-peptide-drug-products"
+  },
+  {
+   "id": "G159414",
+   "title": "Clinical Pharmacology Considerations for the Development of Oligonucleotide Therapeutics: Guidance for Industry",
+   "status": "Final",
+   "date": "2024-06-14",
+   "url": "https://www.fda.gov/media/159414/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-pharmacology-considerations-development-oligonucleotide-therapeutics"
+  },
+  {
+   "id": "G88622",
+   "title": "Clinical Pharmacology Data to Support a Demonstration of Biosimilarity to a Reference Product",
+   "status": "Final",
+   "date": "2016-12-29",
+   "url": "https://www.fda.gov/media/88622/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-pharmacology-data-support-demonstration-biosimilarity-reference-product"
+  },
+  {
+   "id": "G72140",
+   "title": "Clinical Studies Section of Labeling for Human Prescription Drug and Biological Products — Content and Format: Guidance for Industry",
+   "status": "Final",
+   "date": "2006-01-24",
+   "url": "https://www.fda.gov/media/72140/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-studies-section-labeling-human-prescription-drug-and-biological-products-content-and-format"
+  },
+  {
+   "id": "G106935",
+   "title": "CMC Postapproval Manufacturing Changes for Specified Biological Products To Be Documented in Annual Reports",
+   "status": "Final",
+   "date": "2021-12-09",
+   "url": "https://www.fda.gov/media/106935/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cmc-postapproval-manufacturing-changes-specified-biological-products-be-documented-annual-reports"
+  },
+  {
+   "id": "G79182",
+   "title": "CMC Postapproval Manufacturing Changes To Be Documented in Annual Reports",
+   "status": "Final",
+   "date": "2014-03-05",
+   "url": "https://www.fda.gov/media/79182/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cmc-postapproval-manufacturing-changes-be-documented-annual-reports"
+  },
+  {
+   "id": "G162263",
+   "title": "Comparability Protocols for Postapproval Changes to the Chemistry, Manufacturing, and Controls Information in an NDA, ANDA, or BLA",
+   "status": "Final",
+   "date": "2022-10-13",
+   "url": "https://www.fda.gov/media/162263/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/comparability-protocols-postapproval-changes-chemistry-manufacturing-and-controls-information-nda"
+  },
+  {
+   "id": "G102349",
+   "title": "Comparative Analyses and Related Comparative Use Human Factors Studies for a Drug-Device Combination Product Submitted in an ANDA: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2017-01-17",
+   "url": "https://www.fda.gov/media/102349/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/comparative-analyses-and-related-comparative-use-human-factors-studies-drug-device-combination"
+  },
+  {
+   "id": "G136063",
+   "title": "Competitive Generic Therapies",
+   "status": "Final",
+   "date": "2022-10-05",
+   "url": "https://www.fda.gov/media/136063/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/competitive-generic-therapies"
+  },
+  {
+   "id": "G84217",
+   "title": "Completeness Assessments for Type II API DMFs Under GDUFA Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2017-10-11",
+   "url": "https://www.fda.gov/media/84217/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/completeness-assessments-type-ii-api-dmfs-under-gdufa-guidance-industry"
+  },
+  {
+   "id": "G184825",
+   "title": "Considerations for Complying with 21 CFR 211.110",
+   "status": "Draft",
+   "date": "2025-01-06",
+   "url": "https://www.fda.gov/media/184825/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-complying-21-cfr-211110"
+  },
+  {
+   "id": "G82768",
+   "title": "Considerations for Use of Histopathology and Its Associated Methodologies to Support Biomarker Qualification Guidance for Industry",
+   "status": "Final",
+   "date": "2016-05-16",
+   "url": "https://www.fda.gov/media/82768/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-use-histopathology-and-its-associated-methodologies-support-biomarker-qualification"
+  },
+  {
+   "id": "G157655",
+   "title": "Considerations for Waiver Requests for pH Adjusters in Generic Drug Products Intended for Parenteral, Ophthalmic, or Otic Use: Guidance for Industry",
+   "status": "Final",
+   "date": "2025-11-17",
+   "url": "https://www.fda.gov/media/157655/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-waiver-requests-ph-adjusters-generic-drug-products-intended-parenteral-ophthalmic-or"
+  },
+  {
+   "id": "G124907",
+   "title": "Considerations in Demonstrating Interchangeability With a Reference Product Guidance for Industry",
+   "status": "Final",
+   "date": "2019-05-14",
+   "url": "https://www.fda.gov/media/124907/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-demonstrating-interchangeability-reference-product-guidance-industry"
+  },
+  {
+   "id": "G179456",
+   "title": "Considerations in Demonstrating Interchangeability With a Reference Product: Update",
+   "status": "Draft",
+   "date": "2024-06-21",
+   "url": "https://www.fda.gov/media/179456/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-demonstrating-interchangeability-reference-product-update"
+  },
+  {
+   "id": "G194220",
+   "title": "Container Closure Systems for Human Drugs and Biological Products",
+   "status": "Draft",
+   "date": "2026-08-13",
+   "url": "https://www.fda.gov/media/194220/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/container-closure-systems-human-drugs-and-biological-products"
+  },
+  {
+   "id": "G70794",
+   "title": "Container Closure Systems for Packaging Human Drugs and Biologics -- Questions and Answers: Guidance for Industry",
+   "status": "Final",
+   "date": "2002-05-01",
+   "url": "https://www.fda.gov/media/70794/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/container-closure-systems-packaging-human-drugs-and-biologics-questions-and-answers"
+  },
+  {
+   "id": "G70788",
+   "title": "Container Closure Systems for Packaging Human Drugs and Biologics: Guidance for Industry",
+   "status": "Final",
+   "date": "1999-07-07",
+   "url": "https://www.fda.gov/media/70788/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/container-closure-systems-packaging-human-drugs-and-biologics"
+  },
+  {
+   "id": "G178099",
+   "title": "Content and Format of Composition Statement and Corresponding Statement of Ingredients in Labeling in NDAs and ANDAs",
+   "status": "Draft",
+   "date": "2024-04-29",
+   "url": "https://www.fda.gov/media/178099/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/content-and-format-composition-statement-and-corresponding-statement-ingredients-labeling-ndas-and"
+  },
+  {
+   "id": "G72144",
+   "title": "Contents of a Complete Submission for the Evaluation of Proprietary Names",
+   "status": "Final",
+   "date": "2016-04-11",
+   "url": "https://www.fda.gov/media/72144/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/contents-complete-submission-evaluation-proprietary-names"
+  },
+  {
+   "id": "G86193",
+   "title": "Contract Manufacturing Arrangements for Drugs: Quality Agreements Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2016-11-23",
+   "url": "https://www.fda.gov/media/86193/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/contract-manufacturing-arrangements-drugs-quality-agreements-guidance-industry"
+  },
+  {
+   "id": "G141720",
+   "title": "Control of Nitrosamine Impurities in Human Drugs: Guidance for Industry",
+   "status": "Final",
+   "date": "2024-09-05",
+   "url": "https://www.fda.gov/media/141720/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/control-nitrosamine-impurities-human-drugs"
+  },
+  {
+   "id": "G164111",
+   "title": "Controlled Correspondence Related to Generic Drug Development",
+   "status": "Final",
+   "date": "2024-03-18",
+   "url": "https://www.fda.gov/media/164111/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/controlled-correspondence-related-generic-drug-development"
+  },
+  {
+   "id": "G154762",
+   "title": "Cover Letter Attachments for Controlled Correspondences and ANDA Submissions: Guidance for Industry",
+   "status": "Final",
+   "date": "2023-06-05",
+   "url": "https://www.fda.gov/media/154762/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cover-letter-attachments-controlled-correspondences-and-anda-submissions"
+  },
+  {
+   "id": "G70975",
+   "title": "Current Good Manufacturing Practice for Phase 1 Investigational Drugs: Guidance for Industry",
+   "status": "Final",
+   "date": "2008-07-14",
+   "url": "https://www.fda.gov/media/70975/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/current-good-manufacturing-practice-phase-1-investigational-drugs"
+  },
+  {
+   "id": "G90425",
+   "title": "Current Good Manufacturing Practice Requirements for Combination Products: Guidance for Industry and FDA Staff",
+   "status": "Final",
+   "date": "2017-01-11",
+   "url": "https://www.fda.gov/media/90425/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/current-good-manufacturing-practice-requirements-combination-products"
+  },
+  {
+   "id": "G88905",
+   "title": "Current Good Manufacturing Practice—Guidance for Human Drug Compounding Outsourcing Facilities Under Section 503B of the FD&C Act Guidance for Industry: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2020-01-22",
+   "url": "https://www.fda.gov/media/88905/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/current-good-manufacturing-practice-guidance-human-drug-compounding-outsourcing-facilities-under"
+  },
+  {
+   "id": "G119267",
+   "title": "Data Integrity and Compliance With Drug CGMP: Questions and Answers: Guidance for Industry",
+   "status": "Final",
+   "date": "2018-12-13",
+   "url": "https://www.fda.gov/media/119267/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers"
+  },
+  {
+   "id": "G177404",
+   "title": "Data Integrity for In Vivo Bioavailability and Bioequivalence Studies",
+   "status": "Draft",
+   "date": "2024-04-03",
+   "url": "https://www.fda.gov/media/177404/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-in-vivo-bioavailability-and-bioequivalence-studies"
+  },
+  {
+   "id": "G-demonstration-comparability-human-biological-products-includ",
+   "title": "Demonstration of Comparability of Human Biological Products, Including Therapeutic Biotechnology-derived Products",
+   "status": "Final",
+   "date": "1996-03-31",
+   "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/demonstration-comparability-human-biological-products-including-therapeutic-biotechnology-derived",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/demonstration-comparability-human-biological-products-including-therapeutic-biotechnology-derived"
+  },
+  {
+   "id": "G124848",
+   "title": "Determining Whether to Submit an ANDA or a 505(b)(2) Application",
+   "status": "Final",
+   "date": "2019-05-10",
+   "url": "https://www.fda.gov/media/124848/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/determining-whether-submit-anda-or-505b2-application"
+  },
+  {
+   "id": "G119542",
+   "title": "Developing and Submitting Proposed Draft Guidance Relating to Patient Experience Data",
+   "status": "Draft",
+   "date": "2018-12-21",
+   "url": "https://www.fda.gov/media/119542/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/developing-and-submitting-proposed-draft-guidance-relating-patient-experience-data"
+  },
+  {
+   "id": "G117173",
+   "title": "Developing Targeted Therapies in Low-Frequency Molecular Subsets of a Disease",
+   "status": "Final",
+   "date": "2018-10-16",
+   "url": "https://www.fda.gov/media/117173/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/developing-targeted-therapies-low-frequency-molecular-subsets-disease"
+  },
+  {
+   "id": "G91343",
+   "title": "Development and Submission of Near Infrared Analytical Procedures",
+   "status": "Final",
+   "date": "2021-08-06",
+   "url": "https://www.fda.gov/media/91343/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/development-and-submission-near-infrared-analytical-procedures"
+  },
+  {
+   "id": "G71268",
+   "title": "Development and Use of Risk Minimization Action Plans: Guidance for Industry",
+   "status": "Final",
+   "date": "2005-03-29",
+   "url": "https://www.fda.gov/media/71268/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/development-and-use-risk-minimization-action-plans"
+  },
+  {
+   "id": "G113869",
+   "title": "Development of a Shared System REMS Guidance for Industry",
+   "status": "Draft",
+   "date": "2018-06-01",
+   "url": "https://www.fda.gov/media/113869/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/development-shared-system-rems-guidance-industry"
+  },
+  {
+   "id": "G159261",
+   "title": "Development of Therapeutic Protein Biosimilars: Comparative Analytical Assessment and Other Quality-Related Considerations Guidance for Industry",
+   "status": "Final",
+   "date": "2025-09-09",
+   "url": "https://www.fda.gov/media/159261/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/development-therapeutic-protein-biosimilars-comparative-analytical-assessment-and-other-quality"
+  },
+  {
+   "id": "G92988",
+   "title": "Dissolution Testing and Acceptance Criteria for Immediate-Release Solid Oral Dosage Form Drug Products Containing High Solubility Drug Substances Guidance for Industry",
+   "status": "Final",
+   "date": "2018-08-09",
+   "url": "https://www.fda.gov/media/92988/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/dissolution-testing-and-acceptance-criteria-immediate-release-solid-oral-dosage-form-drug-products"
+  },
+  {
+   "id": "G70936",
+   "title": "Dissolution Testing of Immediate Release Solid Oral Dosage Forms",
+   "status": "Final",
+   "date": "1997-08-25",
+   "url": "https://www.fda.gov/media/70936/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/dissolution-testing-immediate-release-solid-oral-dosage-forms"
+  },
+  {
+   "id": "G72142",
+   "title": "Dosage and Administration Section of Labeling for Human Prescription Drug and Biological Products — Content and Format",
+   "status": "Draft",
+   "date": "2023-01-12",
+   "url": "https://www.fda.gov/media/72142/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/dosage-and-administration-section-labeling-human-prescription-drug-and-biological-products-content"
+  },
+  {
+   "id": "G182893",
+   "title": "Drug Interaction Information in Human Prescription Drug and Biological Product Labeling",
+   "status": "Draft",
+   "date": "2024-10-21",
+   "url": "https://www.fda.gov/media/182893/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/drug-interaction-information-human-prescription-drug-and-biological-product-labeling"
+  },
+  {
+   "id": "G70803",
+   "title": "Drug Master Files for Bulk Antibiotic Drug Substances: Guidance for Industry",
+   "status": "Final",
+   "date": "1999-11-29",
+   "url": "https://www.fda.gov/media/70803/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/drug-master-files-bulk-antibiotic-drug-substances"
+  },
+  {
+   "id": "G131861",
+   "title": "Drug Master Files Guidance for Industry",
+   "status": "Draft",
+   "date": "2019-11-15",
+   "url": "https://www.fda.gov/media/131861/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/drug-master-files-guidance-industry"
+  },
+  {
+   "id": "G-drug-master-files-guidelines",
+   "title": "Drug Master Files: Guidelines",
+   "status": "Final",
+   "date": "2014-06-18",
+   "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/drug-master-files-guidelines",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/drug-master-files-guidelines"
+  },
+  {
+   "id": "G157812",
+   "title": "Drug Products, Including Biological Products, that Contain Nanomaterials - Guidance for Industry",
+   "status": "Final",
+   "date": "2022-04-21",
+   "url": "https://www.fda.gov/media/157812/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/drug-products-including-biological-products-contain-nanomaterials-guidance-industry"
+  },
+  {
+   "id": "G140909",
+   "title": "Drug-Drug Interaction Assessment for Therapeutic Proteins Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2023-06-22",
+   "url": "https://www.fda.gov/media/140909/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/drug-drug-interaction-assessment-therapeutic-proteins-guidance-industry"
+  },
+  {
+   "id": "G130449",
+   "title": "Drugs for the Treatment of Partial Onset Seizures: Extrapolation of Efficacy from Adults to Pediatric Patients 1 Month of Age and Older",
+   "status": "Final",
+   "date": "2024-07-15",
+   "url": "https://www.fda.gov/media/130449/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/drugs-treatment-partial-onset-seizures-extrapolation-efficacy-adults-pediatric-patients-1-month-age"
+  },
+  {
+   "id": "G71349",
+   "title": "E10 Choice of Control Group and Related Issues in Clinical Trials",
+   "status": "Final",
+   "date": "2001-05-14",
+   "url": "https://www.fda.gov/media/71349/download",
+   "issuer": "ICH",
+   "code": "E10",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e10-choice-control-group-and-related-issues-clinical-trials"
+  },
+  {
+   "id": "G71355",
+   "title": "E11 Clinical Investigation of Medicinal Products in the Pediatric Population",
+   "status": "Final",
+   "date": "2000-12-15",
+   "url": "https://www.fda.gov/media/71355/download",
+   "issuer": "ICH",
+   "code": "E11",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e11-clinical-investigation-medicinal-products-pediatric-population"
+  },
+  {
+   "id": "G101398",
+   "title": "E11(R1) Addendum: Clinical Investigation of Medicinal Products in the Pediatric Population",
+   "status": "Final",
+   "date": "2018-04-11",
+   "url": "https://www.fda.gov/media/101398/download",
+   "issuer": "ICH",
+   "code": "E11(R1)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e11r1-addendum-clinical-investigation-medicinal-products-pediatric-population"
+  },
+  {
+   "id": "G161190",
+   "title": "E11A Pediatric Extrapolation",
+   "status": "Final",
+   "date": "2024-12-30",
+   "url": "https://www.fda.gov/media/161190/download",
+   "issuer": "ICH",
+   "code": "E11A",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e11a-pediatric-extrapolation"
+  },
+  {
+   "id": "G71363",
+   "title": "E12A Principles for Clinical Evaluation of New Antihypertensive Drugs",
+   "status": "Draft",
+   "date": "2000-08-09",
+   "url": "https://www.fda.gov/media/71363/download",
+   "issuer": "ICH",
+   "code": "E12A",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e12a-principles-clinical-evaluation-new-antihypertensive-drugs"
+  },
+  {
+   "id": "G161198",
+   "title": "E14 and S7B Clinical and Nonclinical Evaluation of QT/QTc Interval Prolongation and Proarrhythmic Potential--Questions and Answers (R1): Guidance for Industry",
+   "status": "Final",
+   "date": "2026-10-30",
+   "url": "https://www.fda.gov/media/161198/download",
+   "issuer": "ICH",
+   "code": "E14",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e14-and-s7b-clinical-and-nonclinical-evaluation-qtqtc-interval-prolongation-and-proarrhythmic"
+  },
+  {
+   "id": "G71372",
+   "title": "E14 Clinical Evaluation of QT/QTc Interval Prolongation and Proarrhythmic Potential for Non-Antiarrhythmic Drugs",
+   "status": "Final",
+   "date": "2005-10-11",
+   "url": "https://www.fda.gov/media/71372/download",
+   "issuer": "ICH",
+   "code": "E14",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e14-clinical-evaluation-qtqtc-interval-prolongation-and-proarrhythmic-potential-non-antiarrhythmic-0"
+  },
+  {
+   "id": "G71379",
+   "title": "E14 Clinical Evaluation of QT/QTc Interval Prolongation and Proarrhythmic Potential for Non-Antiarrhythmic Drugs Questions and Answers (R3) Guidance for Industry",
+   "status": "Final",
+   "date": "2017-06-28",
+   "url": "https://www.fda.gov/media/71379/download",
+   "issuer": "ICH",
+   "code": "E14",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e14-clinical-evaluation-qtqtc-interval-prolongation-and-proarrhythmic-potential-non-antiarrhythmic"
+  },
+  {
+   "id": "G71389",
+   "title": "E15 Pharmacogenomics Definitions and Sample Coding",
+   "status": "Final",
+   "date": "2008-04-08",
+   "url": "https://www.fda.gov/media/71389/download",
+   "issuer": "ICH",
+   "code": "E15",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e15-pharmacogenomics-definitions-and-sample-coding"
+  },
+  {
+   "id": "G81311",
+   "title": "E16 Biomarkers Related to Drug or Biotechnology Product Development: Context, Structure, and Format of Qualification Submissions",
+   "status": "Final",
+   "date": "2011-08-11",
+   "url": "https://www.fda.gov/media/81311/download",
+   "issuer": "ICH",
+   "code": "E16",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e16-biomarkers-related-drug-or-biotechnology-product-development-context-structure-and-format"
+  },
+  {
+   "id": "G99974",
+   "title": "E17 General Principles for Planning and Design of Multi-Regional Clinical Trials",
+   "status": "Final",
+   "date": "2018-07-19",
+   "url": "https://www.fda.gov/media/99974/download",
+   "issuer": "ICH",
+   "code": "E17",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e17-general-principles-planning-and-design-multi-regional-clinical-trials"
+  },
+  {
+   "id": "G98596",
+   "title": "E18 Genomic Sampling and Management of Genomic Data Guidance for Industry",
+   "status": "Final",
+   "date": "2018-03-02",
+   "url": "https://www.fda.gov/media/98596/download",
+   "issuer": "ICH",
+   "code": "E18",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e18-genomic-sampling-and-management-genomic-data-guidance-industry"
+  },
+  {
+   "id": "G163670",
+   "title": "E19 A Selective Approach to Safety Data Collection in Specific Late-Stage Pre-Approval or Post-Approval Clinical Trials",
+   "status": "Final",
+   "date": "2022-12-05",
+   "url": "https://www.fda.gov/media/163670/download",
+   "issuer": "ICH",
+   "code": "E19",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e19-selective-approach-safety-data-collection-specific-late-stage-pre-approval-or-post-approval"
+  },
+  {
+   "id": "G71180",
+   "title": "E1A The Extent of Population Exposure to Assess Clinical Safety: For Drugs Intended for Long-term Treatment of Non-Life-Threatening Conditions",
+   "status": "Final",
+   "date": "1995-03-01",
+   "url": "https://www.fda.gov/media/71180/download",
+   "issuer": "ICH",
+   "code": "E1A",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e1a-extent-population-exposure-assess-clinical-safety-drugs-intended-long-term-treatment-non-life"
+  },
+  {
+   "id": "G188961",
+   "title": "E20 Adaptive Designs for Clinical Trials",
+   "status": "Draft",
+   "date": "2025-09-30",
+   "url": "https://www.fda.gov/media/188961/download",
+   "issuer": "ICH",
+   "code": "E20",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e20-adaptive-designs-clinical-trials"
+  },
+  {
+   "id": "G187755",
+   "title": "E21 Inclusion of Pregnant and Breastfeeding Women in Clinical Trials: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2025-07-21",
+   "url": "https://www.fda.gov/media/187755/download",
+   "issuer": "ICH",
+   "code": "E21",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e21-inclusion-pregnant-and-breastfeeding-women-clinical-trials"
+  },
+  {
+   "id": "G190946",
+   "title": "E22 General Considerations for Patient Preference Studies",
+   "status": "Draft",
+   "date": "2026-02-06",
+   "url": "https://www.fda.gov/media/190946/download",
+   "issuer": "ICH",
+   "code": "E22",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e22-general-considerations-patient-preference-studies"
+  },
+  {
+   "id": "G71188",
+   "title": "E2A Clinical Safety Data Management: Definitions and Standards for Expedited Reporting",
+   "status": "Final",
+   "date": "1995-03-01",
+   "url": "https://www.fda.gov/media/71188/download",
+   "issuer": "ICH",
+   "code": "E2A",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e2a-clinical-safety-data-management-definitions-and-standards-expedited-reporting"
+  },
+  {
+   "id": "G83371",
+   "title": "E2C(R2) Periodic Benefit-Risk Evaluation Report (PBRER)",
+   "status": "Final",
+   "date": "2016-07-18",
+   "url": "https://www.fda.gov/media/83371/download",
+   "issuer": "ICH",
+   "code": "E2C(R2)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e2cr2-periodic-benefit-risk-evaluation-report-pbrer"
+  },
+  {
+   "id": "G99228",
+   "title": "E2C(R2) Periodic Benefit-Risk Evaluation Report – Questions and Answers",
+   "status": "Final",
+   "date": "2016-07-19",
+   "url": "https://www.fda.gov/media/99228/download",
+   "issuer": "ICH",
+   "code": "E2C(R2)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e2cr2-periodic-benefit-risk-evaluation-report-questions-and-answers"
+  },
+  {
+   "id": "G176977",
+   "title": "E2D(R1) Post-Approval Safety Data: Definitions and Standards for Management and Reporting of Individual Case Safety Reports",
+   "status": "Final",
+   "date": "2026-03-03",
+   "url": "https://www.fda.gov/media/176977/download",
+   "issuer": "ICH",
+   "code": "E2D(R1)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e2dr1-post-approval-safety-data-definitions-and-standards-management-and-reporting-individual-case"
+  },
+  {
+   "id": "G71238",
+   "title": "E2E Pharmacovigilance Planning",
+   "status": "Final",
+   "date": "2005-04-01",
+   "url": "https://www.fda.gov/media/71238/download",
+   "issuer": "ICH",
+   "code": "E2E",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e2e-pharmacovigilance-planning"
+  },
+  {
+   "id": "G71255",
+   "title": "E2F Development Safety Update Report",
+   "status": "Final",
+   "date": "2011-08-23",
+   "url": "https://www.fda.gov/media/71255/download",
+   "issuer": "ICH",
+   "code": "E2F",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e2f-development-safety-update-report"
+  },
+  {
+   "id": "G71271",
+   "title": "E3 Structure and Content of Clinical Study Reports",
+   "status": "Final",
+   "date": "1996-07-01",
+   "url": "https://www.fda.gov/media/71271/download",
+   "issuer": "ICH",
+   "code": "E3",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e3-structure-and-content-clinical-study-reports"
+  },
+  {
+   "id": "G84857",
+   "title": "E3 Structure and Content of Clinical Study Reports - Questions and Answers (R1)",
+   "status": "Final",
+   "date": "2013-01-29",
+   "url": "https://www.fda.gov/media/84857/download",
+   "issuer": "ICH",
+   "code": "E3",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e3-structure-and-content-clinical-study-reports-questions-and-answers-r1"
+  },
+  {
+   "id": "G71279",
+   "title": "E4 Dose-Response Information to Support Drug Registration",
+   "status": "Final",
+   "date": "1996-07-01",
+   "url": "https://www.fda.gov/media/71279/download",
+   "issuer": "ICH",
+   "code": "E4",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e4-dose-response-information-support-drug-registration"
+  },
+  {
+   "id": "G71287",
+   "title": "E5 Ethnic Factors in the Acceptability of Foreign Clinical Data",
+   "status": "Final",
+   "date": "1998-06-10",
+   "url": "https://www.fda.gov/media/71287/download",
+   "issuer": "ICH",
+   "code": "E5",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e5-ethnic-factors-acceptability-foreign-clinical-data"
+  },
+  {
+   "id": "G169090",
+   "title": "E6(R3) Good Clinical Practice (GCP)",
+   "status": "Final",
+   "date": "2025-09-08",
+   "url": "https://www.fda.gov/media/169090/download",
+   "issuer": "ICH",
+   "code": "E6(R3)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e6r3-good-clinical-practice-gcp"
+  },
+  {
+   "id": "G184746",
+   "title": "E6(R3) Good Clinical Practice: Annex 2",
+   "status": "Draft",
+   "date": "2024-12-30",
+   "url": "https://www.fda.gov/media/184746/download",
+   "issuer": "ICH",
+   "code": "E6(R3)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e6r3-good-clinical-practice-annex-2"
+  },
+  {
+   "id": "G71317",
+   "title": "E7 Studies in Support of Special Populations: Geriatrics",
+   "status": "Final",
+   "date": "1994-08-01",
+   "url": "https://www.fda.gov/media/71317/download",
+   "issuer": "ICH",
+   "code": "E7",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e7-studies-support-special-populations-geriatrics"
+  },
+  {
+   "id": "G78220",
+   "title": "E7 Studies in Support of Special Populations; Geriatrics; Questions and Answers",
+   "status": "Final",
+   "date": "2012-03-01",
+   "url": "https://www.fda.gov/media/78220/download",
+   "issuer": "ICH",
+   "code": "E7",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e7-studies-support-special-populations-geriatrics-questions-and-answers"
+  },
+  {
+   "id": "G157560",
+   "title": "E8(R1) General Considerations for Clinical Studies",
+   "status": "Final",
+   "date": "2022-04-08",
+   "url": "https://www.fda.gov/media/157560/download",
+   "issuer": "ICH",
+   "code": "E8(R1)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e8r1-general-considerations-clinical-studies"
+  },
+  {
+   "id": "G71336",
+   "title": "E9 Statistical Principles for Clinical Trials",
+   "status": "Final",
+   "date": "1998-09-16",
+   "url": "https://www.fda.gov/media/71336/download",
+   "issuer": "ICH",
+   "code": "E9",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e9-statistical-principles-clinical-trials"
+  },
+  {
+   "id": "G148473",
+   "title": "E9(R1) Statistical Principles for Clinical Trials: Addendum: Estimands and Sensitivity Analysis in Clinical Trials: Guidance for Industry",
+   "status": "Final",
+   "date": "2021-05-11",
+   "url": "https://www.fda.gov/media/148473/download",
+   "issuer": "ICH",
+   "code": "E9(R1)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/e9r1-statistical-principles-clinical-trials-addendum-estimands-and-sensitivity-analysis-clinical"
+  },
+  {
+   "id": "G85183",
+   "title": "Electronic Source Data in Clinical Investigations: Guidance for Industry",
+   "status": "Final",
+   "date": "2013-09-18",
+   "url": "https://www.fda.gov/media/85183/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/electronic-source-data-clinical-investigations"
+  },
+  {
+   "id": "G177371",
+   "title": "Electronic Submission of Expedited Safety Reports From IND-Exempt BA/BE Studies Guidance for Industry",
+   "status": "Final",
+   "date": "2024-04-01",
+   "url": "https://www.fda.gov/media/177371/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/electronic-submission-expedited-safety-reports-ind-exempt-babe-studies-guidance-industry"
+  },
+  {
+   "id": "G98847",
+   "title": "Elemental Impurities in Drug Products Guidance for Industry",
+   "status": "Final",
+   "date": "2018-08-08",
+   "url": "https://www.fda.gov/media/98847/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/elemental-impurities-drug-products-guidance-industry"
+  },
+  {
+   "id": "G121320",
+   "title": "Enrichment Strategies for Clinical Trials to Support Approval of Human Drugs and Biological Products: Guidance for Industry",
+   "status": "Final",
+   "date": "2019-03-15",
+   "url": "https://www.fda.gov/media/121320/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/enrichment-strategies-clinical-trials-support-approval-human-drugs-and-biological-products"
+  },
+  {
+   "id": "G70809",
+   "title": "Environmental Assessment of Human Drug and Biologics Applications: Guidance for Industry",
+   "status": "Final",
+   "date": "1998-07-27",
+   "url": "https://www.fda.gov/media/70809/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/environmental-assessment-human-drug-and-biologics-applications"
+  },
+  {
+   "id": "G91941",
+   "title": "Environmental Assessment: Questions and Answers Regarding Drugs With Estrogenic, Androgenic, or Thyroid Activity",
+   "status": "Final",
+   "date": "2016-03-04",
+   "url": "https://www.fda.gov/media/91941/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/environmental-assessment-questions-and-answers-regarding-drugs-estrogenic-androgenic-or-thyroid"
+  },
+  {
+   "id": "G192017",
+   "title": "Establishing Impurity Specifications for Antibiotics",
+   "status": "Draft",
+   "date": "2026-04-20",
+   "url": "https://www.fda.gov/media/192017/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/establishing-impurity-specifications-antibiotics"
+  },
+  {
+   "id": "G166156",
+   "title": "Evaluation of Gastric pH-Dependent Drug Interactions With Acid-Reducing Agents: Study Design, Data Analysis, and Clinical Implications Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2023-03-10",
+   "url": "https://www.fda.gov/media/166156/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/evaluation-gastric-ph-dependent-drug-interactions-acid-reducing-agents-study-design-data-analysis"
+  },
+  {
+   "id": "G130451",
+   "title": "Evaluation of Internal Standard Responses During Chromatographic Bioanalysis: Questions and Answers",
+   "status": "Final",
+   "date": "2019-09-04",
+   "url": "https://www.fda.gov/media/130451/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/evaluation-internal-standard-responses-during-chromatographic-bioanalysis-questions-and-answers"
+  },
+  {
+   "id": "G160054",
+   "title": "Evaluation of Therapeutic Equivalence",
+   "status": "Final",
+   "date": "2026-08-21",
+   "url": "https://www.fda.gov/media/160054/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/evaluation-therapeutic-equivalence"
+  },
+  {
+   "id": "G115172",
+   "title": "Expansion Cohorts: Use in First-In-Human Clinical Trials to Expedite Development of Oncology Drugs and Biologics Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2022-03-01",
+   "url": "https://www.fda.gov/media/115172/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/expansion-cohorts-use-first-human-clinical-trials-expedite-development-oncology-drugs-and-biologics"
+  },
+  {
+   "id": "G70979",
+   "title": "Expiration Dating and Stability Testing of Solid Oral Dosage Form Drugs Containing Iron: Guidance for Industry",
+   "status": "Final",
+   "date": "1997-07-09",
+   "url": "https://www.fda.gov/media/70979/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/expiration-dating-and-stability-testing-solid-oral-dosage-form-drugs-containing-iron"
+  },
+  {
+   "id": "G70985",
+   "title": "Expiration Dating of Unit-Dose Repackaged Solid Oral Dosage Form Drug Products: Guidance for Industry",
+   "status": "Final",
+   "date": "2020-07-29",
+   "url": "https://www.fda.gov/media/70985/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/expiration-dating-unit-dose-repackaged-solid-oral-dosage-form-drug-products"
+  },
+  {
+   "id": "G72325",
+   "title": "Exploratory IND Studies: Guidance for Industry, Investigators, and Reviewers",
+   "status": "Final",
+   "date": "2006-01-12",
+   "url": "https://www.fda.gov/media/72325/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exploratory-ind-studies"
+  },
+  {
+   "id": "G71277",
+   "title": "Exposure-Response Relationships — Study Design, Data Analysis, and Regulatory Applications",
+   "status": "Final",
+   "date": "2003-05-05",
+   "url": "https://www.fda.gov/media/71277/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/exposure-response-relationships-study-design-data-analysis-and-regulatory-applications"
+  },
+  {
+   "id": "G70939",
+   "title": "Extended Release Oral Dosage Forms: Development, Evaluation, and Application of In Vitro/In Vivo Correlations",
+   "status": "Final",
+   "date": "1997-09-01",
+   "url": "https://www.fda.gov/media/70939/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/extended-release-oral-dosage-forms-development-evaluation-and-application-vitroin-in-vivo-correlations"
+  },
+  {
+   "id": "G162018",
+   "title": "Facility Readiness: Goal Date Decisions Under GDUFA",
+   "status": "Final",
+   "date": "2024-06-18",
+   "url": "https://www.fda.gov/media/162018/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/facility-readiness-goal-date-decisions-under-gdufa"
+  },
+  {
+   "id": "G160166",
+   "title": "Failure to Respond to an ANDA Complete Response Letter Within the Regulatory Timeframe Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2022-12-14",
+   "url": "https://www.fda.gov/media/160166/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/failure-respond-anda-complete-response-letter-within-regulatory-timeframe-guidance-industry"
+  },
+  {
+   "id": "G114549",
+   "title": "Field Alert Report Submission: Questions and Answers Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2021-07-22",
+   "url": "https://www.fda.gov/media/114549/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/field-alert-report-submission-questions-and-answers-guidance-industry"
+  },
+  {
+   "id": "G70945",
+   "title": "Food-Effect Bioavailability and Fed Bioequivalence Studies: Guidance for Industry",
+   "status": "Final",
+   "date": "2002-12-01",
+   "url": "https://www.fda.gov/media/70945/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/food-effect-bioavailability-and-fed-bioequivalence-studies"
+  },
+  {
+   "id": "G171562",
+   "title": "Formal Dispute Resolution: Scientific and Technical Issues Related to Pharmaceutical CGMP",
+   "status": "Final",
+   "date": "2006-01-11",
+   "url": "https://www.fda.gov/media/171562/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/formal-dispute-resolution-scientific-and-technical-issues-related-pharmaceutical-cgmp"
+  },
+  {
+   "id": "G107626",
+   "title": "Formal Meetings Between FDA and ANDA Applicants of Complex Products Under GDUFA Guidance for Industry",
+   "status": "Final",
+   "date": "2022-10-05",
+   "url": "https://www.fda.gov/media/107626/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/formal-meetings-between-fda-and-anda-applicants-complex-products-under-gdufa-guidance-industry"
+  },
+  {
+   "id": "G113913",
+   "title": "Formal Meetings Between the FDA and Sponsors or Applicants of BsUFA Products Guidance for Industry",
+   "status": "Final",
+   "date": "2025-07-18",
+   "url": "https://www.fda.gov/media/113913/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/formal-meetings-between-fda-and-sponsors-or-applicants-bsufa-products-guidance-industry"
+  },
+  {
+   "id": "G70816",
+   "title": "Format and Content for the CMC Section of an Annual Report",
+   "status": "Final",
+   "date": "1994-09-01",
+   "url": "https://www.fda.gov/media/70816/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/format-and-content-cmc-section-annual-report"
+  },
+  {
+   "id": "G71286",
+   "title": "Format and Content of the Human Pharmacokinetics and Bioavailability Section of an Application",
+   "status": "Final",
+   "date": "1987-02-01",
+   "url": "https://www.fda.gov/media/71286/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/format-and-content-human-pharmacokinetics-and-bioavailability-section-application"
+  },
+  {
+   "id": "G71876",
+   "title": "Format and Content of the Microbiology Section of an Application*: Guidance for Industry",
+   "status": "Final",
+   "date": "1990-01-01",
+   "url": "https://www.fda.gov/media/71876/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/format-and-content-microbiology-section-application"
+  },
+  {
+   "id": "G193076",
+   "title": "Forms FDA 3542a and FDA 3542: Questions and Answers",
+   "status": "Draft",
+   "date": "2026-06-15",
+   "url": "https://www.fda.gov/media/193076/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/forms-fda-3542a-and-fda-3542-questions-and-answers"
+  },
+  {
+   "id": "G129532",
+   "title": "General Clinical Pharmacology Considerations for Neonatal Studies for Drugs and Biological Products Guidance for Industry",
+   "status": "Final",
+   "date": "2022-07-27",
+   "url": "https://www.fda.gov/media/129532/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/general-clinical-pharmacology-considerations-neonatal-studies-drugs-and-biological-products-guidance"
+  },
+  {
+   "id": "G90358",
+   "title": "General Clinical Pharmacology Considerations for Pediatric Studies of Drugs, Including Biological Products",
+   "status": "Draft",
+   "date": "2022-09-07",
+   "url": "https://www.fda.gov/media/90358/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/general-clinical-pharmacology-considerations-pediatric-studies-drugs-including-biological-products"
+  },
+  {
+   "id": "G96643",
+   "title": "General Principles for Evaluating the Abuse Deterrence of Generic Solid Oral Opioid Drug Products Guidance for Industry",
+   "status": "Final",
+   "date": "2017-11-21",
+   "url": "https://www.fda.gov/media/96643/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/general-principles-evaluating-abuse-deterrence-generic-solid-oral-opioid-drug-products-guidance"
+  },
+  {
+   "id": "G84730",
+   "title": "Generic Drug User Fee Amendments of 2012: Questions and Answers Related to User Fee Assessments: Guidance for Industry",
+   "status": "Final",
+   "date": "2016-11-22",
+   "url": "https://www.fda.gov/media/84730/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/generic-drug-user-fee-amendments-2012-questions-and-answers-related-user-fee-assessments"
+  },
+  {
+   "id": "G110689",
+   "title": "Good ANDA Submission Practices Guidance for Industry",
+   "status": "Final",
+   "date": "2022-01-26",
+   "url": "https://www.fda.gov/media/110689/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/good-anda-submission-practices-guidance-industry"
+  },
+  {
+   "id": "G70993",
+   "title": "Good Laboratory Practice Regulations Questions and Answers",
+   "status": "Final",
+   "date": "1998-03-02",
+   "url": "https://www.fda.gov/media/70993/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/good-laboratory-practice-regulations-questions-and-answers"
+  },
+  {
+   "id": "G71546",
+   "title": "Good Pharmacovigilance Practices and Pharmacoepidemiologic Assessment: Guidance for Industry",
+   "status": "Final",
+   "date": "2005-03-24",
+   "url": "https://www.fda.gov/media/71546/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/good-pharmacovigilance-practices-and-pharmacoepidemiologic-assessment"
+  },
+  {
+   "id": "G70999",
+   "title": "Guidance for Hospitals, Nursing Homes, and Other Health Care Facilities - FDA Public Health Advisory: Guidance for Hospitals, Nursing Homes, and Other Health Care Facilities",
+   "status": "Final",
+   "date": "2001-04-05",
+   "url": "https://www.fda.gov/media/70999/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-hospitals-nursing-homes-and-other-health-care-facilities-fda-public-health-advisory"
+  },
+  {
+   "id": "G102650",
+   "title": "Guidance for Industry 180-Day Exclusivity: Questions and Answers",
+   "status": "Draft",
+   "date": "2017-01-12",
+   "url": "https://www.fda.gov/media/102650/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-180-day-exclusivity-questions-and-answers"
+  },
+  {
+   "id": "G170461",
+   "title": "Guidance for Industry | M7(R2) Assessment and Control of DNA Reactive (Mutagenic) Impurities in Pharmaceuticals To Limit Potential Carcinogenic Risk",
+   "status": "Final",
+   "date": "2023-07-25",
+   "url": "https://www.fda.gov/media/170461/download",
+   "issuer": "ICH",
+   "code": "M7(R2)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-m7r2-assessment-and-control-dna-reactive-mutagenic-impurities-pharmaceuticals"
+  },
+  {
+   "id": "G71393",
+   "title": "Handling and Retention of Bioavailability BA and Bioequivalence BE Testing Samples: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2024-03-27",
+   "url": "https://www.fda.gov/media/71393/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/handling-and-retention-bioavailability-ba-and-bioequivalence-be-testing-samples"
+  },
+  {
+   "id": "G128689",
+   "title": "Harmonizing Compendial Standards With Drug Application Approval Using the USP Pending Monograph Process Guidance for Industry",
+   "status": "Draft",
+   "date": "2019-07-10",
+   "url": "https://www.fda.gov/media/128689/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/harmonizing-compendial-standards-drug-application-approval-using-usp-pending-monograph-process"
+  },
+  {
+   "id": "G82924",
+   "title": "Heparin for Drug and Medical Device Use: Monitoring Crude Heparin for Quality: Guidance for Industry",
+   "status": "Final",
+   "date": "2013-06-25",
+   "url": "https://www.fda.gov/media/82924/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/heparin-drug-and-medical-device-use-monitoring-crude-heparin-quality"
+  },
+  {
+   "id": "G148947",
+   "title": "ICH Q12: Implementation Considerations for FDA-Regulated Products: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2021-05-20",
+   "url": "https://www.fda.gov/media/148947/download",
+   "issuer": "ICH",
+   "code": "Q12",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/ich-q12-implementation-considerations-fda-regulated-products"
+  },
+  {
+   "id": "G131911",
+   "title": "Identification of Manufacturing Establishments in Applications Submitted to CBER and CDER Questions and Answers",
+   "status": "Final",
+   "date": "2019-10-22",
+   "url": "https://www.fda.gov/media/131911/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/identification-manufacturing-establishments-applications-submitted-cber-and-cder-questions-and"
+  },
+  {
+   "id": "G85017",
+   "title": "Immunogenicity Assessment for Therapeutic Protein Products",
+   "status": "Final",
+   "date": "2014-08-14",
+   "url": "https://www.fda.gov/media/85017/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/immunogenicity-assessment-therapeutic-protein-products"
+  },
+  {
+   "id": "G119788",
+   "title": "Immunogenicity Testing of Therapeutic Protein Products —Developing and Validating Assays for Anti-Drug Antibody Detection",
+   "status": "Final",
+   "date": "2019-02-01",
+   "url": "https://www.fda.gov/media/119788/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/immunogenicity-testing-therapeutic-protein-products-developing-and-validating-assays-anti-drug"
+  },
+  {
+   "id": "G88253",
+   "title": "Immunogenicity-Related Considerations for Low Molecular Weight Heparin Guidance for Industry",
+   "status": "Final",
+   "date": "2016-02-18",
+   "url": "https://www.fda.gov/media/88253/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/immunogenicity-related-considerations-low-molecular-weight-heparin-guidance-industry"
+  },
+  {
+   "id": "G162475",
+   "title": "In Vitro Permeation Test Studies for Topical Drug Products Submitted in ANDAs",
+   "status": "Draft",
+   "date": "2022-10-21",
+   "url": "https://www.fda.gov/media/162475/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/in-vitro-permeation-test-studies-topical-drug-products-submitted-andas"
+  },
+  {
+   "id": "G162476",
+   "title": "In Vitro Release Test Studies for Topical Drug Products Submitted in ANDAs",
+   "status": "Draft",
+   "date": "2022-10-21",
+   "url": "https://www.fda.gov/media/162476/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/in-vitro-release-test-studies-topical-drug-products-submitted-andas"
+  },
+  {
+   "id": "G116720",
+   "title": "Incorporation of Physical-Chemical Identifiers into Solid Oral Dosage Form Drug Products for Anticounterfeiting: Guidance for Industry",
+   "status": "Final",
+   "date": "2011-10-11",
+   "url": "https://www.fda.gov/media/116720/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/incorporation-physical-chemical-identifiers-solid-oral-dosage-form-drug-products-anticounterfeiting"
+  },
+  {
+   "id": "G71627",
+   "title": "IND Exemptions for Studies of Lawfully Marketed Drug or Biological Products for the Treatment of Cancer: Guidance for Industry",
+   "status": "Final",
+   "date": "2004-01-15",
+   "url": "https://www.fda.gov/media/71627/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/ind-exemptions-studies-lawfully-marketed-drug-or-biological-products-treatment-cancer"
+  },
+  {
+   "id": "G70827",
+   "title": "IND Meetings for Human Drugs and Biologics Chemistry, Manufacturing, and Controls Information: Guidance for Industry",
+   "status": "Final",
+   "date": "2001-05-01",
+   "url": "https://www.fda.gov/media/70827/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/ind-meetings-human-drugs-and-biologics-chemistry-manufacturing-and-controls-information"
+  },
+  {
+   "id": "G71401",
+   "title": "Individual Product Bioequivalence Recommendations for Specific Products",
+   "status": "Final",
+   "date": "2010-06-10",
+   "url": "https://www.fda.gov/media/71401/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/individual-product-bioequivalence-recommendations-specific-products"
+  },
+  {
+   "id": "G70822",
+   "title": "INDs for Phase 2 and Phase 3 Studies Chemistry, Manufacturing, and Controls Information: Guidance for Industry",
+   "status": "Final",
+   "date": "2003-05-20",
+   "url": "https://www.fda.gov/media/70822/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/inds-phase-2-and-phase-3-studies-chemistry-manufacturing-and-controls-information"
+  },
+  {
+   "id": "G109915",
+   "title": "Information Requests and Discipline Review Letters Under the Generic Drug User Fee Amendments: Guidance for Industry",
+   "status": "Final",
+   "date": "2022-10-05",
+   "url": "https://www.fda.gov/media/109915/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/information-requests-and-discipline-review-letters-under-generic-drug-user-fee-amendments"
+  },
+  {
+   "id": "G154868",
+   "title": "Inspection of Injectable Products for Visible Particulates: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2021-12-16",
+   "url": "https://www.fda.gov/media/154868/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/inspection-injectable-products-visible-particulates"
+  },
+  {
+   "id": "G171902",
+   "title": "Institutional Review Board (IRB) Review of Individual Patient Expanded Access Submissions for Investigational Drugs and Biological Products: Guidance for IRBs and Clinical Investigators",
+   "status": "Final",
+   "date": "2023-09-11",
+   "url": "https://www.fda.gov/media/171902/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/institutional-review-board-irb-review-individual-patient-expanded-access-submissions-investigational"
+  },
+  {
+   "id": "G158416",
+   "title": "Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production - Level 2 revision: Guidance for Industry",
+   "status": "Final",
+   "date": "2022-05-16",
+   "url": "https://www.fda.gov/media/158416/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-oos-test-results-pharmaceutical-production-level-2-revision"
+  },
+  {
+   "id": "G154664",
+   "title": "Investigational New Drug Application Submissions for Individualized Antisense Oligonucleotide Drug Products for Severely Debilitating or Life-Threatening Diseases: Chemistry, Manufacturing, and Controls Recommendations, Guidance for Sponsor-Investigators : Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2021-12-07",
+   "url": "https://www.fda.gov/media/154664/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigational-new-drug-application-submissions-individualized-antisense-oligonucleotide-drug"
+  },
+  {
+   "id": "G79386",
+   "title": "Investigational New Drug Applications (INDs) - Determining Whether Human Research Studies Can Be Conducted Without an IND: Guidance for Clinical Investigators, Sponsors, and IRBs",
+   "status": "Final",
+   "date": "2013-09-10",
+   "url": "https://www.fda.gov/media/79386/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigational-new-drug-applications-inds-determining-whether-human-research-studies-can-be"
+  },
+  {
+   "id": "G77765",
+   "title": "Investigator Responsibilities — Protecting the Rights, Safety, and Welfare of Study Subjects: Guidance for Industry",
+   "status": "Final",
+   "date": "2009-10-23",
+   "url": "https://www.fda.gov/media/77765/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigator-responsibilities-protecting-rights-safety-and-welfare-study-subjects"
+  },
+  {
+   "id": "G78622",
+   "title": "Irritable Bowel Syndrome -- Clinical Evaluation of Products for Treatment",
+   "status": "Final",
+   "date": "2012-06-14",
+   "url": "https://www.fda.gov/media/78622/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/irritable-bowel-syndrome-clinical-evaluation-products-treatment"
+  },
+  {
+   "id": "G172170",
+   "title": "Labeling for Biosimilar and Interchangeable Biosimilar Products",
+   "status": "Draft",
+   "date": "2023-09-18",
+   "url": "https://www.fda.gov/media/172170/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/labeling-biosimilar-and-interchangeable-biosimilar-products"
+  },
+  {
+   "id": "G71836",
+   "title": "Labeling for Human Prescription Drug and Biological Products - Implementing the PLR Content and Format Requirements",
+   "status": "Final",
+   "date": "2013-02-25",
+   "url": "https://www.fda.gov/media/71836/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/labeling-human-prescription-drug-and-biological-products-implementing-plr-content-and-format"
+  },
+  {
+   "id": "G119755",
+   "title": "Labeling for Human Prescription Drug and Biological Products Approved Under the Accelerated Approval Regulatory Pathway",
+   "status": "Final",
+   "date": "2019-02-04",
+   "url": "https://www.fda.gov/media/119755/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/labeling-human-prescription-drug-and-biological-products-approved-under-accelerated-approval"
+  },
+  {
+   "id": "G77834",
+   "title": "Labeling for Human Prescription Drug and Biological Products — Determining Established Pharmacologic Class for Use in the Highlights of Prescribing Information",
+   "status": "Final",
+   "date": "2009-10-19",
+   "url": "https://www.fda.gov/media/77834/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/labeling-human-prescription-drug-and-biological-products-determining-established-pharmacologic-class"
+  },
+  {
+   "id": "G-limiting-use-certain-phthalates-excipients-cder-regulated-pr",
+   "title": "Limiting the Use of Certain Phthalates as Excipients in CDER-Regulated Products: Guidance for Industry",
+   "status": "Final",
+   "date": "2012-12-06",
+   "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/limiting-use-certain-phthalates-excipients-cder-regulated-products",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/limiting-use-certain-phthalates-excipients-cder-regulated-products"
+  },
+  {
+   "id": "G70837",
+   "title": "Liposome Drug Products: Chemistry, Manufacturing, and Controls; Human Pharmacokinetics and Bioavailability; and Labeling Documentation",
+   "status": "Final",
+   "date": "2018-04-05",
+   "url": "https://www.fda.gov/media/70837/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/liposome-drug-products-chemistry-manufacturing-and-controls-human-pharmacokinetics-and"
+  },
+  {
+   "id": "G162903",
+   "title": "M10 Bioanalytical Method Validation and Study Sample Analysis",
+   "status": "Final",
+   "date": "2022-11-04",
+   "url": "https://www.fda.gov/media/162903/download",
+   "issuer": "ICH",
+   "code": "M10",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m10-bioanalytical-method-validation-and-study-sample-analysis"
+  },
+  {
+   "id": "G164112",
+   "title": "M11 Clinical Electronic Structured Harmonised Protocol: Guidance Document, M11 Template, and Technical Specification Document",
+   "status": "Final",
+   "date": "2026-05-20",
+   "url": "https://www.fda.gov/media/164112/download",
+   "issuer": "ICH",
+   "code": "M11",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m11-clinical-electronic-structured-harmonised-protocol"
+  },
+  {
+   "id": "G161199",
+   "title": "M12 Drug Interaction Studies",
+   "status": "Final",
+   "date": "2024-08-02",
+   "url": "https://www.fda.gov/media/161199/download",
+   "issuer": "ICH",
+   "code": "M12",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m12-drug-interaction-studies"
+  },
+  {
+   "id": "G180488",
+   "title": "M12 Drug Interaction Studies: Questions and Answers",
+   "status": "Final",
+   "date": "2024-08-02",
+   "url": "https://www.fda.gov/media/180488/download",
+   "issuer": "ICH",
+   "code": "M12",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m12-drug-interaction-studies-questions-and-answers"
+  },
+  {
+   "id": "G165049",
+   "title": "M13A Bioequivalence for Immediate-Release Solid Oral Dosage Forms",
+   "status": "Final",
+   "date": "2024-10-30",
+   "url": "https://www.fda.gov/media/165049/download",
+   "issuer": "ICH",
+   "code": "M13A",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m13a-bioequivalence-immediate-release-solid-oral-dosage-forms"
+  },
+  {
+   "id": "G186703",
+   "title": "M13B Bioequivalence for Immediate-Release Solid Oral Dosage Forms: Additional Strengths Biowaiver: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2025-05-30",
+   "url": "https://www.fda.gov/media/186703/download",
+   "issuer": "ICH",
+   "code": "M13B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m13b-bioequivalence-immediate-release-solid-oral-dosage-forms-additional-strengths-biowaiver"
+  },
+  {
+   "id": "G179795",
+   "title": "M14 General Principles on Planning, Designing, Analyzing, and Reporting of Non-interventional Studies That Utilize Real-World Data for Safety Assessment of Medicines",
+   "status": "Final",
+   "date": "2026-03-03",
+   "url": "https://www.fda.gov/media/179795/download",
+   "issuer": "ICH",
+   "code": "M14",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m14-general-principles-planning-designing-analyzing-and-reporting-non-interventional-studies-utilize"
+  },
+  {
+   "id": "G184747",
+   "title": "M15 General Principles for Model-Informed Drug Development",
+   "status": "Final",
+   "date": "2026-06-02",
+   "url": "https://www.fda.gov/media/184747/download",
+   "issuer": "ICH",
+   "code": "M15",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m15-general-principles-model-informed-drug-development"
+  },
+  {
+   "id": "G71542",
+   "title": "M3(R2) Nonclinical Safety Studies for the Conduct of Human Clinical Trials and Marketing Authorization for Pharmaceuticals",
+   "status": "Final",
+   "date": "2010-01-21",
+   "url": "https://www.fda.gov/media/71542/download",
+   "issuer": "ICH",
+   "code": "M3(R2)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m3r2-nonclinical-safety-studies-conduct-human-clinical-trials-and-marketing-authorization"
+  },
+  {
+   "id": "G82725",
+   "title": "M3(R2)Nonclinical Safety Studies for the Conduct of Human Clinical Trials and Marketing Authorization for Pharmaceuticals: Questions and Answers",
+   "status": "Final",
+   "date": "2013-03-13",
+   "url": "https://www.fda.gov/media/82725/download",
+   "issuer": "ICH",
+   "code": "M3",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m3r2nonclinical-safety-studies-conduct-human-clinical-trials-and-marketing-authorization"
+  },
+  {
+   "id": "G71551",
+   "title": "M4 Organization of the Common Technical Document for the Registration of Pharmaceuticals for Human Use Guidance for Industry",
+   "status": "Final",
+   "date": "2017-10-03",
+   "url": "https://www.fda.gov/media/71551/download",
+   "issuer": "ICH",
+   "code": "M4",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m4-organization-common-technical-document-registration-pharmaceuticals-human-use-guidance-industry"
+  },
+  {
+   "id": "G71616",
+   "title": "M4: The CTD -- Efficacy Questions and Answers",
+   "status": "Final",
+   "date": "2004-12-01",
+   "url": "https://www.fda.gov/media/71616/download",
+   "issuer": "ICH",
+   "code": "M4",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m4-ctd-efficacy-questions-and-answers"
+  },
+  {
+   "id": "G71559",
+   "title": "M4: The CTD -- General Questions and Answers",
+   "status": "Final",
+   "date": "2004-12-22",
+   "url": "https://www.fda.gov/media/71559/download",
+   "issuer": "ICH",
+   "code": "M4",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m4-ctd-general-questions-and-answers"
+  },
+  {
+   "id": "G71581",
+   "title": "M4: The CTD -- Quality",
+   "status": "Final",
+   "date": "2001-08-01",
+   "url": "https://www.fda.gov/media/71581/download",
+   "issuer": "ICH",
+   "code": "M4",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m4-ctd-quality"
+  },
+  {
+   "id": "G71599",
+   "title": "M4: The CTD -- Quality Questions and Answers /Location Issues",
+   "status": "Final",
+   "date": "2004-06-09",
+   "url": "https://www.fda.gov/media/71599/download",
+   "issuer": "ICH",
+   "code": "M4",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m4-ctd-quality-questions-and-answers-location-issues"
+  },
+  {
+   "id": "G71658",
+   "title": "M4: The CTD -- Safety Questions and Answers",
+   "status": "Final",
+   "date": "2003-02-04",
+   "url": "https://www.fda.gov/media/71658/download",
+   "issuer": "ICH",
+   "code": "M4",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m4-ctd-safety-questions-and-answers"
+  },
+  {
+   "id": "G93569",
+   "title": "M4E(R2): The CTD – Efficacy",
+   "status": "Final",
+   "date": "2017-07-24",
+   "url": "https://www.fda.gov/media/93569/download",
+   "issuer": "ICH",
+   "code": "M4E(R2)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m4er2-ctd-efficacy"
+  },
+  {
+   "id": "G190641",
+   "title": "M4Q(R2) The Common Technical Document for the Registration of Pharmaceuticals for Human Use: Quality",
+   "status": "Draft",
+   "date": "2026-01-20",
+   "url": "https://www.fda.gov/media/190641/download",
+   "issuer": "ICH",
+   "code": "M4Q(R2)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m4qr2-common-technical-document-registration-pharmaceuticals-human-use-quality"
+  },
+  {
+   "id": "G185340",
+   "title": "M4S: The CTD -- Safety",
+   "status": "Final",
+   "date": "2001-08-01",
+   "url": "https://www.fda.gov/media/185340/download",
+   "issuer": "ICH",
+   "code": "M4S",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m4s-ctd-safety"
+  },
+  {
+   "id": "G71642",
+   "title": "M4S: The CTD -- Safety Appendices",
+   "status": "Final",
+   "date": "2001-08-01",
+   "url": "https://www.fda.gov/media/71642/download",
+   "issuer": "ICH",
+   "code": "M4S",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m4s-ctd-safety-appendices"
+  },
+  {
+   "id": "G71663",
+   "title": "M5International Conference on Harmonisation; Draft Guidance on M5 Data Elements and Standards for Drug Dictionaries",
+   "status": "Draft",
+   "date": "2005-09-06",
+   "url": "https://www.fda.gov/media/71663/download",
+   "issuer": "ICH",
+   "code": "M5",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m5international-conference-harmonisation-draft-guidance-m5-data-elements-and-standards-drug"
+  },
+  {
+   "id": "G170459",
+   "title": "M7(R2) ADDENDUM: APPLICATION OF THE PRINCIPLES OF THE ICH M7 GUIDELINE TO CALCULATION OF COMPOUND-SPECIFIC ACCEPTABLE INTAKES: Guidance for Industry",
+   "status": "Final",
+   "date": "2023-07-25",
+   "url": "https://www.fda.gov/media/170459/download",
+   "issuer": "ICH",
+   "code": "M7(R2)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m7r2-addendum-application-principles-ich-m7-guideline-calculation-compound-specific-acceptable"
+  },
+  {
+   "id": "G148472",
+   "title": "M9 Biopharmaceutics Classification System-Based Biowaivers",
+   "status": "Final",
+   "date": "2021-05-11",
+   "url": "https://www.fda.gov/media/148472/download",
+   "issuer": "ICH",
+   "code": "M9",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/m9-biopharmaceutics-classification-system-based-biowaivers"
+  },
+  {
+   "id": "G120721",
+   "title": "Master Protocols: Efficient Clinical Trial Design Strategies to Expedite Development of Oncology Drugs and Biologics Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2022-03-01",
+   "url": "https://www.fda.gov/media/120721/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/master-protocols-efficient-clinical-trial-design-strategies-expedite-development-oncology-drugs-and"
+  },
+  {
+   "id": "G125080",
+   "title": "Maximal Usage Trials for Topically Applied Active Ingredients Being Considered for Inclusion in an Over-The-Counter Monograph: Study Elements and Considerations",
+   "status": "Final",
+   "date": "2019-05-10",
+   "url": "https://www.fda.gov/media/125080/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/maximal-usage-trials-topically-applied-active-ingredients-being-considered-inclusion-over-counter"
+  },
+  {
+   "id": "G81974",
+   "title": "Media Fills for Validation of Aseptic Preparations for Positron Emission Tomography",
+   "status": "Final",
+   "date": "2012-04-11",
+   "url": "https://www.fda.gov/media/81974/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/media-fills-validation-aseptic-preparations-positron-emission-tomography"
+  },
+  {
+   "id": "G70973",
+   "title": "Medical Gases — Current Good Manufacturing Practice: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2025-11-28",
+   "url": "https://www.fda.gov/media/70973/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/medical-gases-current-good-manufacturing-practice"
+  },
+  {
+   "id": "G70953",
+   "title": "Metaproterenol Sulfate and Albuterol Metered Dose Inhalers In Vitro",
+   "status": "Final",
+   "date": "1989-06-27",
+   "url": "https://www.fda.gov/media/70953/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/metaproterenol-sulfate-and-albuterol-metered-dose-inhalers-vitro"
+  },
+  {
+   "id": "G70851",
+   "title": "Metered Dose Inhaler (MDI) and Dry Powder Inhaler (DPI) Drug Products--Quality Considerations",
+   "status": "Draft",
+   "date": "2018-04-19",
+   "url": "https://www.fda.gov/media/70851/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/metered-dose-inhaler-mdi-and-dry-powder-inhaler-dpi-drug-products-quality-considerations"
+  },
+  {
+   "id": "G152527",
+   "title": "Microbiological Quality Considerations in Non-Sterile Drug Manufacturing: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2021-09-29",
+   "url": "https://www.fda.gov/media/152527/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/microbiological-quality-considerations-non-sterile-drug-manufacturing"
+  },
+  {
+   "id": "G90986",
+   "title": "Mixing, Diluting, or Repackaging Biological Products Outside the Scope of an Approved Biologics License Application: Guidance for Industry",
+   "status": "Final",
+   "date": "2018-01-18",
+   "url": "https://www.fda.gov/media/90986/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/mixing-diluting-or-repackaging-biological-products-outside-scope-approved-biologics-license"
+  },
+  {
+   "id": "G70845",
+   "title": "Monoclonal Antibodies Used as Reagents in Drug Manufacturing",
+   "status": "Final",
+   "date": "2001-03-01",
+   "url": "https://www.fda.gov/media/70845/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/monoclonal-antibodies-used-reagents-drug-manufacturing"
+  },
+  {
+   "id": "G70857",
+   "title": "Nasal Spray and Inhalation Solution, Suspension, and Spray Drug Products--Chemistry, Manufacturing, and Controls Documentation: Guidance for Industry",
+   "status": "Final",
+   "date": "2002-07-05",
+   "url": "https://www.fda.gov/media/70857/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/nasal-spray-and-inhalation-solution-suspension-and-spray-drug-products-chemistry-manufacturing-and"
+  },
+  {
+   "id": "G70870",
+   "title": "NDAs: Impurities in Drug Substances",
+   "status": "Final",
+   "date": "2000-02-01",
+   "url": "https://www.fda.gov/media/70870/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/ndas-impurities-drug-substances"
+  },
+  {
+   "id": "G119278",
+   "title": "New and Revised Draft Q&As on Biosimilar Development and the BPCI Act (Revision 4): Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2026-03-09",
+   "url": "https://www.fda.gov/media/119278/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/new-and-revised-draft-qas-biosimilar-development-and-bpci-act-revision-4"
+  },
+  {
+   "id": "G191368",
+   "title": "New Clinical Investigation Exclusivity (3-Year Exclusivity) for Drug Products: Questions and Answers",
+   "status": "Draft",
+   "date": "2026-03-03",
+   "url": "https://www.fda.gov/media/191368/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/new-clinical-investigation-exclusivity-3-year-exclusivity-drug-products-questions-and-answers"
+  },
+  {
+   "id": "G159358",
+   "title": "Non-Penicillin Beta-Lactam Drugs: A CGMP Framework for Preventing Cross-Contamination: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2022-06-24",
+   "url": "https://www.fda.gov/media/159358/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/non-penicillin-beta-lactam-drugs-cgmp-framework-preventing-cross-contamination-0"
+  },
+  {
+   "id": "G79971",
+   "title": "Non-Penicillin Beta-Lactam Drugs: A CGMP Framework for Preventing Cross-Contamination: Guidance for Industry",
+   "status": "Final",
+   "date": "2013-04-17",
+   "url": "https://www.fda.gov/media/79971/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/non-penicillin-beta-lactam-drugs-cgmp-framework-preventing-cross-contamination"
+  },
+  {
+   "id": "G149688",
+   "title": "Oral Drug Products Administered Via Enteral Feeding Tube: In Vitro Testing and Labeling Recommendations: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2021-06-02",
+   "url": "https://www.fda.gov/media/149688/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/oral-drug-products-administered-enteral-feeding-tube-in-vitro-testing-and-labeling-recommendations"
+  },
+  {
+   "id": "G70877",
+   "title": "Orally Disintegrating Tablets: Guidance for Industry",
+   "status": "Final",
+   "date": "2008-12-16",
+   "url": "https://www.fda.gov/media/70877/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/orally-disintegrating-tablets"
+  },
+  {
+   "id": "G160167",
+   "title": "Orange Book Questions and Answers Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2022-07-22",
+   "url": "https://www.fda.gov/media/160167/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/orange-book-questions-and-answers-guidance-industry"
+  },
+  {
+   "id": "G83588",
+   "title": "Organ-Specific Warnings: Internal Analgesic, Antipyretic, and Antirheumatic Drug Products for Over-the-Counter Human Use —: Guidance for Industry",
+   "status": "Final",
+   "date": "2015-11-17",
+   "url": "https://www.fda.gov/media/83588/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/organ-specific-warnings-internal-analgesic-antipyretic-and-antirheumatic-drug-products-over-counter-0"
+  },
+  {
+   "id": "G71132",
+   "title": "Osteoarthritis: Structural Endpoints for the Development of Drugs",
+   "status": "Draft",
+   "date": "2018-08-23",
+   "url": "https://www.fda.gov/media/71132/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/osteoarthritis-structural-endpoints-development-drugs"
+  },
+  {
+   "id": "G89475",
+   "title": "Over-the-Counter Pediatric Oral Liquid Drug Products Containing Acetaminophen",
+   "status": "Final",
+   "date": "2015-08-05",
+   "url": "https://www.fda.gov/media/89475/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/over-counter-pediatric-oral-liquid-drug-products-containing-acetaminophen"
+  },
+  {
+   "id": "G116754",
+   "title": "Oversight of Clinical Investigations — A Risk-Based Approach to Monitoring: Guidance for Industry",
+   "status": "Final",
+   "date": "2013-08-07",
+   "url": "https://www.fda.gov/media/116754/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/oversight-clinical-investigations-risk-based-approach-monitoring"
+  },
+  {
+   "id": "G70885",
+   "title": "PAC-ATLS: Postapproval Changes - Analytical Testing Laboratory Sites: Guidance for Industry",
+   "status": "Final",
+   "date": "1998-04-28",
+   "url": "https://www.fda.gov/media/70885/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pac-atls-postapproval-changes-analytical-testing-laboratory-sites"
+  },
+  {
+   "id": "G71012",
+   "title": "PAT — A Framework for Innovative Pharmaceutical Development, Manufacturing, and Quality Assurance: Guidance for Industry",
+   "status": "Final",
+   "date": "2004-10-04",
+   "url": "https://www.fda.gov/media/71012/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pat-framework-innovative-pharmaceutical-development-manufacturing-and-quality-assurance"
+  },
+  {
+   "id": "G77832",
+   "title": "Patient-Reported Outcome Measures: Use in Medical Product Development to Support Labeling Claims: Guidance for Industry",
+   "status": "Final",
+   "date": "2009-12-09",
+   "url": "https://www.fda.gov/media/77832/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/patient-reported-outcome-measures-use-medical-product-development-support-labeling-claims"
+  },
+  {
+   "id": "G71013",
+   "title": "PET Drug Products - Current Good Manufacturing Practice (CGMP)",
+   "status": "Final",
+   "date": "2009-12-10",
+   "url": "https://www.fda.gov/media/71013/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pet-drug-products-current-good-manufacturing-practice-cgmp"
+  },
+  {
+   "id": "G81038",
+   "title": "PET Drugs--Current Good Manufacturing Practice (CGMP); Small Entity Compliance Guide",
+   "status": "Final",
+   "date": "2011-08-05",
+   "url": "https://www.fda.gov/media/81038/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pet-drugs-current-good-manufacturing-practice-cgmp-small-entity-compliance-guide"
+  },
+  {
+   "id": "G77196",
+   "title": "Pharmaceutical Components at Risk for Melamine Contamination: Guidance for Industry",
+   "status": "Final",
+   "date": "2009-08-06",
+   "url": "https://www.fda.gov/media/77196/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pharmaceutical-components-risk-melamine-contamination"
+  },
+  {
+   "id": "G122944",
+   "title": "Pharmacogenomic Data Submissions: Guidance for Industry",
+   "status": "Final",
+   "date": "2005-03-01",
+   "url": "https://www.fda.gov/media/122944/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pharmacogenomic-data-submissions"
+  },
+  {
+   "id": "G71311",
+   "title": "Pharmacokinetics in Patients with Impaired Hepatic Function: Study Design, Data Analysis, and Impact on Dosing",
+   "status": "Draft",
+   "date": "2026-09-02",
+   "url": "https://www.fda.gov/media/71311/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pharmacokinetics-patients-impaired-hepatic-function-study-design-data-analysis-and-impact-dosing"
+  },
+  {
+   "id": "G78573",
+   "title": "Pharmacokinetics in Patients with Impaired Renal Function — Study Design, Data Analysis, and Impact on Dosing",
+   "status": "Final",
+   "date": "2024-03-15",
+   "url": "https://www.fda.gov/media/78573/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pharmacokinetics-patients-impaired-renal-function-study-design-data-analysis-and-impact-dosing"
+  },
+  {
+   "id": "G71353",
+   "title": "Pharmacokinetics in Pregnancy — Study Design, Data Analysis, and Impact on Dosing and Labeling",
+   "status": "Draft",
+   "date": "2004-11-01",
+   "url": "https://www.fda.gov/media/71353/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pharmacokinetics-pregnancy-study-design-data-analysis-and-impact-dosing-and-labeling"
+  },
+  {
+   "id": "G162471",
+   "title": "Physicochemical and Structural (Q3) Characterization of Topical Drug Products Submitted in ANDAs",
+   "status": "Final",
+   "date": "2026-03-17",
+   "url": "https://www.fda.gov/media/162471/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/physicochemical-and-structural-q3-characterization-topical-drug-products-submitted-andas"
+  },
+  {
+   "id": "G101469",
+   "title": "Physiologically Based Pharmacokinetic Analyses — Format and Content Guidance for Industry",
+   "status": "Final",
+   "date": "2018-09-04",
+   "url": "https://www.fda.gov/media/101469/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/physiologically-based-pharmacokinetic-analyses-format-and-content-guidance-industry"
+  },
+  {
+   "id": "G173005",
+   "title": "Policy for Testing of Alcohol (Ethanol) and Isopropyl Alcohol for Methanol: Guidance for Industry",
+   "status": "Final",
+   "date": "2023-10-17",
+   "url": "https://www.fda.gov/media/173005/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/policy-testing-alcohol-ethanol-and-isopropyl-alcohol-methanol"
+  },
+  {
+   "id": "G128793",
+   "title": "Population Pharmacokinetics: Guidance for Industry",
+   "status": "Final",
+   "date": "2022-02-03",
+   "url": "https://www.fda.gov/media/128793/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/population-pharmacokinetics"
+  },
+  {
+   "id": "G71015",
+   "title": "Possible Dioxin/PCB Contamination of Drug and Biological Products",
+   "status": "Final",
+   "date": "1999-08-23",
+   "url": "https://www.fda.gov/media/71015/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/possible-dioxinpcb-contamination-drug-and-biological-products"
+  },
+  {
+   "id": "G108337",
+   "title": "Post-Complete Response Letter Clarification Teleconferences Between FDA and ANDA Applicants Under GDUFA Guidance for Industry",
+   "status": "Final",
+   "date": "2022-10-05",
+   "url": "https://www.fda.gov/media/108337/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/post-complete-response-letter-clarification-teleconferences-between-fda-and-anda-applicants-under"
+  },
+  {
+   "id": "G171785",
+   "title": "Post-Warning Letter Meetings Under GDUFA",
+   "status": "Final",
+   "date": "2025-06-20",
+   "url": "https://www.fda.gov/media/171785/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/post-warning-letter-meetings-under-gdufa"
+  },
+  {
+   "id": "G115733",
+   "title": "Postapproval Changes to Drug Substances Guidance for Industry",
+   "status": "Draft",
+   "date": "2018-09-11",
+   "url": "https://www.fda.gov/media/115733/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/postapproval-changes-drug-substances-guidance-industry"
+  },
+  {
+   "id": "G180206",
+   "title": "Postapproval Manufacturing Changes to Biosimilar and Interchangeable Biosimilar Products: Questions and Answers",
+   "status": "Final",
+   "date": "2026-10-09",
+   "url": "https://www.fda.gov/media/180206/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/postapproval-manufacturing-changes-biosimilar-and-interchangeable-biosimilar-products-questions-and"
+  },
+  {
+   "id": "G165746",
+   "title": "Potency Assay Considerations for Monoclonal Antibodies and Other Therapeutic Proteins Targeting Viral Pathogens",
+   "status": "Draft",
+   "date": "2023-03-01",
+   "url": "https://www.fda.gov/media/165746/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/potency-assay-considerations-monoclonal-antibodies-and-other-therapeutic-proteins-targeting-viral"
+  },
+  {
+   "id": "G86243",
+   "title": "Pre-Launch Activities Importation Requests (PLAIR): Guidance for Industry",
+   "status": "Final",
+   "date": "2022-03-01",
+   "url": "https://www.fda.gov/media/86243/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pre-launch-activities-importation-requests-plair"
+  },
+  {
+   "id": "G71650",
+   "title": "Premarketing Risk Assessment: Guidance for Industry",
+   "status": "Final",
+   "date": "2005-03-29",
+   "url": "https://www.fda.gov/media/71650/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/premarketing-risk-assessment"
+  },
+  {
+   "id": "G71017",
+   "title": "Preparation of Investigational New Drug Products (Human and Animal): Guidance for Industry",
+   "status": "Final",
+   "date": "1992-11-01",
+   "url": "https://www.fda.gov/media/71017/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/preparation-investigational-new-drug-products-human-and-animal"
+  },
+  {
+   "id": "G71021",
+   "title": "Process Validation: General Principles and Practices: Guidance for Industry",
+   "status": "Final",
+   "date": "2011-01-25",
+   "url": "https://www.fda.gov/media/71021/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/process-validation-general-principles-and-practices"
+  },
+  {
+   "id": "G179027",
+   "title": "Processes and Practices Applicable to Bioresearch Monitoring Inspections: Guidance for Industry",
+   "status": "Final",
+   "date": "2025-12-19",
+   "url": "https://www.fda.gov/media/179027/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/processes-and-practices-applicable-bioresearch-monitoring-inspections"
+  },
+  {
+   "id": "G165468",
+   "title": "Product-Specific Guidance Meetings Between FDA and ANDA Applicants Under GDUFA: Guidance for Industry",
+   "status": "Final",
+   "date": "2024-08-20",
+   "url": "https://www.fda.gov/media/165468/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/product-specific-guidance-meetings-between-fda-and-anda-applicants-under-gdufa"
+  },
+  {
+   "id": "G85520",
+   "title": "Providing Postmarket Periodic Safety Reports in the ICH E2C(R2) Format (Periodic Benefit-Risk Evaluation Report)",
+   "status": "Final",
+   "date": "2016-11-29",
+   "url": "https://www.fda.gov/media/85520/download",
+   "issuer": "ICH",
+   "code": "E2C(R2)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/providing-postmarket-periodic-safety-reports-ich-e2cr2-format-periodic-benefit-risk-evaluation"
+  },
+  {
+   "id": "G107302",
+   "title": "Providing Regulatory Submissions in Electronic Format --Content of the Risk Evaluation and Mitigation Strategies Document Using Structured Product Labeling: Guidance for Industry",
+   "status": "Final",
+   "date": "2020-12-23",
+   "url": "https://www.fda.gov/media/107302/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/providing-regulatory-submissions-electronic-format-content-risk-evaluation-and-mitigation-strategies"
+  },
+  {
+   "id": "G71129",
+   "title": "Providing Regulatory Submissions in Electronic Format — Content of Labeling",
+   "status": "Final",
+   "date": "2005-04-21",
+   "url": "https://www.fda.gov/media/71129/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/providing-regulatory-submissions-electronic-format-content-labeling"
+  },
+  {
+   "id": "G83477",
+   "title": "Pyrogen and Endotoxins Testing: Questions and Answers: Guidance for Industry",
+   "status": "Final",
+   "date": "2026-03-18",
+   "url": "https://www.fda.gov/media/83477/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pyrogen-and-endotoxins-testing-questions-and-answers"
+  },
+  {
+   "id": "G187161",
+   "title": "Q1 Stability Testing of Drug Substances and Drug Products: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2025-06-23",
+   "url": "https://www.fda.gov/media/187161/download",
+   "issuer": "ICH",
+   "code": "Q1",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q1-stability-testing-drug-substances-and-drug-products"
+  },
+  {
+   "id": "G71553",
+   "title": "Q10 Pharmaceutical Quality System",
+   "status": "Final",
+   "date": "2009-04-08",
+   "url": "https://www.fda.gov/media/71553/download",
+   "issuer": "ICH",
+   "code": "Q10",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q10-pharmaceutical-quality-system"
+  },
+  {
+   "id": "G80909",
+   "title": "Q11 Development and Manufacture of Drug Substances",
+   "status": "Final",
+   "date": "2012-11-20",
+   "url": "https://www.fda.gov/media/80909/download",
+   "issuer": "ICH",
+   "code": "Q11",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q11-development-and-manufacture-drug-substances"
+  },
+  {
+   "id": "G103162",
+   "title": "Q11 Development and Manufacture of Drug Substances--Questions and Answers (Chemical Entities and Biotechnological/Biological Entities)",
+   "status": "Final",
+   "date": "2018-02-26",
+   "url": "https://www.fda.gov/media/103162/download",
+   "issuer": "ICH",
+   "code": "Q11",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q11-development-and-manufacture-drug-substances-questions-and-answers-chemical-entities-and"
+  },
+  {
+   "id": "G148477",
+   "title": "Q12 Technical and Regulatory Considerations for Pharmaceutical Product Lifecycle Management Annex",
+   "status": "Final",
+   "date": "2021-05-11",
+   "url": "https://www.fda.gov/media/148477/download",
+   "issuer": "ICH",
+   "code": "Q12",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q12-technical-and-regulatory-considerations-pharmaceutical-product-lifecycle-management-annex"
+  },
+  {
+   "id": "G148476",
+   "title": "Q12 Technical and Regulatory Considerations for Pharmaceutical Product Lifecycle Management Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2021-05-11",
+   "url": "https://www.fda.gov/media/148476/download",
+   "issuer": "ICH",
+   "code": "Q12",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q12-technical-and-regulatory-considerations-pharmaceutical-product-lifecycle-management-guidance"
+  },
+  {
+   "id": "G165775",
+   "title": "Q13 Continuous Manufacturing of Drug Substances and Drug Products: Guidance for Industry",
+   "status": "Final",
+   "date": "2023-03-01",
+   "url": "https://www.fda.gov/media/165775/download",
+   "issuer": "ICH",
+   "code": "Q13",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q13-continuous-manufacturing-drug-substances-and-drug-products"
+  },
+  {
+   "id": "G161202",
+   "title": "Q14 Analytical Procedure Development",
+   "status": "Final",
+   "date": "2024-03-07",
+   "url": "https://www.fda.gov/media/161202/download",
+   "issuer": "ICH",
+   "code": "Q14",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q14-analytical-procedure-development"
+  },
+  {
+   "id": "G71707",
+   "title": "Q1A(R2) Stability Testing of New Drug Substances and Products",
+   "status": "Final",
+   "date": "2003-11-21",
+   "url": "https://www.fda.gov/media/71707/download",
+   "issuer": "ICH",
+   "code": "Q1A(R2)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q1ar2-stability-testing-new-drug-substances-and-products"
+  },
+  {
+   "id": "G71713",
+   "title": "Q1B Photostability Testing of New Drug Substances and Products",
+   "status": "Final",
+   "date": "1996-03-07",
+   "url": "https://www.fda.gov/media/71713/download",
+   "issuer": "ICH",
+   "code": "Q1B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q1b-photostability-testing-new-drug-substances-and-products"
+  },
+  {
+   "id": "G71715",
+   "title": "Q1C Stability Testing for New Dosage Forms",
+   "status": "Final",
+   "date": "1997-05-09",
+   "url": "https://www.fda.gov/media/71715/download",
+   "issuer": "ICH",
+   "code": "Q1C",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q1c-stability-testing-new-dosage-forms"
+  },
+  {
+   "id": "G71720",
+   "title": "Q1D Bracketing and Matrixing Designs for Stability Testing of New Drug Substances and Products",
+   "status": "Final",
+   "date": "2003-01-16",
+   "url": "https://www.fda.gov/media/71720/download",
+   "issuer": "ICH",
+   "code": "Q1D",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q1d-bracketing-and-matrixing-designs-stability-testing-new-drug-substances-and-products"
+  },
+  {
+   "id": "G71722",
+   "title": "Q1E Evaluation of Stability Data",
+   "status": "Final",
+   "date": "2004-06-08",
+   "url": "https://www.fda.gov/media/71722/download",
+   "issuer": "ICH",
+   "code": "Q1E",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q1e-evaluation-stability-data"
+  },
+  {
+   "id": "G161201",
+   "title": "Q2(R2) Validation of Analytical Procedures",
+   "status": "Final",
+   "date": "2024-03-06",
+   "url": "https://www.fda.gov/media/161201/download",
+   "issuer": "ICH",
+   "code": "Q2(R2)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q2r2-validation-analytical-procedures"
+  },
+  {
+   "id": "G71727",
+   "title": "Q3A(R) Impurities in New Drug Substances",
+   "status": "Final",
+   "date": "2008-06-06",
+   "url": "https://www.fda.gov/media/71727/download",
+   "issuer": "ICH",
+   "code": "Q3A",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3ar-impurities-new-drug-substances"
+  },
+  {
+   "id": "G71733",
+   "title": "Q3B(R) Impurities in New Drug Products (Revision 3)",
+   "status": "Final",
+   "date": "2006-08-04",
+   "url": "https://www.fda.gov/media/71733/download",
+   "issuer": "ICH",
+   "code": "Q3B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3br-impurities-new-drug-products-revision-3"
+  },
+  {
+   "id": "G71736",
+   "title": "Q3C Impurities: Residual Solvents",
+   "status": "Final",
+   "date": "1997-12-24",
+   "url": "https://www.fda.gov/media/71736/download",
+   "issuer": "ICH",
+   "code": "Q3C",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3c-impurities-residual-solvents_2011"
+  },
+  {
+   "id": "G133650",
+   "title": "Q3C Tables and List Rev. 4",
+   "status": "Final",
+   "date": "2018-08-01",
+   "url": "https://www.fda.gov/media/133650/download",
+   "issuer": "ICH",
+   "code": "Q3C",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3c-tables-and-list-rev-4"
+  },
+  {
+   "id": "G138334",
+   "title": "Q3C(R8) Impurities: Guidance for Residual Solvents: Guidance for Industry",
+   "status": "Final",
+   "date": "2021-12-10",
+   "url": "https://www.fda.gov/media/138334/download",
+   "issuer": "ICH",
+   "code": "Q3C(R8)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3cr8-impurities-guidance-residual-solvents"
+  },
+  {
+   "id": "G148474",
+   "title": "Q3D(R2) – Guideline for Elemental Impurities: International Council for Harmonisation; Guidance for Industry",
+   "status": "Final",
+   "date": "2022-09-14",
+   "url": "https://www.fda.gov/media/148474/download",
+   "issuer": "ICH",
+   "code": "Q3D(R2)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3dr2-guideline-elemental-impurities"
+  },
+  {
+   "id": "G189890",
+   "title": "Q3E Guideline for Extractables and Leachables",
+   "status": "Draft",
+   "date": "2025-11-28",
+   "url": "https://www.fda.gov/media/189890/download",
+   "issuer": "ICH",
+   "code": "Q3E",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3e-guideline-extractables-and-leachables"
+  },
+  {
+   "id": "G189891",
+   "title": "Q3E Guideline for Extractables and Leachables: Supporting Documentation: Class 3 Leachable Monographs",
+   "status": "Draft",
+   "date": "2025-11-28",
+   "url": "https://www.fda.gov/media/189891/download",
+   "issuer": "ICH",
+   "code": "Q3E",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q3e-guideline-extractables-and-leachables-supporting-documentation-class-3-leachable-monographs"
+  },
+  {
+   "id": "G77011",
+   "title": "Q4B Annex 10: Polyacrylamide Gel Electrophoresis General Chapter",
+   "status": "Final",
+   "date": "2010-09-12",
+   "url": "https://www.fda.gov/media/77011/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-annex-10-polyacrylamide-gel-electrophoresis-general-chapter"
+  },
+  {
+   "id": "G71222",
+   "title": "Q4B Annex 2: Test for Extractable Volume of Parenteral Preparations General Chapter",
+   "status": "Final",
+   "date": "2017-09-18",
+   "url": "https://www.fda.gov/media/71222/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-annex-2-test-extractable-volume-parenteral-preparations-general-chapter"
+  },
+  {
+   "id": "G71231",
+   "title": "Q4B Annex 3: Test for Particulate Contamination: Subvisible Particles General Chapter",
+   "status": "Final",
+   "date": "2009-01-09",
+   "url": "https://www.fda.gov/media/71231/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-annex-3-test-particulate-contamination-subvisible-particles-general-chapter"
+  },
+  {
+   "id": "G71241",
+   "title": "Q4B Annex 4A: Microbiological Examination of Non-Sterile Products: Microbial Enumeration Tests General Chapter",
+   "status": "Final",
+   "date": "2009-04-08",
+   "url": "https://www.fda.gov/media/71241/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-annex-4a-microbiological-examination-non-sterile-products-microbial-enumeration-tests-general"
+  },
+  {
+   "id": "G71267",
+   "title": "Q4B Annex 4B: Microbiological Examination of Non-Sterile Products: Tests for Specified Micro-organisms General Chapter",
+   "status": "Final",
+   "date": "2009-04-08",
+   "url": "https://www.fda.gov/media/71267/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-annex-4b-microbiological-examination-non-sterile-products-tests-specified-micro-organisms"
+  },
+  {
+   "id": "G71291",
+   "title": "Q4B Annex 4C: Microbiological Examination of Non-Sterile Products: Acceptance Criteria for Pharmaceutical Preparations and Substances for Pharmaceutical Use General Chapter",
+   "status": "Final",
+   "date": "2009-04-08",
+   "url": "https://www.fda.gov/media/71291/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-annex-4c-microbiological-examination-non-sterile-products-acceptance-criteria-pharmaceutical"
+  },
+  {
+   "id": "G71306",
+   "title": "Q4B Annex 5: Disintegration Test General Chapter",
+   "status": "Final",
+   "date": "2009-12-23",
+   "url": "https://www.fda.gov/media/71306/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-annex-5-disintegration-test-general-chapter"
+  },
+  {
+   "id": "G73112",
+   "title": "Q4B Annex 6: Uniformity of Dosage Units General Chapter",
+   "status": "Final",
+   "date": "2014-06-16",
+   "url": "https://www.fda.gov/media/73112/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-annex-6-uniformity-dosage-units-general-chapter"
+  },
+  {
+   "id": "G73122",
+   "title": "Q4B Annex 7 (R2): Dissolution Test General Chapter",
+   "status": "Final",
+   "date": "2011-06-24",
+   "url": "https://www.fda.gov/media/73122/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-annex-7-r2-dissolution-test-general-chapter"
+  },
+  {
+   "id": "G73134",
+   "title": "Q4B Annex 8: Sterility Test General Chapter",
+   "status": "Final",
+   "date": "2009-12-22",
+   "url": "https://www.fda.gov/media/73134/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-annex-8-sterility-test-general-chapter"
+  },
+  {
+   "id": "G77008",
+   "title": "Q4B Annex 9: Tablet Friability General Chapter",
+   "status": "Final",
+   "date": "2010-04-05",
+   "url": "https://www.fda.gov/media/77008/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-annex-9-tablet-friability-general-chapter"
+  },
+  {
+   "id": "G71214",
+   "title": "Q4B Annex I: Residue on Ignition/Sulphated Ash General Chapter",
+   "status": "Final",
+   "date": "2008-02-21",
+   "url": "https://www.fda.gov/media/71214/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-annex-i-residue-ignitionsulphated-ash-general-chapter"
+  },
+  {
+   "id": "G78958",
+   "title": "Q4B Evaluation and Recommendation of Pharmacopoeial Texts for Use in the ICH Annex 13: Bulk Density and Tapped Density of Powders General Chapter",
+   "status": "Final",
+   "date": "2013-05-28",
+   "url": "https://www.fda.gov/media/78958/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-evaluation-and-recommendation-pharmacopoeial-texts-use-ich-annex-13-bulk-density-and-tapped"
+  },
+  {
+   "id": "G78043",
+   "title": "Q4B Evaluation and Recommendation of Pharmacopoeial Texts for Use in the ICH Regions Annex 11: Capillary Electrophoresis General Chapter",
+   "status": "Final",
+   "date": "2010-09-03",
+   "url": "https://www.fda.gov/media/78043/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-evaluation-and-recommendation-pharmacopoeial-texts-use-ich-regions-annex-11-capillary"
+  },
+  {
+   "id": "G78048",
+   "title": "Q4B Evaluation and Recommendation of Pharmacopoeial Texts for Use in the ICH Regions Annex 12: Analytical Sieving General Chapter",
+   "status": "Final",
+   "date": "2010-09-02",
+   "url": "https://www.fda.gov/media/78048/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-evaluation-and-recommendation-pharmacopoeial-texts-use-ich-regions-annex-12-analytical-sieving"
+  },
+  {
+   "id": "G79183",
+   "title": "Q4B Evaluation and Recommendation of Pharmacopoeial Texts for Use in the ICH Regions: Annex 14: Bacterial Endotoxins Test General Chapter",
+   "status": "Final",
+   "date": "2013-10-23",
+   "url": "https://www.fda.gov/media/79183/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-evaluation-and-recommendation-pharmacopoeial-texts-use-ich-regions-annex-14-bacterial-endotoxins"
+  },
+  {
+   "id": "G71204",
+   "title": "Q4B Evaluation and Recommendation of Pharmacopoeial Texts for Use in the International Conference on Harmonisation Regions",
+   "status": "Final",
+   "date": "2008-02-20",
+   "url": "https://www.fda.gov/media/71204/download",
+   "issuer": "ICH",
+   "code": "Q4B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q4b-evaluation-and-recommendation-pharmacopoeial-texts-use-international-conference-harmonisation"
+  },
+  {
+   "id": "G163115",
+   "title": "Q5A(R2) Viral Safety Evaluation of Biotechnology Products Derived from Cell Lines of Human or Animal Origin",
+   "status": "Final",
+   "date": "2024-01-10",
+   "url": "https://www.fda.gov/media/163115/download",
+   "issuer": "ICH",
+   "code": "Q5A(R2)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q5ar2-viral-safety-evaluation-biotechnology-products-derived-cell-lines-human-or-animal-origin"
+  },
+  {
+   "id": "G71417",
+   "title": "Q5B Quality of Biotechnological Products: Analysis of the Expression Construct in Cells Used for Production of r-DNA Derived Protein Products",
+   "status": "Final",
+   "date": "1996-02-23",
+   "url": "https://www.fda.gov/media/71417/download",
+   "issuer": "ICH",
+   "code": "Q5B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q5b-quality-biotechnological-products-analysis-expression-construct-cells-used-production-r-dna"
+  },
+  {
+   "id": "G71441",
+   "title": "Q5C Quality of Biotechnological Products: Stability Testing of Biotechnological/Biological Products",
+   "status": "Final",
+   "date": "1996-07-01",
+   "url": "https://www.fda.gov/media/71441/download",
+   "issuer": "ICH",
+   "code": "Q5C",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q5c-quality-biotechnological-products-stability-testing-biotechnologicalbiological-products"
+  },
+  {
+   "id": "G71463",
+   "title": "Q5D Quality of Biotechnological/Biological Products: Derivation and Characterization of Cell Substrates Used for Production of Biotechnological/Biological Products; Availability",
+   "status": "Final",
+   "date": "1998-09-21",
+   "url": "https://www.fda.gov/media/71463/download",
+   "issuer": "ICH",
+   "code": "Q5D",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q5d-quality-biotechnologicalbiological-products-derivation-and-characterization-cell-substrates-used"
+  },
+  {
+   "id": "G71489",
+   "title": "Q5E Comparability of Biotechnological/Biological Products Subject to Changes in Their Manufacturing Process",
+   "status": "Final",
+   "date": "2005-06-30",
+   "url": "https://www.fda.gov/media/71489/download",
+   "issuer": "ICH",
+   "code": "Q5E",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q5e-comparability-biotechnologicalbiological-products-subject-changes-their-manufacturing-process"
+  },
+  {
+   "id": "G-q6a-specifications-test-procedures-and-acceptance-criteria-n",
+   "title": "Q6A Specifications: Test Procedures and Acceptance Criteria for New Drug Substances and New Drug Products: Chemical Substances",
+   "status": "Final",
+   "date": "2000-12-29",
+   "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q6a-specifications-test-procedures-and-acceptance-criteria-new-drug-substances-and-new-drug-products",
+   "issuer": "ICH",
+   "code": "Q6A",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q6a-specifications-test-procedures-and-acceptance-criteria-new-drug-substances-and-new-drug-products"
+  },
+  {
+   "id": "G71510",
+   "title": "Q6B Specifications: Test Procedures and Acceptance Criteria for Biotechnological/Biological Products",
+   "status": "Final",
+   "date": "1999-08-18",
+   "url": "https://www.fda.gov/media/71510/download",
+   "issuer": "ICH",
+   "code": "Q6B",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q6b-specifications-test-procedures-and-acceptance-criteria-biotechnologicalbiological-products"
+  },
+  {
+   "id": "G71518",
+   "title": "Q7 Good Manufacturing Practice Guidance for Active Pharmaceutical Ingredients Guidance for Industry",
+   "status": "Final",
+   "date": "2016-09-30",
+   "url": "https://www.fda.gov/media/71518/download",
+   "issuer": "ICH",
+   "code": "Q7",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q7-good-manufacturing-practice-guidance-active-pharmaceutical-ingredients-guidance-industry"
+  },
+  {
+   "id": "G112426",
+   "title": "Q7 Good Manufacturing Practice Guidance for Active Pharmaceutical Ingredients Questions and Answers Guidance for Industry",
+   "status": "Final",
+   "date": "2018-04-20",
+   "url": "https://www.fda.gov/media/112426/download",
+   "issuer": "ICH",
+   "code": "Q7",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q7-good-manufacturing-practice-guidance-active-pharmaceutical-ingredients-questions-and-answers"
+  },
+  {
+   "id": "G-q7a-good-manufacturing-practice-guidance-active-pharmaceutic",
+   "title": "Q7A Good Manufacturing Practice Guidance for Active Pharmaceutical Ingredients",
+   "status": "Final",
+   "date": "2001-08-01",
+   "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q7a-good-manufacturing-practice-guidance-active-pharmaceutical-ingredients",
+   "issuer": "ICH",
+   "code": "Q7A",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q7a-good-manufacturing-practice-guidance-active-pharmaceutical-ingredients"
+  },
+  {
+   "id": "G71535",
+   "title": "Q8(R2) Pharmaceutical Development",
+   "status": "Final",
+   "date": "2009-11-20",
+   "url": "https://www.fda.gov/media/71535/download",
+   "issuer": "ICH",
+   "code": "Q8(R2)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q8r2-pharmaceutical-development"
+  },
+  {
+   "id": "G83904",
+   "title": "Q8, Q9, & Q10 Questions and Answers -- Appendix: Q&As from Training Sessions (Q8, Q9, & Q10 Points to Consider)",
+   "status": "Final",
+   "date": "2012-08-13",
+   "url": "https://www.fda.gov/media/83904/download",
+   "issuer": "ICH",
+   "code": "Q8",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q8-q9-q10-questions-and-answers-appendix-qas-training-sessions-q8-q9-q10-points-consider"
+  },
+  {
+   "id": "G78668",
+   "title": "Q8, Q9, and Q10 Questions and Answers (R5)",
+   "status": "Final",
+   "date": "2026-05-29",
+   "url": "https://www.fda.gov/media/78668/download",
+   "issuer": "ICH",
+   "code": "Q8",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q8-q9-and-q10-questions-and-answers-r5"
+  },
+  {
+   "id": "G167721",
+   "title": "Q9(R1) Quality Risk Management",
+   "status": "Final",
+   "date": "2023-05-03",
+   "url": "https://www.fda.gov/media/167721/download",
+   "issuer": "ICH",
+   "code": "Q9(R1)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q9r1-quality-risk-management"
+  },
+  {
+   "id": "G98598",
+   "title": "Quality Attribute Considerations for Chewable Tablets Guidance for Industry",
+   "status": "Final",
+   "date": "2018-08-21",
+   "url": "https://www.fda.gov/media/98598/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/quality-attribute-considerations-chewable-tablets-guidance-industry"
+  },
+  {
+   "id": "G172937",
+   "title": "Quality Considerations for Topical Ophthalmic Drug Products",
+   "status": "Draft",
+   "date": "2023-12-27",
+   "url": "https://www.fda.gov/media/172937/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/quality-considerations-topical-ophthalmic-drug-products"
+  },
+  {
+   "id": "G71023",
+   "title": "Quality Systems Approach to Pharmaceutical Current Good Manufacturing Practice Regulations",
+   "status": "Final",
+   "date": "2006-10-02",
+   "url": "https://www.fda.gov/media/71023/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/quality-systems-approach-pharmaceutical-current-good-manufacturing-practice-regulations"
+  },
+  {
+   "id": "G193230",
+   "title": "Quantitative Systems Pharmacology (QSP)-Based Dose Selection for Minimum Anticipated Biological Effect Level (MABEL) in First-in-Human (FIH) Trials",
+   "status": "Draft",
+   "date": "2026-06-24",
+   "url": "https://www.fda.gov/media/193230/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/quantitative-systems-pharmacology-qsp-based-dose-selection-minimum-anticipated-biological-effect"
+  },
+  {
+   "id": "G119258",
+   "title": "Questions and Answers on Biosimilar Development and the BPCI Act: Guidance for Industry",
+   "status": "Final",
+   "date": "2026-10-09",
+   "url": "https://www.fda.gov/media/119258/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/questions-and-answers-biosimilar-development-and-bpci-act"
+  },
+  {
+   "id": "G-questions-and-answers-current-good-manufacturing-practices-d",
+   "title": "Questions and Answers on Current Good Manufacturing Practices for Drugs",
+   "status": "Final",
+   "date": "2018-03-30",
+   "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/questions-and-answers-current-good-manufacturing-practices-drugs",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/questions-and-answers-current-good-manufacturing-practices-drugs"
+  },
+  {
+   "id": "G152281",
+   "title": "Questions and Answers on Quality Related Controlled Correspondence Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2021-09-20",
+   "url": "https://www.fda.gov/media/152281/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/questions-and-answers-quality-related-controlled-correspondence-guidance-industry"
+  },
+  {
+   "id": "G170460",
+   "title": "Questions and Answers | M7(R2) Assessment and Control of DNA Reactive (Mutagenic) Impurities in Pharmaceuticals To Limit Potential Carcinogenic Risk: Guidance for Industry",
+   "status": "Final",
+   "date": "2023-07-25",
+   "url": "https://www.fda.gov/media/170460/download",
+   "issuer": "ICH",
+   "code": "M7(R2)",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/questions-and-answers-m7r2-assessment-and-control-dna-reactive-mutagenic-impurities-pharmaceuticals"
+  },
+  {
+   "id": "G170794",
+   "title": "Recommended Acceptable Intake Limits for Nitrosamine Drug Substance-Related Impurities",
+   "status": "Final",
+   "date": "2023-08-07",
+   "url": "https://www.fda.gov/media/170794/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/recommended-acceptable-intake-limits-nitrosamine-drug-substance-related-impurities"
+  },
+  {
+   "id": "G90572",
+   "title": "Recommended Warning for Over-the-Counter Acetaminophen-Containing Drug Products and Labeling Statements Regarding Serious Skin Reactions",
+   "status": "Final",
+   "date": "2017-01-11",
+   "url": "https://www.fda.gov/media/90572/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/recommended-warning-over-counter-acetaminophen-containing-drug-products-and-labeling-statements"
+  },
+  {
+   "id": "G99233",
+   "title": "Recurrent Herpes Labialis: Developing Drugs for Treatment and Prevention",
+   "status": "Final",
+   "date": "2017-11-08",
+   "url": "https://www.fda.gov/media/99233/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/recurrent-herpes-labialis-developing-drugs-treatment-and-prevention"
+  },
+  {
+   "id": "G89049",
+   "title": "Reference Product Exclusivity for Biological Products Filed Under Section 351(a) of the PHS Act",
+   "status": "Draft",
+   "date": "2014-08-04",
+   "url": "https://www.fda.gov/media/89049/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/reference-product-exclusivity-biological-products-filed-under-section-351a-phs-act"
+  },
+  {
+   "id": "G102360",
+   "title": "Referencing Approved Drug Products in ANDA Submissions Guidance for Industry",
+   "status": "Final",
+   "date": "2020-10-27",
+   "url": "https://www.fda.gov/media/102360/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/referencing-approved-drug-products-anda-submissions-guidance-industry"
+  },
+  {
+   "id": "G175083",
+   "title": "Reformulating Drug Products That Contain Carbomers Manufactured With Benzene",
+   "status": "Final",
+   "date": "2023-12-28",
+   "url": "https://www.fda.gov/media/175083/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/reformulating-drug-products-contain-carbomers-manufactured-benzene"
+  },
+  {
+   "id": "G81824",
+   "title": "Regulatory Classification of Pharmaceutical Co-Crystals",
+   "status": "Final",
+   "date": "2018-02-15",
+   "url": "https://www.fda.gov/media/81824/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/regulatory-classification-pharmaceutical-co-crystals"
+  },
+  {
+   "id": "G173286",
+   "title": "Remote Interactive Evaluations of Drug Manufacturing and Bioresearch Monitoring Facilities",
+   "status": "Draft",
+   "date": "2023-10-26",
+   "url": "https://www.fda.gov/media/173286/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/remote-interactive-evaluations-drug-manufacturing-and-bioresearch-monitoring-facilities"
+  },
+  {
+   "id": "G90978",
+   "title": "Repackaging of Certain Human Drug Products by Pharmacies and Outsourcing Facilities: Guidance for Industry",
+   "status": "Final",
+   "date": "2017-01-13",
+   "url": "https://www.fda.gov/media/90978/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/repackaging-certain-human-drug-products-pharmacies-and-outsourcing-facilities"
+  },
+  {
+   "id": "G186692",
+   "title": "Replacing Color Additives in Approved or Marketed Drug Products: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2025-05-29",
+   "url": "https://www.fda.gov/media/186692/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/replacing-color-additives-approved-or-marketed-drug-products"
+  },
+  {
+   "id": "G108398",
+   "title": "Requests for Reconsideration at the Division Level Under GDUFA",
+   "status": "Final",
+   "date": "2024-10-16",
+   "url": "https://www.fda.gov/media/108398/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/requests-reconsideration-division-level-under-gdufa"
+  },
+  {
+   "id": "G79401",
+   "title": "Residual Drug in Transdermal and Related Drug Delivery Systems: Guidance for Industry",
+   "status": "Final",
+   "date": "2011-08-17",
+   "url": "https://www.fda.gov/media/79401/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/residual-drug-transdermal-and-related-drug-delivery-systems"
+  },
+  {
+   "id": "G70928",
+   "title": "Residual Solvents in Drug Products Marketed in the United States: Guidance for Industry",
+   "status": "Final",
+   "date": "2009-11-25",
+   "url": "https://www.fda.gov/media/70928/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/residual-solvents-drug-products-marketed-united-states"
+  },
+  {
+   "id": "G191427",
+   "title": "Responding to FDA Form 483 Observations at the Conclusion of a Drug CGMP Inspection",
+   "status": "Draft",
+   "date": "2026-03-06",
+   "url": "https://www.fda.gov/media/191427/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/responding-fda-form-483-observations-conclusion-drug-cgmp-inspection"
+  },
+  {
+   "id": "G136170",
+   "title": "Restricted Delivery Systems: Flow Restrictors for Oral Liquid Drug Products Guidance for Industry",
+   "status": "Draft",
+   "date": "2020-03-17",
+   "url": "https://www.fda.gov/media/136170/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/restricted-delivery-systems-flow-restrictors-oral-liquid-drug-products-guidance-industry"
+  },
+  {
+   "id": "G162019",
+   "title": "Review of Drug Master Files in Advance of Certain ANDA Submissions Under GDUFA",
+   "status": "Final",
+   "date": "2024-10-17",
+   "url": "https://www.fda.gov/media/162019/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/review-drug-master-files-advance-certain-anda-submissions-under-gdufa"
+  },
+  {
+   "id": "G71025",
+   "title": "Review of FDA's Implementation of the Drug Export Amendments of 1986",
+   "status": "Final",
+   "date": "1989-11-01",
+   "url": "https://www.fda.gov/media/71025/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/review-fdas-implementation-drug-export-amendments-1986"
+  },
+  {
+   "id": "G175654",
+   "title": "Revising ANDA Labeling Following Revision of the RLD Labeling Guidance for Industry: Guidance for Industry",
+   "status": "Final",
+   "date": "2024-01-24",
+   "url": "https://www.fda.gov/media/175654/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/revising-anda-labeling-following-revision-rld-labeling-guidance-industry"
+  },
+  {
+   "id": "G158487",
+   "title": "Risk Management Plans to Mitigate the Potential for Drug Shortages",
+   "status": "Draft",
+   "date": "2022-05-19",
+   "url": "https://www.fda.gov/media/158487/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/risk-management-plans-mitigate-potential-drug-shortages"
+  },
+  {
+   "id": "G85124",
+   "title": "Safety Reporting Requirements for INDs and BA/BE Studies: Guidance for Industry and Investigators",
+   "status": "Final",
+   "date": "2026-10-19",
+   "url": "https://www.fda.gov/media/85124/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/safety-reporting-requirements-inds-and-babe-studies"
+  },
+  {
+   "id": "G163018",
+   "title": "Sameness Evaluations in an ANDA — Active Ingredients",
+   "status": "Draft",
+   "date": "2022-11-08",
+   "url": "https://www.fda.gov/media/163018/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/sameness-evaluations-anda-active-ingredients"
+  },
+  {
+   "id": "G189366",
+   "title": "Scientific Considerations in Demonstrating Biosimilarity to a Reference Product: Updated Recommendations for Assessing the Need for Comparative Efficacy Studies: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2025-10-29",
+   "url": "https://www.fda.gov/media/189366/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/scientific-considerations-demonstrating-biosimilarity-reference-product-updated-recommendations"
+  },
+  {
+   "id": "G117883",
+   "title": "Selection of the Appropriate Package Type Terms and Recommendations for Labeling Injectable Medical Products Packaged in Multiple-Dose, Single-Dose, and Single-Patient-Use Containers for Human Use: Guidance for Industry",
+   "status": "Final",
+   "date": "2018-10-03",
+   "url": "https://www.fda.gov/media/117883/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/selection-appropriate-package-type-terms-and-recommendations-labeling-injectable-medical-products"
+  },
+  {
+   "id": "G83966",
+   "title": "Self-Identification of Generic Drug Facilities, Sites, and Organizations; Guidance for Industry",
+   "status": "Final",
+   "date": "2016-09-23",
+   "url": "https://www.fda.gov/media/83966/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/self-identification-generic-drug-facilities-sites-and-organizations-guidance-industry"
+  },
+  {
+   "id": "G140410",
+   "title": "Setting Endotoxin Limits During Development of Investigational Oncology Drugs and Biological Products Guidance for Industry: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2020-07-28",
+   "url": "https://www.fda.gov/media/140410/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/setting-endotoxin-limits-during-development-investigational-oncology-drugs-and-biological-products"
+  },
+  {
+   "id": "G79676",
+   "title": "Size of Beads in Drug Products Labeled for Sprinkle Rev.1: Guidance for Industry",
+   "status": "Final",
+   "date": "2012-05-16",
+   "url": "https://www.fda.gov/media/79676/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/size-beads-drug-products-labeled-sprinkle-rev1"
+  },
+  {
+   "id": "G161902",
+   "title": "Size, Shape, and Other Physical Attributes of Generic Tablets and Capsules",
+   "status": "Final",
+   "date": "2022-10-03",
+   "url": "https://www.fda.gov/media/161902/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/size-shape-and-other-physical-attributes-generic-tablets-and-capsules"
+  },
+  {
+   "id": "G163638",
+   "title": "Statistical Approaches to Establishing Bioequivalence",
+   "status": "Final",
+   "date": "2026-05-29",
+   "url": "https://www.fda.gov/media/163638/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-approaches-establishing-bioequivalence"
+  },
+  {
+   "id": "G70878",
+   "title": "Statistical Information from the June 1999 Draft Guidance and Statistical Information for In Vitro Bioequivalence Data Posted on August 18, 1999",
+   "status": "Draft",
+   "date": "2003-04-11",
+   "url": "https://www.fda.gov/media/70878/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-information-june-1999-draft-guidance-and-statistical-information-in-vitro-bioequivalence"
+  },
+  {
+   "id": "G71026",
+   "title": "Sterile Drug Products Produced by Aseptic Processing — Current Good Manufacturing Practice: Guidance for Industry",
+   "status": "Final",
+   "date": "2004-10-04",
+   "url": "https://www.fda.gov/media/71026/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/sterile-drug-products-produced-aseptic-processing-current-good-manufacturing-practice"
+  },
+  {
+   "id": "G71442",
+   "title": "Submission Documentation for Sterilization Process Validation in Applications for Human and Veterinary Drug Products: Guidance for Industry",
+   "status": "Final",
+   "date": "1994-11-01",
+   "url": "https://www.fda.gov/media/71442/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/submission-documentation-sterilization-process-validation-applications-human-and-veterinary-drug"
+  },
+  {
+   "id": "G71461",
+   "title": "Submission of Documentation in Applications for Parametric Release of Human and Veterinary Drug Products Terminally Sterilized by Moist Heat Processes: Guidance for Industry",
+   "status": "Final",
+   "date": "2010-02-26",
+   "url": "https://www.fda.gov/media/71461/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/submission-documentation-applications-parametric-release-human-and-veterinary-drug-products"
+  },
+  {
+   "id": "G93012",
+   "title": "Submission of Quality Metrics Data Guidance for Industry",
+   "status": "Draft",
+   "date": "2016-11-25",
+   "url": "https://www.fda.gov/media/93012/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/submission-quality-metrics-data-guidance-industry"
+  },
+  {
+   "id": "G75535",
+   "title": "Submission of Summary Bioequivalence Data for Abbreviated New Drug Applications",
+   "status": "Final",
+   "date": "2011-05-06",
+   "url": "https://www.fda.gov/media/75535/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/submission-summary-bioequivalence-data-abbreviated-new-drug-applications"
+  },
+  {
+   "id": "G72548",
+   "title": "Submitting and Reviewing Complete Responses to Clinical Holds (Revised)",
+   "status": "Final",
+   "date": "2000-10-01",
+   "url": "https://www.fda.gov/media/72548/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/submitting-and-reviewing-complete-responses-clinical-holds-revised"
+  },
+  {
+   "id": "G193208",
+   "title": "Submitting Clinical Trial Datasets to Evaluate the Impact of Immunogenicity on the Pharmacokinetics of a Drug",
+   "status": "Final",
+   "date": "2026-06-18",
+   "url": "https://www.fda.gov/media/193208/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/submitting-clinical-trial-datasets-evaluate-impact-immunogenicity-pharmacokinetics-drug"
+  },
+  {
+   "id": "G71666",
+   "title": "Submitting Marketing Applications According to the ICH/CTD Format: General Considerations",
+   "status": "Draft",
+   "date": "2001-09-01",
+   "url": "https://www.fda.gov/media/71666/download",
+   "issuer": "ICH",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/submitting-marketing-applications-according-ichctd-format-general-considerations"
+  },
+  {
+   "id": "G-supac-ir-questions-and-answers-about-supac-ir-guidance",
+   "title": "SUPAC-IR Questions and Answers about SUPAC-IR Guidance",
+   "status": "Final",
+   "date": "1997-02-18",
+   "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/supac-ir-questions-and-answers-about-supac-ir-guidance",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/supac-ir-questions-and-answers-about-supac-ir-guidance"
+  },
+  {
+   "id": "G70949",
+   "title": "SUPAC-IR: Immediate-Release Solid Oral Dosage Forms: Scale-Up and Post-Approval Changes: Chemistry, Manufacturing and Controls, In Vitro Dissolution Testing, and In Vivo Bioequivalence Documentation",
+   "status": "Final",
+   "date": "1995-11-01",
+   "url": "https://www.fda.gov/media/70949/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/supac-ir-immediate-release-solid-oral-dosage-forms-scale-and-post-approval-changes-chemistry"
+  },
+  {
+   "id": "G70956",
+   "title": "SUPAC-MR: Modified Release Solid Oral Dosage Forms Scale-Up and Postapproval Changes: Chemistry, Manufacturing, and Controls; In Vitro Dissolution Testing and In Vivo Bioequivalence Documentation: Guidance for Industry",
+   "status": "Final",
+   "date": "1997-10-06",
+   "url": "https://www.fda.gov/media/70956/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/supac-mr-modified-release-solid-oral-dosage-forms-scale-and-postapproval-changes-chemistry"
+  },
+  {
+   "id": "G71141",
+   "title": "SUPAC-SS: Nonsterile Semisolid Dosage Forms; Scale-Up and Post-Approval Changes: Chemistry, Manufacturing and Controls; In Vitro Release Testing and In Vivo Bioequivalence Documentation: Guidance for Industry",
+   "status": "Final",
+   "date": "1997-05-01",
+   "url": "https://www.fda.gov/media/71141/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/supac-ss-nonsterile-semisolid-dosage-forms-scale-and-post-approval-changes-chemistry-manufacturing"
+  },
+  {
+   "id": "G85681",
+   "title": "SUPAC: Manufacturing Equipment Addendum",
+   "status": "Draft",
+   "date": "2014-12-02",
+   "url": "https://www.fda.gov/media/85681/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/supac-manufacturing-equipment-addendum"
+  },
+  {
+   "id": "G72106",
+   "title": "Supplement to 10/11/1984 letter about policies, procedures and implementation of the Act (Q&A format)",
+   "status": "Final",
+   "date": "1998-03-02",
+   "url": "https://www.fda.gov/media/72106/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/supplement-10111984-letter-about-policies-procedures-and-implementation-act-qa-format"
+  },
+  {
+   "id": "G119789",
+   "title": "Survey Methodologies to Assess REMS Goals That Relate to Knowledge",
+   "status": "Draft",
+   "date": "2019-02-01",
+   "url": "https://www.fda.gov/media/119789/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/survey-methodologies-assess-rems-goals-relate-knowledge"
+  },
+  {
+   "id": "G81626",
+   "title": "Tablet Scoring:Nomenclature, Labeling, and Data for Evaluation",
+   "status": "Final",
+   "date": "2013-03-13",
+   "url": "https://www.fda.gov/media/81626/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/tablet-scoringnomenclature-labeling-and-data-evaluation"
+  },
+  {
+   "id": "G75301",
+   "title": "The Use of Clinical Holds Following Clinical Investigator Misconduct: Guidance for Industry and Clinical Investigators",
+   "status": "Final",
+   "date": "2004-09-02",
+   "url": "https://www.fda.gov/media/75301/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/use-clinical-holds-following-clinical-investigator-misconduct"
+  },
+  {
+   "id": "G77799",
+   "title": "The Use of Mechanical Calibration of Dissolution Apparatus 1 and 2 – Current Good Manufacturing Practice (CGMP): Guidance for Industry",
+   "status": "Final",
+   "date": "2010-01-27",
+   "url": "https://www.fda.gov/media/77799/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/use-mechanical-calibration-dissolution-apparatus-1-and-2-current-good-manufacturing-practice-cgmp"
+  },
+  {
+   "id": "G142500",
+   "title": "The Use of Physiologically Based Pharmacokinetic Analyses — Biopharmaceutics Applications for Oral Drug Product Development, Manufacturing Changes, and Controls : Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2020-09-30",
+   "url": "https://www.fda.gov/media/142500/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/use-physiologically-based-pharmacokinetic-analyses-biopharmaceutics-applications-oral-drug-product"
+  },
+  {
+   "id": "G116580",
+   "title": "Third of a series of letters regarding the implementation of the Act",
+   "status": "Final",
+   "date": "1998-03-02",
+   "url": "https://www.fda.gov/media/116580/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/third-series-letters-regarding-implementation-act"
+  },
+  {
+   "id": "G162457",
+   "title": "Topical Dermatologic Corticosteroids: In Vivo Bioequivalence",
+   "status": "Final",
+   "date": "2026-07-14",
+   "url": "https://www.fda.gov/media/162457/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/topical-dermatologic-corticosteroids-in-vivo-bioequivalence"
+  },
+  {
+   "id": "G132674",
+   "title": "Transdermal and Topical Delivery Systems - Product Development and Quality Considerations",
+   "status": "Draft",
+   "date": "2019-11-21",
+   "url": "https://www.fda.gov/media/132674/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/transdermal-and-topical-delivery-systems-product-development-and-quality-considerations"
+  },
+  {
+   "id": "G132043",
+   "title": "Type V DMFs for CDER-Led Combination Products Using Device Constituent Parts With Electronics or Software Guidance for Industry",
+   "status": "Draft",
+   "date": "2019-10-29",
+   "url": "https://www.fda.gov/media/132043/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/type-v-dmfs-cder-led-combination-products-using-device-constituent-parts-electronics-or-software"
+  },
+  {
+   "id": "G99041",
+   "title": "Updating ANDA Labeling After the Marketing Application for the Reference Listed Drug Has Been Withdrawn Guidance for Industry",
+   "status": "Draft",
+   "date": "2016-07-11",
+   "url": "https://www.fda.gov/media/99041/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/updating-anda-labeling-after-marketing-application-reference-listed-drug-has-been-withdrawn-guidance"
+  },
+  {
+   "id": "G109124",
+   "title": "Use of a Drug Master File for Shared System REMS Submissions Guidance for Industry",
+   "status": "Draft",
+   "date": "2017-11-09",
+   "url": "https://www.fda.gov/media/109124/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/use-drug-master-file-shared-system-rems-submissions-guidance-industry"
+  },
+  {
+   "id": "G190505",
+   "title": "Use of Bayesian Methodology in Clinical Trials of Drug and Biological Products: Draft Guidance for Industry",
+   "status": "Draft",
+   "date": "2026-01-09",
+   "url": "https://www.fda.gov/media/190505/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/use-bayesian-methodology-clinical-trials-drug-and-biological-products"
+  },
+  {
+   "id": "G114872",
+   "title": "Use of Liquids and/or Soft Foods as Vehicles for Drug Administration: General Considerations for Selection and In Vitro Methods for Product Quality Assessments",
+   "status": "Draft",
+   "date": "2018-07-25",
+   "url": "https://www.fda.gov/media/114872/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/use-liquids-andor-soft-foods-vehicles-drug-administration-general-considerations-selection-and-vitro"
+  },
+  {
+   "id": "G128687",
+   "title": "Using the Inactive Ingredient Database Guidance for Industry",
+   "status": "Draft",
+   "date": "2019-07-11",
+   "url": "https://www.fda.gov/media/128687/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/using-inactive-ingredient-database-guidance-industry"
+  },
+  {
+   "id": "G71497",
+   "title": "Variations in Drug Products that May Be Included in a Single ANDA",
+   "status": "Final",
+   "date": "1998-12-01",
+   "url": "https://www.fda.gov/media/71497/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/variations-drug-products-may-be-included-single-anda"
+  },
+  {
+   "id": "G129537",
+   "title": "Vulvovaginal Candidiasis: Developing Drugs for Treatment",
+   "status": "Final",
+   "date": "2019-08-01",
+   "url": "https://www.fda.gov/media/129537/download",
+   "issuer": "FDA",
+   "code": "",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/vulvovaginal-candidiasis-developing-drugs-treatment"
+  }
+ ],
+ "not_loaded": [
+  {
+   "title": "Assessing User Fees Under the Generic Drug User Fee Amendments of 2017 Guidance for Industry",
+   "date": "2017-10-30",
+   "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/assessing-user-fees-under-generic-drug-user-fee-amendments-2017-guidance-industry",
+   "why": "FDA publishes no PDF for it"
+  },
+  {
+   "title": "Continuation of a series of letters communicating interim and informal generic drug policy and guidance. Availability of Policy and Procedure Guides, and further operational changes to the generic drug review program",
+   "date": "1990-06-01",
+   "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/continuation-series-letters-communicating-interim-and-informal-generic-drug-policy-and-guidance",
+   "why": "FDA publishes no PDF for it"
+  },
+  {
+   "title": "Seventh of a series of letters about the Act providing guidance on the \"130-day exclusivity\" provision of section 505(j)(4)(B)(iv) of the FD&C",
+   "date": "1988-07-29",
+   "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/seventh-series-letters-about-act-providing-guidance-130-day-exclusivity-provision-section-505j4biv",
+   "why": "FDA publishes no PDF for it"
+  }
+ ],
+ "orange_book": {
+  "file": "EOBZIP_2026_10.zip",
+  "refreshed": "2026-11-26"
+ },
+ "upcoming": {
+  "as_of": "2026-11-19"
+ }
+}

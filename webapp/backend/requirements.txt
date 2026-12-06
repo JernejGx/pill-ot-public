@@ -1,0 +1,4 @@
+fastapi
+uvicorn[standard]
+# engine deps (anthropic, openai, chromadb, rapidfuzz; deploy/requirements-server.txt)
+# already provided by the mewpdf conda env used for the pipeline

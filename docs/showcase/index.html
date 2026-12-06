@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pill-ot, End to End</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a technical film for a hiring manager or a pharma scientist: calm, exact, every number from the repo.
+   IDEA: one real FDA guidance (tiotropium, RLD 021395) followed from FDA's website to a cited answer, then the tools around it.
+   PICTURE: a 16:9 stage driven by one seekable timeline, with a step rail; the detail sits under it.
+   COLOUR and TYPE: Pill-ot teal on lab-paper; teal = words / engineering, violet = AI / meaning, amber = expert judgement, green = no AI; red only for a failed check. Instrument Sans + Plex Mono.
+   LAYOUT: title, the film with its scrubber, then "what you see" and "under the hood" side by side, then the human-in-the-lead band. */
+:root{color-scheme:light dark;
+--bg:light-dark(#EEF2F0,#0D1311);--panel:light-dark(#FFFFFF,#151D1A);--ink:light-dark(#14201C,#E4EBE8);--mute:light-dark(#56645F,#97A7A1);
+--line:light-dark(#D5DDDA,#2A3532);--acc:light-dark(#145C6E,#5FB3C4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1720px;margin:0 auto;padding:0 max(2vw,14px)}
+header{padding:18px 0 12px;display:flex;gap:10px 24px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:clamp(26px,2.6vw,34px);line-height:1.05;margin:0;letter-spacing:-.015em}
+.lede{font-size:16px;max-width:90ch;color:var(--mute);margin:0}
+/* film beside its text: the film is capped so film + controls fit the screen height */
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,410px);gap:16px;align-items:stretch}
+.film{max-width:calc((100vh - 150px)*16/9 + 20px);width:100%;justify-self:end}
+.side{position:relative}
+.side .in{position:absolute;inset:0;overflow:auto;display:flex;flex-direction:column;gap:10px;scrollbar-width:none}
+.side .in::-webkit-scrollbar{display:none}
+.side .in.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 36px),transparent);mask-image:linear-gradient(#000 calc(100% - 36px),transparent)}
+.side .card{padding:16px 18px}
+.side h2{font-size:21px!important}
+.side p,.side li{font-size:14.5px;line-height:1.5}
+@media(max-width:1100px){.main{grid-template-columns:1fr}.film{max-width:none}.side .in{position:static}}
+.lede a{color:var(--acc)}
+/* film */
+.film{background:#0E1714;border-radius:16px;padding:10px;box-shadow:0 18px 50px rgba(10,30,25,.25)}
+.vp{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#F6F8F7}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;color:#14201C;
+ font-family:"Instrument Sans",system-ui,sans-serif;background:#F6F8F7}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 4px 2px;color:#DDE6E2}
+.bar button{font:inherit;font-size:15px;color:#E9F1EE;background:#1B2925;border:1px solid #2E403A;border-radius:9px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.bar button:hover{border-color:#5FB3C4}.bar button:focus-visible{outline:2px solid #5FB3C4;outline-offset:2px}
+.scrub{position:relative;flex:1;height:44px;cursor:pointer;touch-action:none}
+.scrub .tr{position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:#2B3B36}
+.scrub .fi{position:absolute;left:0;top:19px;height:6px;border-radius:3px;background:#5FB3C4;width:0}
+.scrub .kn{position:absolute;top:13px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.scrub .tk{position:absolute;top:15px;width:2px;height:14px;background:#0E1714}
+.scrub:focus-visible{outline:2px solid #5FB3C4;outline-offset:2px;border-radius:6px}
+.time{font:13px "IBM Plex Mono",monospace;color:#9FB2AB;white-space:nowrap}
+/* captions */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.side .n{font-size:13px;color:var(--acc);font-weight:600}
+.side h2{line-height:1.15;margin:4px 0 8px;text-wrap:balance}
+.side p{margin:0 0 8px}
+.side h3{font-size:15px;margin:0 0 8px;color:var(--acc)}
+.side ul{margin:0;padding-left:18px}.side li{margin:0 0 6px}
+section.band{padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--line);margin-top:24px}
+section h2{font-size:28px;line-height:1.1;margin:0 0 8px}
+.sub{color:var(--mute);max-width:68ch;margin:0 0 20px}
+.lead{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.lead h3{margin:0 0 4px;font-size:17px}.lead p{margin:0;font-size:15px;color:var(--mute)}
+footer{padding:22px 0 46px;color:var(--mute);font-size:14px}
+@media(max-width:820px){.time{display:none}}
+/* ---------- stage internals (fixed 1600x900 coordinates) ---------- */
+#stage .A{position:absolute}
+#stage .sc{position:absolute;inset:0;opacity:0;will-change:opacity}
+#stage .o{opacity:0;will-change:opacity,transform}
+#stage .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+#stage .crd{background:#fff;border:1px solid #DCE3E0;border-radius:14px;box-shadow:0 8px 26px rgba(20,40,35,.08)}
+#stage .chip{display:inline-block;border-radius:999px;padding:6px 14px;font-size:17px;font-weight:600;white-space:nowrap}
+#stage .cT{background:#E2EFF2;color:#0F4F5F;border:1px solid #BFDCE3}
+#stage .cS{background:#FCF1DF;color:#875400;border:1px solid #F0D7A8}
+#stage .cA{background:#EEEAFE;color:#5137C8;border:1px solid #D7CDFA}
+#stage .cN{background:#E5F4EA;color:#1D6A3D;border:1px solid #BFE3CC}
+#stage .bdg{display:inline-block;border-radius:8px;padding:4px 11px;font-size:15px;font-weight:700;letter-spacing:.3px}
+#stage .k{color:#145C6E;font-weight:700}#stage .ka{color:#9A6100;font-weight:700}#stage .kv{color:#5137C8;font-weight:700}
+#stage .lbl{font-size:14px;font-weight:700;letter-spacing:1.5px;color:#7C8B86}
+#hdNum{left:80px;top:40px;font-size:17px;font-weight:700;color:#7C8B86;letter-spacing:2.5px}
+#hdTitle{left:80px;top:62px;font-size:50px;font-weight:700;letter-spacing:-1px;white-space:nowrap}
+#hdCap{left:80px;top:130px;font-size:24px;color:#4E5E59;width:1300px}
+#hdBadges{right:80px;top:48px;display:flex;gap:8px}
+#rail{left:80px;right:80px;bottom:34px;height:56px}
+#rail .rl{position:absolute;left:0;right:0;bottom:28px;height:2px;background:#DDE4E1}
+#rail .rf{position:absolute;left:0;bottom:28px;height:2px;background:#145C6E;width:0}
+#rail .st{position:absolute;bottom:0;transform:translateX(-50%);text-align:center;cursor:pointer;width:128px}
+#rail .dt{width:12px;height:12px;border-radius:50%;background:#CFD8D4;margin:0 auto 12px;transition:transform .3s}
+#rail .lb{font-size:15px;color:#93A19C;font-weight:600;white-space:nowrap}
+svg.ov{position:absolute;inset:0;width:1600px;height:900px;pointer-events:none;overflow:visible}
+svg.ov path{fill:none;stroke:#8FA19B;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1}
+svg.ov polygon{fill:#8FA19B;opacity:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1>Pill-ot, end to end</h1>
+ <p class="lede">One real FDA guidance, from FDA's website to a cited answer, then the tools around it. Every number is taken from the code and the corpus. <a href="https://pill-ot.com">pill-ot.com</a></p>
+</header>
+
+<div class="main">
+<div class="film">
+ <div class="vp" id="vp"><div id="stage" aria-hidden="true">
+
+  <div id="hdNum" class="A"></div><div id="hdTitle" class="A"></div><div id="hdCap" class="A"></div><div id="hdBadges" class="A"></div>
+
+  <!-- S0 TITLE -->
+  <div class="sc" id="s0">
+   <div class="A o" id="t0a" style="left:80px;top:300px;font-size:120px;font-weight:700;letter-spacing:-4px;line-height:1">Pill&#8209;ot</div>
+   <div class="A o" id="t0b" style="left:86px;top:440px;font-size:38px;color:#4E5E59">An AI assistant for generic drug development.<br><span style="color:#9A6100">The expert stays in the lead.</span></div>
+   <div class="A o" id="t0c" style="left:86px;top:580px;font-size:22px;color:#7C8B86">One real document all the way through: FDA's guidance for tiotropium bromide inhalation powder (RLD 021395)</div>
+  </div>
+
+  <!-- S1 COLLECT -->
+  <div class="sc" id="s1">
+   <div class="A crd o" id="c1frame" style="left:80px;top:200px;width:640px;height:560px;overflow:hidden">
+    <div style="height:42px;background:#EEF2F0;border-bottom:1px solid #DCE3E0;display:flex;align-items:center;gap:8px;padding:0 16px">
+     <i style="width:10px;height:10px;border-radius:50%;background:#E4676A"></i><i style="width:10px;height:10px;border-radius:50%;background:#E8B04B"></i><i style="width:10px;height:10px;border-radius:50%;background:#68B96A"></i>
+     <span class="mono" style="margin-left:14px;font-size:15px;color:#7C8B86">accessdata.fda.gov/scripts/cder/psg</span></div>
+    <div style="position:relative;height:518px;overflow:hidden"><img id="c1img" src="assets/fda_page_full.png" alt="" style="position:absolute;left:0;top:0;width:640px"></div>
+   </div>
+   <div class="A o" id="c1note" style="left:80px;top:772px;font-size:16px;color:#7C8B86">FDA's PSG page (screenshot, August 2026)</div>
+   <div class="A" id="c1fly" style="left:0;top:0;width:1600px;height:900px"></div>
+   <div class="A" style="left:1010px;top:230px;width:520px;text-align:center">
+    <div id="c1cnt" style="font-size:140px;font-weight:700;letter-spacing:-5px;line-height:1">0</div>
+    <div style="font-size:26px;color:#4E5E59">product-specific guidances</div>
+    <div class="o" id="c1sub" style="font-size:19px;color:#7C8B86;margin-top:8px">current to FDA's release of 19 November 2026</div>
+   </div>
+   <div class="A crd o" id="c1gg" style="left:1010px;top:520px;width:520px;padding:22px 26px">
+    <div style="font-size:42px;font-weight:700;line-height:1">407 <span style="font-size:22px;font-weight:600;color:#4E5E59">general guidances</span></div>
+    <div style="font-size:18px;color:#7C8B86;margin-top:8px">292 FDA · 115 ICH: how IVRT, IVPT, BE statistics, Q3 and the rest are done</div>
+    <div style="font-size:18px;color:#7C8B86;margin-top:10px">and beside them, the <span class="ka">Orange Book</span>, checked every week</div>
+   </div>
+  </div>
+
+  <!-- S2 EXTRACT -->
+  <div class="sc" id="s2">
+   <div class="A" id="e2A" style="left:0;top:0;width:1600px;height:900px">
+    <div class="A crd" style="left:80px;top:200px;width:500px;height:560px;overflow:hidden">
+     <img src="psg_page.png" alt="" style="position:absolute;left:0;top:0;width:500px">
+     <div id="e2veil" class="A" style="left:0;top:0;width:500px;height:0;background:rgba(20,92,110,.10)"></div>
+     <div id="e2scan" class="A" style="left:0;top:0;width:500px;height:4px;background:linear-gradient(90deg,transparent,#145C6E,transparent);opacity:0"></div>
+    </div>
+    <div class="A" style="left:80px;top:768px;font-size:16px;color:#7C8B86">Tiotropium PSG, page 2 (PDF)</div>
+    <div class="A crd" style="left:660px;top:200px;width:860px;height:560px;padding:26px 30px;overflow:hidden">
+     <div style="font-size:15px;font-weight:700;color:#145C6E;letter-spacing:2px;margin-bottom:10px">STRUCTURED TEXT</div>
+     <div id="e2txt" class="mono" style="font-size:18px;line-height:1.62;color:#1E2F2A"></div>
+    </div>
+   </div>
+   <div class="A" id="e2B" style="left:0;top:0;width:1600px;height:900px;opacity:0">
+    <div class="A" style="left:80px;top:206px;display:flex;gap:14px;align-items:center"><span style="font-size:30px;font-weight:700">Where plain extraction breaks</span><span class="bdg cA">AI · a language model reads the page</span></div>
+    <div class="A crd o" id="e2o0" style="left:80px;top:268px;width:700px;overflow:hidden"><div style="height:250px;display:flex;align-items:center;justify-content:center;background:#fff"><img src="assets/crop_tbl.png" alt="" style="max-width:96%;max-height:240px"></div><div style="padding:16px 22px;border-top:1px solid #EDF1EF"><div style="font-size:23px;font-weight:700">Rotated column headers</div><div style="font-size:17px;color:#7C8B86">kept as a table, never cut in two</div></div></div>
+    <div class="A crd o" id="e2o1" style="left:820px;top:268px;width:700px;overflow:hidden"><div style="height:250px;display:flex;align-items:center;justify-content:center;background:#fff"><img src="assets/crop_eq.png" alt="" style="max-width:96%;max-height:240px"></div><div style="padding:16px 22px;border-top:1px solid #EDF1EF"><div style="font-size:23px;font-weight:700">PBE equations</div><div style="font-size:17px;color:#7C8B86">kept as symbols, not scrambled characters</div></div></div>
+    <div class="A o" id="e2note" style="left:80px;top:690px;width:1440px;font-size:24px;color:#4E5E59">Get this wrong and the answer is wrong for ever, and <span class="k">nobody notices</span>. Scanned letters from the 1980s go through OCR.</div>
+   </div>
+  </div>
+
+  <!-- S3 CUT & CORRECT -->
+  <div class="sc" id="s3">
+   <div class="A" id="k3wrap" style="left:80px;top:200px;width:820px"></div>
+   <div class="A crd o" id="k3rule" style="left:960px;top:230px;width:560px;padding:24px 28px">
+    <div style="display:flex;gap:10px;align-items:center"><span class="bdg cT">CORRECTIVE LAYER</span><span class="mono" style="font-size:15px;color:#7C8B86">runs after the frozen chunker</span></div>
+    <div style="font-size:22px;margin-top:14px;line-height:1.45">A footnote fused into the study text is cut back out and kept with its study.</div>
+    <div style="display:flex;gap:30px;margin-top:20px">
+     <div><div style="font-size:52px;font-weight:700;line-height:1" id="k3r">0</div><div style="font-size:16px;color:#7C8B86">rules</div></div>
+     <div><div style="font-size:52px;font-weight:700;line-height:1" id="k3p">0</div><div style="font-size:16px;color:#7C8B86">hand patches</div></div>
+     <div style="font-size:17px;color:#4E5E59;align-self:end;width:200px">each with its written reason; text in = text out</div>
+    </div>
+   </div>
+   <div class="A o" id="k3sme" style="left:960px;top:560px;width:560px">
+    <span class="bdg cS">DOMAIN EXPERTISE</span>
+    <div style="font-size:22px;color:#4E5E59;margin-top:12px;line-height:1.5">Where a guidance divides is a <span class="ka">scientific</span> judgement. It is written down once as a data model, then applied to all 2,465.</div>
+   </div>
+  </div>
+
+  <!-- S4 LABEL -->
+  <div class="sc" id="s4">
+   <div class="A crd o" id="l4card" style="left:500px;top:210px;width:600px;height:430px;padding:24px 28px">
+    <div style="font-size:15px;font-weight:700;color:#145C6E;letter-spacing:2px">ONE PASSAGE · 021395, study 6, page 6</div>
+    <div class="mono" style="font-size:17px;line-height:1.6;margin-top:12px;color:#1E2F2A">6. Class of study: Bioequivalence<br>Type of study: Bioequivalence study with<br>pharmacokinetic endpoints<br>Design: Fasting, single-dose, two-way<br>crossover, in vivo with charcoal block</div>
+    <div style="height:1px;background:#EDF1EF;margin:16px 0 12px"></div>
+    <div style="font-size:16px;color:#7C8B86">written into the passage before it is embedded</div>
+   </div>
+   <div class="A o" id="l4inH" style="left:80px;top:220px;width:380px"><div style="font-size:22px;font-weight:700;color:#145C6E">Inside the passage</div><div style="font-size:17px;color:#7C8B86">only 3 fields shape the vector</div></div>
+   <div class="A o" id="l4outH" style="left:1150px;top:220px;width:380px"><div style="font-size:22px;font-weight:700;color:#9A6100">Kept outside, as fields</div><div style="font-size:17px;color:#7C8B86">never embedded, so they change in minutes</div></div>
+   <div class="A" id="l4chips" style="left:0;top:0;width:1600px;height:900px"></div>
+   <div class="A o" id="l4foot" style="left:80px;top:690px;width:1440px;font-size:24px;color:#4E5E59"><span class="ka">32 fields</span> per passage. A subject-matter expert defined what each one means and reviewed the labels.</div>
+  </div>
+
+  <!-- S5 INDEX -->
+  <div class="sc" id="s5">
+   <div class="A o" id="i5strip" style="left:80px;top:176px;display:flex;gap:10px;z-index:2"><span class="chip cT">① Word index · SQLite FTS5</span><span class="chip cA">② AI embedding model A · OpenAI</span><span class="chip" style="background:#F4F1FE;color:#6A55D8;border:1px solid #DDD5FB">③ AI embedding model B · Voyage</span></div>
+   <div class="A" id="i5A" style="left:0;top:0;width:1600px;height:900px">
+    <div class="A crd" id="i5card" style="left:80px;top:236px;width:560px;height:250px;padding:24px 28px;overflow:hidden">
+     <div id="i5txt" class="mono" style="font-size:17px;line-height:1.6;color:#1E2F2A">Tiotropium Bromide · inhalation powder · Option II<br>6. Class of study: Bioequivalence<br>Type of study: Bioequivalence study with<br>pharmacokinetic endpoints … charcoal block</div>
+     <div id="i5num" class="mono A" style="left:28px;top:24px;width:500px;font-size:16px;line-height:1.7;color:#5137C8;opacity:0"></div>
+    </div>
+    <div class="A o" id="i5a1" style="left:80px;top:516px;width:560px;font-size:21px;line-height:1.5"><span class="kv">AI embedding models ② and ③</span> each turn the passage into 1,024 numbers: its meaning as coordinates.</div>
+    <div class="A o" id="i5a2" style="left:80px;top:624px;width:560px;font-size:21px;line-height:1.5;color:#4E5E59">Passages that say similar things sit close together. A question is turned into numbers the same way; <b style="color:#14201C">the nearest passages are the candidates</b>.</div>
+    <canvas id="i5cv" class="A" width="860" height="620" style="left:680px;top:180px;width:860px;height:620px"></canvas>
+    <div class="A o" id="i5ill" style="left:1240px;top:760px;width:280px;text-align:right;font-size:14px;color:#93A19C">illustration, not the real vectors</div>
+   </div>
+   <div class="A" id="i5B" style="left:0;top:0;width:1600px;height:900px;opacity:0">
+    <div class="A" id="i5bh" style="left:80px;top:228px;font-size:26px;font-weight:700">Why three? One AI model would work. Two AI models plus the word index find more.</div>
+    <svg class="A" id="i5venn" style="left:80px;top:272px" width="600" height="310" viewBox="0 0 640 330">
+     <g id="vc0" opacity="0"><circle cx="200" cy="178" r="128" fill="#145C6E" fill-opacity=".14" stroke="#145C6E" stroke-width="3"/></g>
+     <g id="vc1" opacity="0"><circle cx="392" cy="150" r="128" fill="#5137C8" fill-opacity=".14" stroke="#5137C8" stroke-width="3"/></g>
+     <g id="vc2" opacity="0"><circle cx="440" cy="190" r="128" fill="#8C7AE6" fill-opacity=".14" stroke="#8C7AE6" stroke-width="3" stroke-dasharray="8 5"/></g>
+     <g font-family="Instrument Sans,sans-serif" text-anchor="middle">
+      <text id="vt0" opacity="0" x="148" y="182" font-size="17" font-weight="700" fill="#0F4F5F">① Words</text>
+      <text id="vt0b" opacity="0" x="148" y="204" font-size="14" fill="#0F4F5F">exact terms</text>
+      <text id="vt1" opacity="0" x="400" y="50" font-size="16" font-weight="700" fill="#5137C8">only ②</text>
+      <text id="vt3" opacity="0" x="424" y="168" font-size="18" font-weight="700" fill="#3E2AA8">② and ③ agree</text>
+      <text id="vt3b" opacity="0" x="424" y="190" font-size="14" fill="#3E2AA8">on most passages</text>
+      <text id="vt2" opacity="0" x="482" y="288"font-size="16" font-weight="700" fill="#6A55D8">only ③</text>
+     </g>
+    </svg>
+    <div class="A o" id="i5vill" style="left:80px;top:584px;font-size:14px;color:#93A19C">illustration: which passages each index finds for one question</div>
+    <div class="A" style="left:730px;top:280px;width:790px">
+     <div class="o" id="i5r0" style="display:flex;gap:14px;margin-bottom:18px"><i style="flex:0 0 18px;height:18px;border-radius:50%;background:#145C6E;margin-top:5px"></i><div style="font-size:19px;line-height:1.45"><b style="color:#145C6E">① Word index</b> finds the exact term: “charcoal block”, an RLD number, Cmax.</div></div>
+     <div class="o" id="i5r1" style="display:flex;gap:14px;margin-bottom:18px"><i style="flex:0 0 18px;height:18px;border-radius:50%;background:#5137C8;margin-top:5px"></i><div style="font-size:19px;line-height:1.45"><b style="color:#5137C8">② AI model A</b> (OpenAI) finds the same idea in other words.</div></div>
+     <div class="o" id="i5r2" style="display:flex;gap:14px;margin-bottom:18px"><i style="flex:0 0 18px;height:18px;border-radius:50%;background:#8C7AE6;margin-top:5px"></i><div style="font-size:19px;line-height:1.45"><b style="color:#6A55D8">③ AI model B</b> (Voyage) does the same job, but was trained differently. It agrees with ② on most passages and ranks some differently.</div></div>
+     <div class="o" id="i5r3" style="font-size:19px;line-height:1.45;background:#F2F0FD;border-radius:10px;padding:12px 16px">So ③ is a <b>second opinion</b>: a passage that ② ranks too low can still come in through ③.</div>
+    </div>
+    <div class="A o" id="i5mh" style="left:80px;top:614px;font-size:21px;font-weight:700">Measured before choosing: <span style="font-weight:500;color:#4E5E59">share of answer-holding passages found in the top 10</span></div>
+    <div class="A" id="i5bars" style="left:80px;top:652px;width:1440px"></div>
+   </div>
+  </div>
+
+  <!-- S6 LIST -->
+  <div class="sc" id="s6">
+   <div class="A crd" id="q6" style="left:80px;top:200px;width:1440px;padding:18px 26px;font-size:26px"><span style="color:#93A19C">?&nbsp;</span><span id="q6t"></span></div>
+   <div class="A" id="f6" style="left:80px;top:300px;width:470px"></div>
+   <div class="A crd o" id="f6nm" style="left:80px;top:606px;width:490px;padding:12px 16px"><span class="bdg cN">NO AI IN THIS STEP</span><div style="font-size:16px;line-height:1.45;margin-top:8px">Like <b>Ctrl+F over every passage</b> of the guidances the fields picked, with synonyms and FDA's abbreviations.</div><div style="font-size:15px;line-height:1.45;margin-top:6px;color:#4E5E59"><b style="color:#145C6E">① Word index</b> (step 5): ranks passages, keeps the best 40 → for answers<br><b style="color:#1D6A3D">List scan</b>: ranks nothing, keeps every match → for lists</div></div>
+   <div class="A crd o" id="t6" style="left:600px;top:300px;width:920px;padding:22px 26px">
+    <div style="font-size:21px;margin-bottom:12px"><b>24 inhalation PSGs</b> mention a charcoal block study. Among them:</div>
+    <div id="t6rows"></div>
+    <div class="o" id="t6more" style="font-size:16px;color:#7C8B86;padding-top:8px">… and 18 more in the table beside the answer</div>
+    <div class="o" id="t6cov" style="margin-top:12px;background:#FCF1DF;border-radius:10px;padding:12px 16px;font-size:19px">Mentioned in 24 PSGs · <span class="ka">the user picks what to read next</span></div>
+   </div>
+  </div>
+
+  <!-- S7 ANSWER -->
+  <div class="sc" id="s7">
+   <div class="A crd" id="q7" style="left:80px;top:196px;width:1440px;padding:16px 26px;font-size:24px"><span style="color:#93A19C">?&nbsp;</span><span id="q7t"></span></div>
+   <div class="A crd o" id="a7q" style="left:80px;top:400px;width:180px;padding:14px;text-align:center;font-size:19px;font-weight:700">Question</div>
+   <div class="A crd o" id="a7p" style="left:320px;top:310px;width:220px;padding:12px 14px;text-align:center"><div style="font-size:19px;font-weight:700">Planner</div><div style="font-size:15px;color:#7C8B86">search topics</div></div>
+   <div class="A crd o" id="a7r" style="left:320px;top:500px;width:220px;padding:12px 14px;text-align:center;background:#FFF9EE"><div style="font-size:19px;font-weight:700">Pill-ot's reading</div><div style="font-size:15px;color:#7C8B86">names · classes · terms</div></div>
+   <div class="A o" id="a7per" style="left:600px;top:270px;font-size:14px;color:#7C8B86">per search topic</div>
+   <div class="A" id="a7lanes" style="left:600px;top:290px;width:300px"></div>
+   <div class="A crd o" id="a7rrf" style="left:940px;top:300px;width:150px;height:330px;padding:12px;text-align:center"><div style="font-size:20px;font-weight:700">Fuse</div><div style="font-size:14px;color:#7C8B86;line-height:1.3">one list, ranked by all three</div><div id="a7fused" style="margin-top:8px"></div><div style="font-size:26px;font-weight:700;color:#145C6E">40</div><div style="font-size:13px;color:#7C8B86">to the AI</div></div>
+   <div class="A o" id="a7sel" style="left:1120px;top:300px;width:120px;height:330px"><svg width="120" height="330"><path d="M0 0 L120 70 L120 260 L0 330Z" fill="#EEEAFE"/></svg><div class="A" style="left:0;top:110px;width:120px;text-align:center"><div style="font-size:19px;font-weight:700;color:#5137C8">AI reads</div><div style="font-size:15px;color:#5137C8">keeps</div><div style="font-size:26px;font-weight:700;color:#5137C8;line-height:1.1">≤ 20</div></div></div>
+   <div class="A crd o" id="a7ans" style="left:1270px;top:286px;width:250px;height:360px;padding:16px">
+    <div style="font-size:19px;font-weight:700">Answer</div>
+    <div style="font-size:14px;color:#7C8B86;margin:6px 0 4px">PSG panel</div><div style="font-size:14px;line-height:1.4"><span class="chip cT" style="font-size:13px;padding:2px 8px">[1]</span> Tiotropium bromide, inhalation powder, p. 6</div>
+    <div style="font-size:14px;color:#7C8B86;margin:10px 0 4px">Guidance panel</div><div style="font-size:14px;line-height:1.4"><span class="chip cS" style="font-size:13px;padding:2px 8px">[a]</span> BE Studies with PK Endpoints … ANDA</div>
+   </div>
+   <div class="A crd o" id="a7txt" style="left:80px;top:660px;width:990px;padding:14px 20px;font-size:17px;line-height:1.5;min-height:104px"><span id="a7tt"></span></div>
+   <div class="A crd o" id="a7why" style="left:1100px;top:660px;width:420px;padding:14px 16px;font-size:15px;line-height:1.45;border-color:#D7CDFA">
+    <b style="color:#5137C8">Why a language model selects</b><br>A hosted reranker found more right passages (0.874 vs 0.845), but answers scored lower (2.34 vs 2.59). Measured, then rejected.</div>
+   <svg class="ov" id="a7ov"></svg>
+  </div>
+
+  <!-- S8 RESEARCH -->
+  <div class="sc" id="s8">
+   <div class="A crd o" id="r8q" style="left:80px;top:200px;width:520px;padding:20px 24px;font-size:20px;line-height:1.5"><div style="font-size:15px;color:#7C8B86;margin-bottom:6px">Research · one long question</div>For our acyclovir cream 5%: which batches go into IVRT and IVPT, which Q3 attributes must be compared, and which statistics apply to IVRT?</div>
+   <div class="A" id="r8pts" style="left:680px;top:200px;width:840px"></div>
+   <div class="A crd o" id="r8pause" style="left:680px;top:450px;width:840px;padding:16px 22px;background:#FFF9EE;border-color:#F0D7A8;font-size:20px"><b class="ka">Pill-ot pauses and asks:</b> Does the separate Q3 report document the batch comparisons?<div id="r8yes" class="o" style="margin-top:8px"><span class="chip cS">You: yes</span> <span style="font-size:16px;color:#7C8B86">the answer keeps the question it answered</span></div></div>
+   <div class="A crd o" id="r8rep" style="left:80px;top:630px;width:1440px;padding:16px 22px;display:flex;gap:26px;align-items:center;font-size:18px"><b>Report</b><span>one section per point, each with its own sources</span><span style="color:#7C8B86">“not addressed by the guidances” is checked before it is said</span></div>
+   <svg class="ov" id="r8ov"></svg>
+  </div>
+
+  <!-- S9 DOCUMENT CHECK -->
+  <div class="sc" id="s9">
+   <div class="A crd" id="d9doc" style="left:80px;top:196px;width:470px;height:600px;padding:22px 24px;overflow:hidden">
+    <div style="font-size:14px;font-weight:700;color:#A8422B;letter-spacing:1px">FICTIONAL EXAMPLE</div>
+    <div style="font-size:21px;font-weight:700;margin-top:4px">IVPT protocol · acyclovir cream 5%</div>
+    <div id="d9lines" style="margin-top:14px"></div>
+    <div id="d9head" class="A" style="left:0;top:0;width:470px;height:46px;background:rgba(20,92,110,.08);border-top:2px solid #145C6E;opacity:0"></div>
+   </div>
+   <div class="A" id="d9find" style="left:590px;top:196px;width:930px"></div>
+   <div class="A crd o" id="d9q" style="left:590px;top:626px;width:930px;padding:14px 20px">
+    <div style="display:flex;gap:14px;align-items:center;font-size:18px"><b>Every quote is checked against your document</b><span id="d9ok" style="color:#1D6A3D;font-weight:600"></span></div>
+    <div id="d9bad" class="o" style="margin-top:8px;display:flex;gap:12px;align-items:center;font-size:17px"><span>A quote that differs is caught:</span><span class="mono" style="background:#FBE9E4;color:#A8422B;padding:3px 8px;border-radius:6px">“RS lot R1, lot KX0417”</span><span>≠ the protocol: <b style="color:#A8422B">“not found in your document”</b></span></div>
+   </div>
+   <div class="A o" id="d9end" style="left:590px;top:758px;width:930px;font-size:21px"><span class="bdg cS">THE EXPERT DECIDES</span>&nbsp; Pill-ot marks the gaps; both texts stand side by side.</div>
+  </div>
+
+  <!-- S10 STATS -->
+  <div class="sc" id="s10">
+   <div class="A" id="x10A" style="left:0;top:0;width:1600px;height:900px">
+    <div class="A crd o" id="x10k" style="left:80px;top:196px;width:560px;padding:14px 20px">
+     <div class="lbl">PILL-OT KNOWS · AN ANSWER</div>
+     <div style="font-size:17px;margin-top:6px"><span class="chip cT" style="font-size:13px;padding:2px 8px">[1]</span> Acyclovir cream 5% · product-specific guidance</div>
+     <div id="x10btn" style="display:inline-block;margin-top:8px;font-size:15px;font-weight:700;color:#fff;background:#145C6E;border-radius:8px;padding:5px 12px">Calculate in Pill-ot Stats →</div>
+    </div>
+    <div class="A crd o" id="x10s" style="left:720px;top:196px;width:800px;padding:14px 20px;background:#F2F8F9">
+     <div class="lbl" style="color:#145C6E">PILL-OT STATS · A MODULE OF PILL-OT</div>
+     <div style="font-size:17px;margin-top:6px;line-height:1.45">Its own app at stats.pill-ot.com. Opens with the guidance's settings filled in: method, limits, number of cells. You add the lab data; it computes. No AI touches a number.</div>
+    </div>
+    <svg class="ov" id="x10ov"></svg>
+    <div class="A crd o" id="x10dat" style="left:80px;top:360px;width:330px;padding:16px 22px"><div style="font-size:15px;color:#7C8B86">Release rates, µg/cm²/√h (simulated)</div><div id="x10rows" class="mono" style="font-size:16px;line-height:1.7;margin-top:6px"></div></div>
+    <div class="A crd o" id="x10m" style="left:450px;top:380px;width:300px;padding:18px 22px">
+     <div style="font-size:21px;font-weight:700">IVRT · USP &lt;1724&gt;</div><div style="font-size:16px;color:#4E5E59;margin-top:6px">6 test × 6 reference cells → 36 T/R ratios; the 8th and 29th, ordered, are the 90% interval</div></div>
+    <div class="A o" id="x10plot" style="left:790px;top:350px;width:730px;height:260px"><svg width="730" height="260" id="x10svg"></svg></div>
+   </div>
+   <div class="A" id="x10B" style="left:0;top:0;width:1600px;height:900px;opacity:0">
+    <div class="A crd" id="x10doc" style="left:220px;top:192px;width:1160px;height:600px;padding:26px 36px;box-shadow:0 14px 40px rgba(20,40,35,.14)">
+     <div style="display:flex;justify-content:space-between;align-items:end;border-bottom:2px solid #145C6E;padding-bottom:10px">
+      <div><div class="lbl" style="color:#145C6E">PILL-OT STATS · STATISTICAL REPORT</div><div style="font-size:24px;font-weight:700;margin-top:2px">In vitro release test, USP &lt;1724&gt; · acyclovir cream 5%</div></div>
+      <div style="font-size:15px;color:#A8422B;font-weight:700">simulated data</div></div>
+     <div id="x10sec" style="display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;margin-top:16px"></div>
+     <div class="o" id="x10foot" style="position:absolute;left:36px;right:36px;bottom:18px;font-size:18px;color:#4E5E59;border-top:1px solid #E4EAE7;padding-top:10px">Every intermediate value is printed, so <b style="color:#14201C">a reviewer can redo the calculation by hand</b> from this page.</div>
+    </div>
+   </div>
+  </div>
+
+  <!-- S11 TESTED: A = the four layers and how they nest, B = a static check up close, C = one benchmark question scored -->
+  <div class="sc" id="s11">
+   <div class="A" id="v11A" style="left:0;top:0;width:1600px;height:900px">
+    <div class="A o" id="v11h" style="left:80px;top:198px;font-size:26px;font-weight:700">Four layers of testing, from the fastest to the most thorough</div>
+    <div class="A o" id="v11hd" style="left:80px;top:246px;width:1440px;display:grid;grid-template-columns:300px 390px 290px 210px 1fr;gap:0 10px;padding:0 18px" >
+     <span class="lbl">LAYER</span><span class="lbl">WHAT IT TESTS</span><span class="lbl">HOW MANY</span><span class="lbl">WHEN</span><span class="lbl">SCORED BY</span></div>
+    <div class="A" id="v11rows" style="left:80px;top:274px;width:1440px"></div>
+    <div class="A o" id="v11nl" style="left:80px;top:634px;font-size:18px"><b>The benchmark's 237 questions.</b> <span style="color:#5137C8;font-weight:700">In violet: the fixed 31 that form the release gate.</span></div>
+    <canvas id="v11q" class="A o" width="1440" height="58" style="left:80px;top:666px;width:1440px;height:58px"></canvas>
+    <div class="A o" id="v11nn" style="left:80px;top:736px;font-size:17px;color:#4E5E59">Static checks are not questions: they test the code and the data directly. Some questions are follow-ups inside a conversation, as real users ask.</div>
+   </div>
+   <div class="A" id="v11B" style="left:0;top:0;width:1600px;height:900px;opacity:0">
+    <div class="A o" id="v11bh" style="left:80px;top:198px;font-size:26px;font-weight:700"><span style="color:#145C6E">①</span> A static check, up close</div>
+    <div class="A crd o" id="v11ex" style="left:80px;top:250px;width:700px;padding:20px 24px;border-top:5px solid #145C6E">
+     <div class="lbl">ONE CHECK</div>
+     <div class="mono" style="font-size:19px;line-height:1.7;margin-top:8px"><span style="color:#7C8B86">GIVEN&nbsp;</span> a list of products on screen<br><span style="color:#7C8B86">USER&nbsp;&nbsp;</span> replies “019081”<br><span style="color:#7C8B86">EXPECT</span> one RLD number, never positions 0, 1, 9 …<br><span id="v11p0" style="color:#1D6A3D;font-weight:600;opacity:0">✓ pass</span></div>
+     <div class="lbl" style="margin-top:14px">TWO MORE, FROM 688</div>
+     <div style="font-size:17px;line-height:1.6;margin-top:4px;color:#4E5E59"><span id="v11p1" style="opacity:0">✓ a quote shortened with “[…]” is checked part by part<br></span><span id="v11p2" style="opacity:0">✓ every ingredient, misspelled 4 ways, still finds its product</span></div>
+    </div>
+    <canvas id="v11cv" class="A o" width="680" height="230" style="left:840px;top:256px;width:680px;height:230px"></canvas>
+    <div class="A o" id="v11sT" style="left:840px;top:496px;width:680px;font-size:19px;line-height:1.45"><b id="v11n">0</b> / 688 checks, run in a few minutes after every change. <b>A commit is refused unless all pass.</b></div>
+    <div class="A crd o" id="v11lim" style="left:80px;top:610px;width:1440px;padding:16px 22px;font-size:19px;line-height:1.5"><b>They catch</b> a rule that stops firing, a list that loses a member, a quote check that lets a changed number through. <b>They cannot judge</b> whether an answer is good. <span style="color:#5137C8;font-weight:700">That needs real answers, scored: ② and ③.</span></div>
+   </div>
+   <div class="A" id="v11C" style="left:0;top:0;width:1600px;height:900px;opacity:0">
+    <div class="A o" id="v11ch" style="left:80px;top:198px;font-size:26px;font-weight:700"><span style="color:#5137C8">② ③</span> One benchmark question, answered by the app and scored</div>
+    <div class="A crd o" id="v11it" style="left:80px;top:248px;width:520px;height:372px;padding:16px 20px;border-top:5px solid #9A6100">
+     <div class="lbl" style="color:#9A6100">ONE OF THE 237 QUESTIONS</div>
+     <div style="font-size:17px;font-weight:600;margin-top:6px;line-height:1.4">“In inhalation PSGs, how is a charcoal block PK study designed, and why is the charcoal used?”</div>
+     <div style="font-size:14px;color:#7C8B86;margin-top:10px">ANSWER KEY · facts a full answer must contain</div>
+     <div id="v11keys" style="font-size:15px;line-height:1.45"></div>
+     <div class="o" id="v11mn" style="font-size:15px;margin-top:8px"><span style="color:#A8422B;font-weight:700">MUST NOT</span> state the purpose of the charcoal as if quoted from the PSG</div>
+     <div class="o" id="v11ev" style="font-size:15px;margin-top:6px"><span style="color:#7C8B86">EVIDENCE</span> PSG 021395: <span class="mono" style="font-size:14px">“in vivo with charcoal block”</span> <span style="color:#1D6A3D;font-weight:600">✓ found</span></div>
+    </div>
+    <div class="A crd o" id="v11jd" style="left:630px;top:248px;width:420px;height:372px;padding:16px 20px;border-top:5px solid #5137C8">
+     <div class="lbl" style="color:#5137C8">THE AI JUDGE · 0 TO 3 POINTS</div>
+     <div id="v11sc" style="margin-top:8px"></div>
+     <div class="o" id="v11cal" style="font-size:15px;line-height:1.45;margin-top:6px;background:#FCF1DF;border-radius:8px;padding:8px 12px"><b class="ka">Checked by an expert first:</b> its scores were compared with a domain expert's before it was trusted. Now it runs automatically.</div>
+    </div>
+    <div class="A crd o" id="v11gc" style="left:1080px;top:248px;width:440px;height:372px;padding:16px 20px;border-top:5px solid #5137C8">
+     <div class="lbl" style="color:#5137C8">② RELEASE GATE · LATEST RELEASE</div>
+     <div style="font-size:16px;color:#4E5E59;margin-top:4px">31 questions × 3 points = 93 at most</div>
+     <div id="v11g" style="position:relative;height:170px;margin-top:14px"></div>
+     <div class="o" id="v11gT" style="font-size:22px;margin-top:12px"><b>89 of 93</b> <span style="font-size:16px;color:#4E5E59">· amber = one fact missing</span></div>
+    </div>
+    <div class="A crd o" id="v11t" style="left:80px;top:640px;width:700px;padding:14px 20px;font-size:17px;line-height:1.45"><span class="bdg cS">④ REAL USERS</span><br>Testers' questions become benchmark questions, and their <b>40 conversations</b> are re-run and read by a person on every major change.</div>
+    <div class="A crd o" id="v11m" style="left:820px;top:640px;width:700px;padding:14px 20px;font-size:17px;line-height:1.45"><span class="bdg cT">③ MEASURED FIRST</span><br>Every idea runs on all 237 questions before it ships. A reranker, cross-encoders, wider retrieval and a ban on abbreviations <b>looked right and measured worse</b>.</div>
+   </div>
+  </div>
+
+  <!-- S12 WHAT IT TAKES -->
+  <div class="sc" id="s12">
+   <div class="A" id="z12flow" style="left:80px;top:200px;width:1440px;height:180px"></div>
+   <div class="A o" id="z12leg" style="left:80px;top:378px;width:1440px;text-align:center"><span class="bdg cT">ENGINEERING</span>&nbsp; <span class="bdg cS">DOMAIN EXPERTISE</span>&nbsp; <span class="bdg cA">AI</span>&nbsp; <span class="bdg cN">NO AI</span></div>
+   <div class="A o" id="z12msg" style="left:80px;top:424px;width:1440px;text-align:center;font-size:22px;color:#4E5E59">No single part makes it work. A weak extraction, a wrong label or an untested change <b style="color:#14201C">each break the answer</b>.</div>
+   <div class="A" id="z12pairs" style="left:80px;top:478px;width:1440px"></div>
+   <div class="A o" id="z12tl" style="left:80px;top:600px;width:1440px;display:flex;justify-content:space-between;font-size:18px;color:#4E5E59"><span><b>Dec 2024</b> idea</span><span><b>Feb 2026</b> first commit</span><span><b>Jul 2026</b> first live</span><span><b>Oct 2026</b> hybrid search</span><span><b>Nov 2026</b> Stats · Research · document check</span></div>
+   <div class="A o" id="z12big" style="left:80px;top:684px;width:1440px;text-align:center;font-size:40px;font-weight:700">Pill-ot proposes. <span style="color:#9A6100">The expert decides.</span></div>
+  </div>
+
+  <div class="A" id="rail"></div>
+ </div></div>
+ <div class="bar">
+  <button id="play" aria-label="Pause">❚❚</button>
+  <button id="prev" aria-label="Previous chapter">⏮</button>
+  <button id="next" aria-label="Next chapter">⏭</button>
+  <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Position in the film" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="tr"></div><div class="fi" id="fill"></div><div id="ticks"></div><div class="kn" id="knob"></div></div>
+  <span class="time" id="time">0:00</span>
+  <button id="spd" aria-label="Playback speed">1×</button>
+ </div>
+</div>
+<aside class="side"><div class="in" id="sideIn">
+ <div class="card"><div class="n" id="cN"></div><h2 id="cT"></h2><div id="cB"></div></div>
+ <div class="card"><h3>Under the hood</h3><ul id="cX"></ul></div>
+</div></aside>
+</div>
+
+<section class="band">
+<h2>Human in the lead, human in the loop</h2>
+<p class="sub">Pill-ot is built to support an expert's judgement, not to replace it. Everything it shows can be traced to a guidance or to the user's own data, and the decision stays with the person who signs the submission.</p>
+<div class="lead">
+ <div class="card"><h3>Every fact has a source</h3><p>PSGs cited [1], [2] and general guidances [a], [b], in two panels, each linked to FDA's PDF.</p></div>
+ <div class="card"><h3>Lists the user can check</h3><p>Built from labelled fields, not by a model: the count, ten names, the whole table, and how many guidances mention the subject.</p></div>
+ <div class="card"><h3>Gaps marked, not judged</h3><p>The document check marks each gap with both texts side by side. The user decides what it means.</p></div>
+ <div class="card"><h3>Reviewed by hand</h3><p>Classification rules, drug classes and every corrective patch were reviewed by a subject-matter expert.</p></div>
+ <div class="card"><h3>Shaped by real users</h3><p>Regulatory scientists and domain experts tested it. Their questions joined the benchmark, and their conversations are re-run before every major change.</p></div>
+ <div class="card"><h3>From idea to live service</h3><p>Idea December 2024. Work from February 2026. First live July 2026. 51 releases since September 2026, each with its release note written before it ships.</p></div>
+</div>
+</section>
+<footer>Pill-ot is independent and not affiliated with the FDA. FDA pages shown are public US government documents. The protocol in chapter 9 is a fictional example with planted gaps; the Stats data in chapter 10 are simulated; the answer in chapter 7 is written from the PSG text to show the shape of an answer. Code: PolyForm Noncommercial 1.0.0.</footer>
+</div>
+
+<script>
+{
+// ================= chapters =================
+const C=[
+ {id:"s0",d:5000,rail:-1,num:"",title:"",cap:"",bd:[],
+  t:"Pill-ot, in one document",
+  b:["Pill-ot answers questions about FDA guidance for generic drugs. This film follows one real guidance, for tiotropium bromide inhalation powder, from FDA's website to a cited answer, and then shows the tools around it."],
+  x:["Corpus: 2,465 product-specific guidances (14,978 passages) and 407 general guidances, 292 FDA and 115 ICH (24,269 passages).","Two apps: Pill-ot Knows answers questions with sources; Pill-ot Stats runs the bioequivalence statistics.","Stack: a Python back end that streams answers, a React front end, a SQLite full-text index, two hosted embedding models, OpenAI language models to answer, and an Anthropic model as the test judge."]},
+ {id:"s1",d:13000,rail:0,num:"STEP 1",title:"Collect",cap:"FDA publishes the guidances one PDF at a time. A script keeps the whole set current.",bd:["T"],
+  t:"Collect every guidance, and keep it current",
+  b:["FDA lists its product-specific guidances on one page and revises them in batches. Pill-ot fetches only what is new or revised, adds the brand names people search by, and keeps the general guidances and the Orange Book beside them."],
+  x:["FDA's A–Z catalogue is scraped into a table (ingredient, route, form, RLD, date); a PDF is downloaded only when its date is new.","Brand names come from a free public drug-label API, because people search by the name they know.","Four listed PSGs are missing because their PDFs return 404 on FDA's own servers; the app says so in its footer.","General guidances: every FDA guidance tagged for generic drugs, every guidance a PSG cites, and the relevant ICH guidelines. A weekly job checks FDA's index for revisions and sends a notification.","Orange Book facts (reference product, reference standard, approved generics) are read from FDA's monthly data files."]},
+ {id:"s2",d:15000,rail:1,num:"STEP 2",title:"Extract",cap:"Every PDF becomes structured text, including the parts a plain converter destroys.",bd:["T","A"],
+  t:"From a PDF built for printing to text a machine can read",
+  b:["PDFs are made for paper. Tables, footnotes and equations must be recovered as structured text, or every later step inherits the mistake. A language model helps with the hard parts."],
+  x:["A layout-aware extractor converts each page to Markdown; a vision-language model is called on the regions where tables and equations need it.","Footnote markers are linked to their footnote text, so a footnote travels with the study it qualifies.","The revision line at the foot of each page (\"Recommended Oct 2017; Revised Nov 2023, Nov 2024; May 2026\") becomes the guidance's date history.","Scanned letters from the 1980s go through OCR; a guard flags any document whose extracted text is too short for its number of pages.","The first, text-only extractor was replaced after tables and equations came out scrambled."]},
+ {id:"s3",d:13000,rail:2,num:"STEP 3",title:"Cut & correct",cap:"Cut where the guidance divides: a study is a study, an option is an option.",bd:["S","T"],
+  t:"Cut at the natural seams, then correct",
+  b:["Each guidance is cut where it actually divides: header, option, study, footnote. The chunker is frozen; whatever it gets wrong is fixed in a corrective layer that runs after it, rule by rule, each with a written reason."],
+  x:["The cutter follows the guidance's own structure: header, option headings, \"Class of study\", dissolution, waivers, footnotes.","The cutter is frozen, so its output is reproducible. Corrections run after it as a separate layer: 75 rules and 37 one-off patches, each with a written reason.","Conservation checks: a correction may move text between passages but never lose or add a word; the run fails otherwise.","A defect found in one guidance is searched for across all 2,465 and fixed everywhere, not only where it was seen.","Rules work per document: a guidance that covers two dosage forms is treated as two documents."]},
+ {id:"s4",d:14000,rail:3,num:"STEP 4",title:"Label",cap:"Metadata: the part that decides what can ever be asked.",bd:["S"],
+  t:"Label every passage with what an expert would want to filter on",
+  b:["Each passage gets 32 fields: study type, statistical method, waiver, Q1/Q2 sameness, device, drug class and more. Only three of them are written into the text that is embedded; the rest stay outside as exact fields."],
+  x:["Fields include section type, study approach, class of study, statistical method, waivers, Q1/Q2 sameness, device, drug class and the revision dates.","Only section type, study approach and class of study are written into the text before it is embedded. The rest live beside the text as filters, so changing one takes minutes, with no re-embedding.","\"In vitro\" means a study with an explicit BE criterion (PBE, ABE, f2); any other in vitro test is labelled characterization.","Drug classes (ATC code, pharmacologic class, mechanism) come from public sources and were reviewed by hand; the number of guidances with no class is always disclosed.","Labels are set by rules, then reviewed in a purpose-built review tool."]},
+ {id:"s5",d:22000,rail:4,num:"STEP 5",title:"Index",cap:"One word index and two AI embedding models, over the same passages.",bd:["T","A"],
+  t:"Three indexes over the same passages, and why three",
+  b:["Words and meaning are indexed separately. A full-text index finds the exact term. An embedding model places every passage in a space of meaning, so a passage is found even when the question uses other words.","One meaning model would work. Pill-ot uses two: they agree on most passages, and a passage one of them ranks too low can still come in through the other. Words plus both models found more than words alone, as measured below.","These indexes serve search, which keeps the best candidates. Lists, the next step, need every match, so they do not use them."],
+  x:["Words: a SQLite FTS5 full-text index with Porter stemming, so \"block\", \"blocked\" and \"blocking\" match.","Meaning: OpenAI text-embedding-3-large and Voyage voyage-3.5, 1,024 numbers per passage each. A question is embedded the same way and compared by cosine similarity.","Measured on 75 PSG turns and 16 general-guidance turns: words alone put an answer-holding passage in the top 10 for 67% and 59%; words plus both models for 74% and 75%.","Long passages are split into pieces of up to 1,200 characters (200 repeated between pieces) for search only; a hit on any piece returns the whole passage, and a table is never split.","The cloud and the overlap circles are illustrations of the idea, not plots of the real vectors."]},
+ {id:"s6",d:13000,rail:5,num:"STEP 6",title:"Lists",cap:"Lists come from the labelled fields, never from a model.",bd:["N"],
+  t:"A list is counted, not generated",
+  b:["\"Which inhalation PSGs mention a charcoal block study?\" is answered from the labelled fields plus a scan of every passage. Tiotropium is one of the 24. Ten names go in the text, the whole list in a table, and the user picks what to read next.","A list does not use the search indexes from the previous step. Search keeps the best 40 candidates per topic, which is right for an answer and wrong for a list: a list must find every match."],
+  x:["First the labelled fields select the guidances (here: route = inhalation). Then every passage of those guidances is read with a word-boundary pattern for the term.","The term is expanded before the scan: FDA's own abbreviations harvested from the corpus, word forms, and a concept map (\"viscosity\" also finds \"rheology\").","Letters with two meanings (\"CI\") count only in guidances that use the meaning being asked for.","Counts on the stage are real: 56 inhalation PSGs, 24 of them mention a charcoal block study.","The answer writes at most ten names, gives the full list as a table, and says how many guidances mention the subject, so the user can judge coverage.","A language model writes only the sentence around the list; it never decides who is on it."]},
+ {id:"s7",d:17000,rail:6,num:"STEP 7",title:"Answer",cap:"40 + 40 + 40 candidates, fused to 40, the AI keeps up to 20, every statement cited.",bd:["A","T"],
+  t:"A content question: read twice, search three ways, cite everything",
+  b:["A planner turns the question into search topics while Pill-ot's own reading resolves the product, classes and terms.","For each topic, the three indexes from step 5 each return their best 40 passages: 40 + 40 + 40. The three lists are fused into one ranking, and the best 40 go to an AI model, which reads them and keeps up to 20 that answer the question. The writer cites each statement."],
+  x:["A planner model turns the question into up to five search topics; at the same time, rule-based reading resolves product and brand names, drug classes and terms.","Per topic, each of the three indexes returns 40 candidates. Reciprocal rank fusion merges them: a passage scores 1/(60 + rank) in each list, summed, so a passage high in several lists rises most. (60 is a constant of the formula, not a count.)","With several topics, every topic gets a share of the 40 before the rest is filled, so no part of the question is crowded out.","An AI model reads the 40 and keeps up to 20 that answer the question. A guidance the user names is read whole; a general guidance that a chosen PSG cites comes with it. A guidance the user names is read whole; a general guidance that a chosen PSG cites comes with it.","The writer cites every statement: PSGs [1], [2] in one panel, general guidances [a], [b] in another, each linked to FDA's PDF.","The answer text on the stage is written from the PSG's own words to show the shape of an answer."]},
+ {id:"s8",d:12000,rail:7,num:"STEP 8",title:"Research",cap:"A long question, researched point by point.",bd:["A"],
+  t:"Research mode: one point at a time",
+  b:["A question with several points is split, and each point is searched and answered from its own sources. When something is unclear, Pill-ot pauses and asks; the answer keeps the question it answered."],
+  x:["The question is split into points; each point gets its own planning, search and cited section, and the summary is written last, from the sections.","When a point is ambiguous, the run pauses with one question; the reply is stored together with the question it answers.","A \"not addressed by the guidances\" line is checked against the guidance text before it is shown."]},
+ {id:"s9",d:17000,rail:8,num:"STEP 9",title:"Check",cap:"Your protocol against the guidance, item by item.",bd:["A","T"],
+  t:"The document check: gaps marked, every quote verified",
+  b:["Attach a protocol, SAP or SOP. Pill-ot goes through the guidance's recommendations one by one and marks each gap, with the protocol's words beside the guidance's. Every quote is checked against the document. The expert decides what the gaps mean."],
+  x:["Accepts PDF or Word. Tables are read cell by cell; pages without a text layer are flagged rather than guessed.","The applicable guidances' recommendations are taken item by item; each is compared with the document, and every gap is marked with the protocol's words beside the guidance's.","Quote verification: every quote attributed to the document is matched against its text. A quote shortened with \"[…]\" is matched part by part, a table row as printed, and every word containing a digit must match exactly, so a changed lot code fails.","Tested on three fictional acyclovir protocols (Q3, IVRT, IVPT) with planted gaps; all four planted IVPT gaps are found."]},
+ {id:"s10",d:16000,rail:9,num:"STEP 10",title:"Stats",cap:"Pill-ot Stats: the statistics the guidances ask for, in a report anyone can redo.",bd:["N","S"],
+  t:"Pill-ot Stats: numbers a reviewer can redo by hand",
+  b:["Pill-ot Stats is the calculation module of Pill-ot. A guidance cited in an answer opens it with that guidance's settings filled in; the user adds the lab data. The result is a statistical report that lists the method, references, data, formulas and every intermediate value. It uses no language model."],
+  x:["Its own app at stats.pill-ot.com (access on request); a PSG cited in Pill-ot Knows links to it with that PSG's settings pre-filled. 104 IVRT parameter sets come from the PSGs.","Methods: average BE, reference-scaled average BE, population BE, f2 and bootstrap f2, Langmuir binding, size-distribution profiles (earth mover's distance, then PBE), IVRT (USP <1724>).","Deterministic code: no language model touches a number. IVRT reproduces SUPAC-SS's worked example and every rank SUPAC-SS and USP print.","IVRT: stage 1 takes all 36 T/R ratios of 6 × 6 cells; the 8th and 29th ordered ratios are the 90% interval, which must lie within 75–133.33%. If it does not, stage 2 uses 18 cells each (324 ratios, the 110th and 215th).","The data on the stage are simulated; the interval shown is computed from them."]},
+ {id:"s11",d:35000,rail:10,num:"STEP 11",title:"Tested",cap:"How do we know it still works tomorrow?",bd:["T","S"],
+  t:"Four layers of testing, and how they fit together",
+  b:["① Static checks test the code and the data on every change, with no AI. They cannot tell whether an answer is good.","③ The benchmark can: 237 questions with answer keys, answered by the real app and scored by an AI judge. ② The release gate is a fixed 31 of those 237 questions, run before every release, so every release is compared on the same ground.","④ Real testers' conversations are re-run and read by a person."],
+  x:["Words used here: a check is an automatic test of code or data, pass or fail. A question is one message to Pill-ot with an answer key. A conversation is one or more questions in a row, because users ask follow-ups.","① Static checks: 688, in 39 groups. No AI calls; a commit is refused unless all pass.","③ Benchmark: 237 questions in 201 conversations, across PSG content, lists, general guidances, real users' questions, research and impurities. Each key fact is tied to a quote checked against the corpus; some questions are held out and never tuned on. Every new idea runs on all 237 before it ships.","② Release gate: 31 of the 237, always the same 31. 3 points each, 93 at most; the latest release scored 89.","AI judge: scores each answer 0–3 against its key and must-not list (3 = every key fact, nothing wrong; 2 = one fact missing; 1 = several missing; 0 = wrong). Its scores were compared with a domain expert's before it was trusted; now it runs automatically. It comes from a different provider than the answering model.","④ Tester conversations: 40, re-run on every major change and read by a person."]},
+ {id:"s12",d:15000,rail:11,num:"",title:"What it takes",cap:"Not one part: every step needs something different.",bd:[],
+  t:"A strong AI assistant, the human in the lead",
+  b:["Engineering makes it run, domain expertise decides what is right, AI does the reading at scale, and plain code does the counting and the statistics. On screen, Pill-ot proposes: sources, lists, marked gaps, a reproducible report. The expert reads, chooses, judges and signs."],
+  x:["Engineering: the pipeline, the indexes, the app and the tests.","Domain expertise: the data model, the labels and their review, the answer keys, what counts as a gap.","AI: reading pages, planning searches, selecting passages, writing cited answers, judging test answers.","No AI: lists, counts and statistics, so they are exact and the same every time.","Idea December 2024; work from February 2026; first live July 2026; hybrid search October 2026; Stats, Research mode and the document check November 2026."]}
+];
+const RAIL=["Collect","Extract","Cut & correct","Label","Index","Lists","Answer","Research","Check","Stats","Tested","All parts"];
+// chapter timings are written at a brisk pace; SLOW stretches all of them evenly so a reader keeps up
+const SLOW=1.38;
+let acc=0;C.forEach(c=>{c.t0=acc;acc+=c.d*SLOW;c.t1=acc});const TOTAL=acc;
+
+// ================= helpers =================
+const $=id=>document.getElementById(id);
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const eo=t=>1-Math.pow(1-t,3);
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const W=(t,a,b)=>cl((t-a)/(b-a),0,1);
+const op=(el,v)=>{el.style.opacity=v};
+function pop(el,p,dy=22,dx=0,s=0){const e=eo(p);el.style.opacity=e;el.style.transform=`translate(${(1-e)*dx}px,${(1-e)*dy}px)`+(s?` scale(${1-s+s*e})`:"")}
+function swap(a,b,p){const e=eo(p);op($(a),1-e);op($(b),e);$(a).style.visibility=p>=1?"hidden":"visible";$(b).style.visibility=p<=0?"hidden":"visible"}
+const BD={T:["ENGINEERING","cT"],S:["DOMAIN EXPERTISE","cS"],A:["AI","cA"],N:["NO AI","cN"]};
+let rs=12345;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
+// arrows: path + head whose tip sits on the end point; the head shows only once the line is drawn
+function mkArrow(svg,id,d,hx,hy,ang){svg.insertAdjacentHTML("beforeend",`<path id="${id}" pathLength="1" d="${d}"/><polygon id="${id}h" points="-14,-7 0,0 -14,7" transform="translate(${hx},${hy}) rotate(${ang})"/>`)}
+function arw(id,p){const e=eio(cl(p,0,1));$(id).style.strokeDashoffset=1-e;$(id+"h").style.opacity=e>.97?1:0}
+
+// ================= static build =================
+$("rail").innerHTML='<div class="rl"></div><div class="rf" id="rf"></div>'+RAIL.map((s,i)=>`<div class="st" data-i="${i}" style="left:${i*100/(RAIL.length-1)}%"><div class="dt" id="rd${i}"></div><div class="lb" id="rlb${i}">${s}</div></div>`).join("");
+// S1 flying pages
+$("c1fly").innerHTML=Array.from({length:22},(_,i)=>`<div class="A" id="fp${i}" style="width:70px;height:92px;background:#fff;border:1px solid #D2DBD7;border-radius:4px;box-shadow:0 4px 12px rgba(20,40,35,.16);opacity:0;padding:8px 7px">${"<i style='display:block;height:4px;background:#DDE5E2;border-radius:2px;margin:0 0 6px'></i>".repeat(7)}</div>`).join("");
+// S2 lines (page 2 of the tiotropium PSG)
+const E2=['<span style="color:#145C6E">## Recommended studies · Option I</span>','',
+ '1. Class of study: Bioequivalence','&nbsp;&nbsp; Type of study: Single actuation content (SAC)','&nbsp;&nbsp; Design: performed at the beginning (B), middle (M)','&nbsp;&nbsp; and end (E) lifestages<span style="color:#9A6100">[3,4,5]</span> at 20, 39, 60 L/min','&nbsp;&nbsp; Strength: EQ 0.018 mg Base/inh',
+ '&nbsp;&nbsp; <b>BE based on:</b> PBE analysis of SAC · see PSG 020929<span style="color:#9A6100">[a]</span>','',
+ '2. Class of study: Bioequivalence','&nbsp;&nbsp; Type of study: Aerodynamic particle size (APSD)','',
+ '<span style="color:#9A6100">&gt; [3] B, M and E lifestage represent the first actuation,</span>','<span style="color:#9A6100">&gt; the one at 50% of the labeled number, and the last…</span>'];
+$("e2txt").innerHTML=E2.map((l,i)=>`<div id="e2l${i}" style="opacity:0;white-space:nowrap">${l||"&nbsp;"}</div>`).join("");
+// S3 blocks
+const K3=[["Header","tiotropium bromide · inhalation powder · RLD 021395","#145C6E"],["Option I","in vitro studies + PK study","#145C6E"],["Study 1","Single actuation content (SAC) · PBE","#1D8A74"],["Study 2","Aerodynamic particle size distribution","#1D8A74"],["Footnote [3]","what the B, M and E lifestages mean","#9A6100"]];
+$("k3wrap").innerHTML=K3.map((b,i)=>`<div class="crd o" id="kb${i}" style="position:relative;padding:14px 22px;display:flex;gap:18px;align-items:center;margin-bottom:12px"><i style="width:7px;height:38px;border-radius:4px;background:${b[2]}"></i><div><div style="font-size:22px;font-weight:700">${b[0]}</div><div style="font-size:17px;color:#7C8B86">${b[1]}</div></div><span id="kbm${i}" class="chip cT" style="position:absolute;right:16px;top:20px;font-size:14px;opacity:0">rule · footnote restored</span></div>`).join("");
+// S4 chips
+const IN=[["class: Bioequivalence","cT"],["approach: pharmacokinetic","cT"],["section: study","cT"]];
+const OUT=[["route: inhalation","cS"],["dosage form: powder","cS"],["drug class: anticholinergic","cS"],["statistics: ABE (90% CI)","cS"],["design: charcoal block","cS"],["option: II","cS"],["page 6","cS"],["revised May 2026","cS"]];
+$("l4chips").innerHTML=IN.map((c,i)=>`<span class="A chip ${c[1]} o" id="li${i}" style="left:80px;top:${300+i*52}px">${c[0]}</span>`).join("")+OUT.map((c,i)=>`<span class="A chip ${c[1]} o" id="lo${i}" style="left:1150px;top:${290+i*46}px">${c[0]}</span>`).join("");
+// S5 numbers + bars
+$("i5num").textContent="[ "+Array.from({length:48},()=>((rnd()*2-1).toFixed(3))).join(", ")+" … ]";
+const B5=[["PSG questions",.67,.74],["General-guidance questions",.59,.75]];
+$("i5bars").innerHTML=B5.map((b,g)=>`<div style="display:grid;grid-template-columns:260px 1fr;align-items:center;gap:6px 16px;margin-bottom:14px"><div style="font-size:18px;font-weight:600;grid-row:span 2">${b[0]}</div>
+ <div style="display:flex;align-items:center;gap:10px"><i id="bw${g}" style="display:block;height:22px;border-radius:4px;background:#145C6E;width:${b[1]*1000}px;transform-origin:left;transform:scaleX(0)"></i><span class="o" id="bwl${g}" style="font-size:16px;white-space:nowrap"><b>${Math.round(b[1]*100)}%</b> ① word index only</span></div>
+ <div style="display:flex;align-items:center;gap:10px"><i id="bm${g}" style="display:block;height:22px;border-radius:4px;background:linear-gradient(90deg,#145C6E 0 ${b[1]/b[2]*100}%,#5137C8 ${b[1]/b[2]*100}%);width:${b[2]*1000}px;transform-origin:left;transform:scaleX(0)"></i><span class="o" id="bml${g}" style="font-size:16px;white-space:nowrap"><b>${Math.round(b[2]*100)}%</b> ① + ② + ③</span></div></div>`).join("");
+// S6 funnel and rows (rows checked against the corpus: inhalation PSGs that mention a charcoal block study)
+const F6=[["All PSGs","2,465",470],["Route: inhalation","56",360],["Every passage read: “charcoal block”","24",290]];
+$("f6").innerHTML=F6.map((f,i)=>`<div class="o" id="fu${i}" style="margin:0 auto 14px;width:${f[2]}px;background:${i==2?"#FCF1DF":"#E2EFF2"};border-radius:12px;padding:12px 16px;text-align:center"><div style="font-size:17px;color:#4E5E59">${f[0]}</div><div style="font-size:34px;font-weight:700;line-height:1.1">${f[1]}</div></div>`).join("");
+const R6=[["021395","tiotropium bromide","powder",1],["021527","ipratropium bromide","metered aerosol"],["021949","budesonide","metered powder"],["207923","glycopyrrolate","powder"],["212122","budesonide; formoterol; glycopyrrolate","metered aerosol"],["216579","budesonide; formoterol fumarate","metered aerosol"]];
+$("t6rows").innerHTML=`<div style="display:grid;grid-template-columns:110px 1fr 170px;font-size:15px;color:#7C8B86;border-bottom:1px solid #E4EAE7;padding-bottom:6px"><span>RLD</span><span>Active ingredient</span><span>Form</span></div>`+R6.map((r,i)=>`<div class="o" id="tr${i}" style="display:grid;grid-template-columns:110px 1fr 170px;font-size:18px;padding:5px 8px;margin:0 -8px;border-radius:6px;${r[3]?"background:#E2EFF2;font-weight:600":""}"><span class="mono">${r[0]}</span><span>${r[1]}</span><span style="color:#7C8B86">${r[2]}</span></div>`).join("");
+// S7 lanes
+const L7=[["① Words · 40","#145C6E"],["② AI model A · 40","#5137C8"],["③ AI model B · 40","#6A55D8"]];
+$("a7lanes").innerHTML=L7.map((l,i)=>`<div style="height:110px"><div class="o" id="ln${i}" style="font-size:17px;font-weight:700;color:${l[1]}">${l[0]}</div>${[0,1,2,3,4].map(j=>`<i class="o" id="lb${i}_${j}" style="display:block;height:8px;border-radius:4px;margin:6px 0;background:${l[1]};width:${220-j*30}px;transform-origin:left;opacity:0"></i>`).join("")}</div>`).join("");
+$("a7fused").innerHTML=Array.from({length:8},(_,j)=>`<i class="o" id="fz${j}" style="display:block;height:12px;border-radius:4px;margin:8px auto;background:${j%3==0?"#145C6E":"#5137C8"};width:${110-j*5}px;opacity:0"></i>`).join("");
+const a7ov=$("a7ov");
+mkArrow(a7ov,"a7a1","M260 425 L318 347",318,347,-53);mkArrow(a7ov,"a7a2","M260 440 L318 520",318,520,54);
+mkArrow(a7ov,"a7a3","M540 340 L598 316",598,316,-23);mkArrow(a7ov,"a7a4","M540 345 L598 426",598,426,54);mkArrow(a7ov,"a7a5","M540 350 L598 536",598,536,73);
+mkArrow(a7ov,"a7a6","M830 465 L938 465",938,465,0);mkArrow(a7ov,"a7a7","M1090 465 L1118 465",1118,465,0);mkArrow(a7ov,"a7a8","M1240 465 L1268 465",1268,465,0);
+mkArrow(a7ov,"a7a9","M540 560 C 620 650, 1180 650, 1268 600",1268,600,-33);
+// S8 points
+const P8=["1 · Batches for IVRT and IVPT","2 · Q3 attributes to compare","3 · Statistics for IVRT"];
+const P8s=[["[1] acyclovir PSG","[a] IVPT guidance"],["[1] acyclovir PSG","[b] Q3 guidance"],["[1] acyclovir PSG","[c] IVRT guidance"]];
+$("r8pts").innerHTML=P8.map((p,i)=>`<div class="crd o" id="rp${i}" style="padding:14px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">${p}</b><span class="o" id="rs${i}">${P8s[i].map((s,k)=>`<span class="chip ${k?"cS":"cT"}" style="font-size:14px;margin-left:6px">${s}</span>`).join("")}</span></div>`).join("");
+const r8ov=$("r8ov");P8.forEach((_,i)=>mkArrow(r8ov,"r8a"+i,`M602 290 L678 ${229+i*72}`,678,229+i*72,Math.atan2(229+i*72-290,76)*180/Math.PI));
+// S9 doc lines + findings
+const D9=["1. Objective","2. Test and reference products","3. Skin donors: aged 16 to 70 years","4. Dosing: the donor compartment is capped and sealed","5. Batches: RS lot R2, lot KX0433","6. Reference standard: the brand product","7. Sampling and analysis","8. Statistics"];
+const HL9={2:0,3:1,4:2,5:3};
+$("d9lines").innerHTML=D9.map((l,i)=>`<div id="dl${i}" style="padding:7px 8px;margin:0 -8px 2px;border-radius:6px;font-size:17px;${i in HL9?"":"color:#4E5E59"}">${l}<div style="height:5px;background:#E4EAE7;border-radius:3px;margin-top:7px;width:${80-i*4}%"></div></div>`).join("");
+const F9=[["aged 16 to 70 years","The PSG and the IVPT guidance ask for donors of at least 18 years"],["the donor compartment is capped and sealed","The PSG asks for an unoccluded finite dose"],["RS lot R2, lot KX0433","The IVRT study used R1; the PSG asks for the same batches"],["the brand product","The Orange Book names a different reference standard"]];
+$("d9find").innerHTML=F9.map((f,i)=>`<div class="crd o" id="df${i}" style="padding:10px 16px;margin-bottom:10px;display:grid;grid-template-columns:150px 1fr 1fr;gap:14px;align-items:center;font-size:16px;border-left:5px solid #C98A12"><span class="chip cS" style="font-size:14px">Gap marked</span><span><span style="color:#7C8B86">Your protocol:</span> “${f[0]}” <span class="o" id="dv${i}" style="color:#1D6A3D;font-weight:700">✓ quote found</span></span><span><span style="color:#7C8B86">Guidance:</span> ${f[1]}</span></div>`).join("");
+// S10 data (simulated) -> ratios computed: 8th 98.51%, 29th 105.17%, median 101.74%
+const X10=[["41.2","39.8"],["38.9","40.6"],["42.7","41.1"],["40.1","38.7"],["39.6","40.2"],["41.8","39.4"]];
+$("x10rows").innerHTML=`<div style="color:#7C8B86">cell  Test  Ref</div>`+X10.map((r,i)=>`<div class="o" id="xr${i}">${i+1}     ${r[0]}  ${r[1]}</div>`).join("");
+const XP=v=>30+(v-60)/(150-60)*670;
+$("x10svg").innerHTML=`<line x1="30" y1="200" x2="700" y2="200" stroke="#C9D3CF" stroke-width="2"/>${[75,100,133.33].map(v=>`<line x1="${XP(v)}" y1="40" x2="${XP(v)}" y2="210" stroke="#C9D3CF" stroke-dasharray="5 5" stroke-width="1.5"/><text x="${XP(v)}" y="236" font-size="17" fill="#7C8B86" text-anchor="middle">${v}%</text>`).join("")}
+<rect id="xz" x="${XP(75)}" y="70" width="${XP(133.33)-XP(75)}" height="90" rx="8" fill="#E2EFF2" style="transform-origin:${XP(75)}px 0;transform:scaleX(0)"/>
+<text x="${(XP(75)+XP(133.33))/2}" y="60" font-size="17" fill="#4E5E59" text-anchor="middle" id="xzl" opacity="0">limits 75.00–133.33%</text>
+<g id="xci" opacity="0"><line x1="${XP(98.51)}" y1="115" x2="${XP(105.17)}" y2="115" stroke="#145C6E" stroke-width="6" stroke-linecap="round"/><circle cx="${XP(101.74)}" cy="115" r="10" fill="#145C6E"/><text x="${XP(101.74)}" y="148" font-size="18" fill="#14201C" text-anchor="middle">90% interval 98.51–105.17%</text></g>
+<g id="xpass" opacity="0"><rect x="${XP(120)}" y="168" width="170" height="34" rx="17" fill="#1D6A3D"/><text x="${XP(120)+85}" y="191" font-size="17" fill="#fff" text-anchor="middle">within · stage 1</text></g>`;
+mkArrow($("x10ov"),"x10a","M642 250 L716 250",716,250,0);
+const R10=[["Method","In vitro release test, USP <1724>: two-stage procedure with Mann-Whitney ranks"],["References","USP <1724>; FDA SUPAC-SS (1997); the acyclovir PSG"],["Data","6 test and 6 reference cells; release rate = slope of amount released against √time"],["Procedure","Form all 36 T/R ratios and order them; the 8th and 29th are the 90% interval"],["Formulas","ratio = slope(T) / slope(R) × 100%"],["Intermediates","8th ratio 98.51% · 29th ratio 105.17% · median 101.74%"],["Result","98.51–105.17% lies within 75.00–133.33%: equivalent at stage 1"]];
+$("x10sec").innerHTML=R10.map((s,i)=>`<div class="o" id="xp${i}" style="${i==6?"grid-column:span 2;background:#E5F4EA;border-radius:10px;padding:10px 14px":"padding:4px 0"}"><div style="font-size:15px;font-weight:700;color:#145C6E">${i+1} · ${s[0]}</div><div style="font-size:17px;line-height:1.4;${i==5?"font-family:IBM Plex Mono,monospace;font-size:15px":""}">${s[1].replace(/</g,"&lt;")}</div></div>`).join("");
+// S11 static + gate (real per-turn scores, latest release gate run) + item keys + judge scale
+const G11=[2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,3,3,3,2,3,3,2];
+$("v11g").innerHTML=G11.map((v,i)=>`<i class="A" id="gb${i}" style="left:${i*12.9}px;bottom:0;width:9px;height:${v*55}px;border-radius:2px;background:${v==3?"#5137C8":"#C98A12"};transform-origin:bottom;transform:scaleY(0)"></i>`).join("");
+// the four layers
+const L11=[["① Static checks","#145C6E","the code's rules and the data · no AI","688 checks","every change","automatic: pass or fail"],
+ ["② Release gate","#5137C8","real answers from the app","31 questions, a fixed part of the benchmark","every release","AI judge, 0–3 per question"],
+ ["③ Benchmark","#9A6100","real answers, every area","237 questions in 201 conversations","every new idea, before it ships","AI judge, 0–3 per question"],
+ ["④ Tester conversations","#C98A12","whole conversations from real users","40 conversations","every major change","a person reads them"]];
+$("v11rows").innerHTML=L11.map((r,i)=>`<div class="crd o" id="vl${i}" style="display:grid;grid-template-columns:300px 390px 290px 210px 1fr;gap:0 10px;align-items:center;height:76px;margin-bottom:10px;padding:0 18px;border-left:6px solid ${r[1]};font-size:17px"><b style="font-size:20px;color:${r[1]}">${r[0]}</b><span>${r[2]}</span><b>${r[3]}</b><span>${r[4]}</span><span style="color:#4E5E59">${r[5]}</span></div>`).join("");
+// 237 benchmark questions, 31 of them the gate (positions illustrative, count real)
+const QG=new Set(Array.from({length:31},(_,k)=>Math.floor(k*237/31+3)));
+const qc=$("v11q").getContext("2d");
+function qgrid(p,g){qc.clearRect(0,0,1440,58);for(let i=0;i<237;i++){const c=i%79,r=Math.floor(i/79);const a=cl(p*1.4-i/237*.4,0,1);if(a<=0)continue;qc.globalAlpha=a;qc.fillStyle=QG.has(i)&&g>0?(g>=1?"#5137C8":"#B9AEF0"):"#E8D9BC";qc.fillRect(c*18.2,r*20,14,15)}qc.globalAlpha=1}
+const K11=["Fasting, single-dose, two-way crossover with charcoal block","Justification for the charcoal dose in the ANDA","Pre-ANDA meeting encouraged before conducting it","… and 2 more"];
+$("v11keys").innerHTML=K11.map((k,i)=>`<div class="o" id="vk${i}" style="padding:2px 0">${i<3?'<span style="color:#1D6A3D;font-weight:700">✓</span> ':''}${k}</div>`).join("");
+const S11=[["3","every key fact, nothing from must-not"],["2","one key fact missing or vague"],["1","partly right, several facts missing"],["0","wrong, or a must-not claim"]];
+$("v11sc").innerHTML=S11.map((s,i)=>`<div class="o" id="vs${i}" style="display:flex;gap:12px;align-items:center;padding:7px 10px;margin-bottom:6px;border-radius:8px;font-size:16px"><b style="font-size:24px;width:20px">${s[0]}</b><span>${s[1]}</span></div>`).join("");
+// S12 flow and pairs
+const Z=[["Collect",["T"]],["Extract",["T","A"]],["Cut",["S","T"]],["Label",["S"]],["Index",["T","A"]],["Lists",["N"]],["Answer",["A","T"]],["Research",["A"]],["Check",["A","T"]],["Stats",["N","S"]],["Tested",["T","S"]]];
+$("z12flow").innerHTML=Z.map((z,i)=>`<div class="A o" id="zf${i}" style="left:${i*131}px;top:0;width:122px;text-align:center"><div class="crd" style="padding:14px 6px;font-size:18px;font-weight:700">${z[0]}</div><div class="o" id="zb${i}" style="margin-top:10px;display:flex;flex-direction:column;gap:5px;align-items:center">${z[1].map(k=>`<span class="bdg ${BD[k][1]}" style="font-size:11px;padding:2px 6px">${BD[k][0]}</span>`).join("")}</div></div>`).join("");
+const Z2=[["Pill-ot: sources [1] [a]","the expert reads them"],["Pill-ot: a complete list","the expert chooses"],["Pill-ot: gaps, marked","the expert judges"],["Pill-ot: a reproducible report","the expert signs"]];
+$("z12pairs").innerHTML=`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">`+Z2.map((z,i)=>`<div class="crd o" id="zp${i}" style="padding:16px 18px;text-align:center"><div style="font-size:19px;color:#145C6E;font-weight:600">${z[0]}</div><div style="font-size:19px;color:#9A6100;font-weight:700;margin-top:4px">${z[1]}</div></div>`).join("")+`</div>`;
+
+// S5 cloud: one meaning space, all passages violet; the tiotropium passage in amber; the question as a star
+const cv=$("i5cv"),cx=cv.getContext("2d");
+const g3=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
+const GR=[{c:[-160,-60,-20],lab:"inhalation"},{c:[-20,-80,70],lab:"topical · IVRT / IVPT"},{c:[-60,100,-90],lab:"oral · PK studies"},{c:[180,40,-40],lab:"biowaivers · dissolution"}];
+GR.forEach(g=>{g.p=Array.from({length:60},()=>[g.c[0]+g3()*60,g.c[1]+g3()*52,g.c[2]+g3()*56])});
+const ME=[-150,-40,-10],QS=[-122,-58,4];
+const NN=GR[0].p.map(p=>[p,Math.hypot(p[0]-QS[0],p[1]-QS[1],p[2]-QS[2])]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(a=>a[0]);
+function star(c,x,y,r){c.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5-Math.PI/2,rr=k%2?r*.45:r;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}c.closePath();c.fill()}
+function cloud(rot,ap,fq,fl){cx.clearRect(0,0,860,620);const ca=Math.cos(rot),sa=Math.sin(rot),ct=Math.cos(.3),st=Math.sin(.3);
+ const pr=p=>{const x=p[0]*ca+p[2]*sa,z=-p[0]*sa+p[2]*ca,y=p[1];const y2=y*ct-z*st,z2=y*st+z*ct,s=620/(620+z2+330);return[430+x*s*2.3,310+y2*s*2.3,s]};
+ const all=[];GR.forEach((g,gi)=>g.p.forEach((p,pi)=>all.push({q:pr(p),i:gi*60+pi})));all.sort((a,b)=>a.q[2]-b.q[2]);
+ all.forEach(o=>{const a=cl(ap*1.6-(o.i%240)/320,0,1);if(a<=0)return;cx.globalAlpha=a*cl(.35+(o.q[2]-.55)*2.2,.18,.85);cx.fillStyle="#6A55D8";cx.beginPath();cx.arc(o.q[0],o.q[1],4.4*o.q[2]*1.6,0,6.284);cx.fill()});
+ if(ap>.7){cx.font="600 20px Instrument Sans, sans-serif";cx.textAlign="center";GR.forEach(g=>{const q=pr(g.c);cx.globalAlpha=cl((ap-.7)*4,0,1);cx.lineWidth=6;cx.strokeStyle="#F6F8F7";cx.strokeText(g.lab,q[0],q[1]-120*q[2]);cx.fillStyle="#7C8B86";cx.fillText(g.lab,q[0],q[1]-120*q[2])})}
+ const m=pr(ME);if(ap>.9){cx.globalAlpha=cl((ap-.9)*10,0,1);cx.fillStyle="#C98A12";cx.beginPath();cx.arc(m[0],m[1],8,0,6.284);cx.fill();cx.strokeStyle="#9A6100";cx.lineWidth=3;cx.beginPath();cx.arc(m[0],m[1],15,0,6.284);cx.stroke();cx.fillStyle="#9A6100";cx.font="700 18px Instrument Sans, sans-serif";cx.textAlign="right";cx.lineWidth=6;cx.strokeStyle="#F6F8F7";cx.strokeText("tiotropium, study 6",m[0]-20,m[1]+42);cx.fillText("tiotropium, study 6",m[0]-20,m[1]+42)}
+ if(fq>0){const q=pr(QS);cx.globalAlpha=1;cx.strokeStyle="#14201C";cx.lineWidth=2;[ME,...NN].forEach((p,k)=>{const t=cl(fl*1.4-k*.15,0,1);if(t<=0)return;const b=pr(p);cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(q[0]+(b[0]-q[0])*t,q[1]+(b[1]-q[1])*t);cx.stroke()});
+  cx.globalAlpha=eo(fq);cx.fillStyle="#14201C";star(cx,q[0],q[1],15);cx.font="700 18px Instrument Sans, sans-serif";cx.textAlign="left";cx.fillText("your question",q[0]+20,q[1]-12)}
+ cx.globalAlpha=1}
+// S11 squares
+const vc=$("v11cv"),vx=vc.getContext("2d");
+function squares(n){vx.clearRect(0,0,680,230);for(let i=0;i<688;i++){const c=i%43,r=Math.floor(i/43);vx.fillStyle=i<n?"#1D6A3D":"#E1E8E5";vx.fillRect(c*15.8,r*14.3,12,11)}}
+
+// ================= render =================
+const TYPE=(el,s,p)=>{const n=Math.floor(s.length*cl(p,0,1));el.textContent=s.slice(0,n);if(p>0&&p<1)el.insertAdjacentHTML("beforeend",'<span style="color:#145C6E">▍</span>')};
+const Q6="Which inhalation PSGs mention a charcoal block study?";
+const Q7="What does the tiotropium PSG ask for in the charcoal block study?";
+const A7="The tiotropium PSG recommends a fasting, single-dose, two-way crossover PK study in vivo with charcoal block, with bioequivalence on the 90% confidence intervals of AUC0-t, AUC0-inf and Cmax [1]. The charcoal dose must be justified in the ANDA, and FDA encourages discussing the design in a pre-ANDA meeting first [1]. The PK analysis follows FDA's guidance on BE studies with PK endpoints [a].";
+let lastHd=-1;
+function seek(t){
+ t=cl(t,0,TOTAL);let ci=0;C.forEach((c,i)=>{if(t>=c.t0)ci=i});const c=C[ci];
+ C.forEach((s,i)=>{const el=$(s.id);const fi=W(t,s.t0,s.t0+450),fo=1-W(t,s.t1-400,s.t1);const on=t>=s.t0-1&&t<=s.t1;el.style.opacity=on?eo(fi)*(i===C.length-1?1:fo):0;el.style.visibility=on?"visible":"hidden"});
+ if(lastHd!==ci){lastHd=ci;$("hdNum").textContent=c.num;$("hdTitle").textContent=c.title;$("hdCap").textContent=c.cap;$("hdBadges").innerHTML=c.bd.map(k=>`<span class="bdg ${BD[k][1]}">${BD[k][0]}</span>`).join("");caption(ci)}
+ const hp=W(t,c.t0+80,c.t0+700);["hdNum","hdTitle","hdCap","hdBadges"].forEach(k=>pop($(k),hp,16));
+ RAIL.forEach((_,i)=>{const on=c.rail>=0&&i<=c.rail;$("rd"+i).style.background=i===c.rail?"#9A6100":(on?"#145C6E":"#CFD8D4");$("rd"+i).style.transform=i===c.rail?"scale(1.6)":"scale(1)";$("rlb"+i).style.color=i===c.rail?"#14201C":(on?"#4E5E59":"#A3B0AB")});
+ $("rf").style.width=(c.rail<0?0:cl((c.rail+W(t,c.t0,c.t1))/(RAIL.length-1),0,1)*100)+"%";
+ const u=(t-c.t0)/SLOW;
+ ({s0:()=>{pop($("t0a"),W(u,200,1100),30);pop($("t0b"),W(u,900,1800),24);pop($("t0c"),W(u,1800,2700),16)},
+ s1:()=>{pop($("c1frame"),W(u,100,800),20);op($("c1note"),eo(W(u,600,1200)));$("c1img").style.transform=`translateY(${-eio(W(u,1500,7500))*1260}px)`;
+  for(let i=0;i<22;i++){const s0=1800+i*260,p=W(u,s0,s0+1500),e=eio(p),el=$("fp"+i);el.style.opacity=p<=0||p>=1?0:(p<.12?p/.12:p>.85?(1-p)/.15:1);
+   el.style.left=(600+e*560)+"px";el.style.top=(420+Math.sin(p*Math.PI)*(-150-(i%5)*22)+(i%6)*8)+"px";el.style.transform=`rotate(${(1-e)*-16+(i%3)*4}deg) scale(${1-e*.35})`}
+  $("c1cnt").textContent=Math.round(eo(W(u,2000,8800))*2465).toLocaleString("en-US");op($("c1sub"),eo(W(u,8800,9600)));pop($("c1gg"),W(u,9800,10800),20)},
+ s2:()=>{const sp=W(u,500,3200);$("e2scan").style.opacity=sp>0&&sp<1?1:0;$("e2scan").style.top=(sp*556)+"px";$("e2veil").style.height=(sp*560)+"px";
+  E2.forEach((_,i)=>op($("e2l"+i),eo(W(u,1200+i*260,1600+i*260))));swap("e2A","e2B",W(u,8200,9000));
+  pop($("e2o0"),W(u,8900,9700),26);pop($("e2o1"),W(u,9500,10300),26);pop($("e2note"),W(u,11200,12100),14)},
+ s3:()=>{K3.forEach((_,i)=>pop($("kb"+i),W(u,300+i*280,1000+i*280),0,-40));
+  const f=$("kb4"),fu=1-eio(W(u,5200,6400));f.style.transform=`translateY(${-fu*66}px)`;f.style.boxShadow=fu>.05?"none":"";$("kb3").style.borderColor=fu>.3&&u>2000?"#C98A12":"#DCE3E0";
+  op($("kbm4"),eo(W(u,6300,6900)));pop($("k3rule"),W(u,3000,3800),18);$("k3r").textContent=Math.round(eo(W(u,3800,6200))*75);$("k3p").textContent=Math.round(eo(W(u,3800,6200))*37);pop($("k3sme"),W(u,8200,9100),16)},
+ s4:()=>{pop($("l4card"),W(u,200,900),18,0,.06);pop($("l4inH"),W(u,1000,1600),12);IN.forEach((_,i)=>{const p=eio(W(u,1600+i*350,2600+i*350)),el=$("li"+i);el.style.opacity=W(u,1600+i*350,1900+i*350);el.style.transform=`translate(${p*448}px,${p*(170-6*i)}px)`});
+  pop($("l4outH"),W(u,4600,5200),12);OUT.forEach((_,i)=>pop($("lo"+i),W(u,5200+i*260,5900+i*260),0,-340,.25));pop($("l4foot"),W(u,9800,10600),14)},
+ s5:()=>{const sw=W(u,10400,11200);swap("i5A","i5B",sw);
+  pop($("i5strip"),W(u,300,900),8);
+  if(sw<1){const d=W(u,700,2200);$("i5txt").style.opacity=1-eo(d);$("i5txt").style.filter=`blur(${eo(d)*6}px)`;op($("i5num"),eo(W(u,1300,2600)));
+   pop($("i5a1"),W(u,2200,3000),12);pop($("i5a2"),W(u,6400,7200),12);op($("i5ill"),eo(W(u,3000,3600)));
+   cloud(.5*Math.sin(u/3800),W(u,2400,6000),W(u,6600,7300),W(u,7300,8800))}
+  if(sw>0){pop($("i5bh"),W(u,11000,11700),12);
+   const vg=(k,a,b)=>{const p=eo(W(u,a,b)),g=$("vc"+k);g.setAttribute("opacity",p);g.style.transformOrigin="center";g.style.transformBox="fill-box";g.style.transform=`scale(${.6+.4*p})`};
+   vg(0,11600,12300);pop($("i5r0"),W(u,11800,12500),0,-20);["vt0","vt0b"].forEach(k=>$(k).setAttribute("opacity",eo(W(u,12200,12700))));
+   vg(1,12900,13600);pop($("i5r1"),W(u,13100,13800),0,-20);$("vt1").setAttribute("opacity",eo(W(u,13500,14000)));
+   vg(2,14400,15100);pop($("i5r2"),W(u,14600,15300),0,-20);["vt2","vt3","vt3b"].forEach(k=>$(k).setAttribute("opacity",eo(W(u,15100,15700))));
+   op($("i5vill"),eo(W(u,15400,15900)));pop($("i5r3"),W(u,16000,16700),10);
+   pop($("i5mh"),W(u,16800,17500),10);B5.forEach((_,g)=>{$("bw"+g).style.transform=`scaleX(${eio(W(u,17400+g*500,18400+g*500))})`;op($("bwl"+g),eo(W(u,18200+g*500,18700+g*500)));
+    $("bm"+g).style.transform=`scaleX(${eio(W(u,18400+g*500,19600+g*500))})`;op($("bml"+g),eo(W(u,19400+g*500,19900+g*500)))})}},
+ s6:()=>{TYPE($("q6t"),Q6,W(u,300,2300));F6.forEach((_,i)=>pop($("fu"+i),W(u,2500+i*900,3200+i*900),18));pop($("f6nm"),W(u,5200,5900),12);
+  pop($("t6"),W(u,5600,6300),18);R6.forEach((_,i)=>pop($("tr"+i),W(u,6200+i*200,6700+i*200),8));op($("t6more"),eo(W(u,8000,8600)));pop($("t6cov"),W(u,9000,9700),10)},
+ s7:()=>{TYPE($("q7t"),Q7,W(u,200,2200));pop($("a7q"),W(u,2300,2800),10);arw("a7a1",W(u,2700,3300));arw("a7a2",W(u,2700,3300));pop($("a7p"),W(u,3100,3600),10);pop($("a7r"),W(u,3100,3600),10);
+  ["a7a3","a7a4","a7a5"].forEach((a,i)=>arw(a,W(u,3700+i*120,4300+i*120)));op($("a7per"),eo(W(u,3900,4300)));L7.forEach((_,i)=>{op($("ln"+i),eo(W(u,4000+i*150,4400+i*150)));for(let j=0;j<5;j++){const el=$(`lb${i}_${j}`),p=W(u,4200+i*150+j*90,4800+i*150+j*90);el.style.opacity=eo(p)*(1-j*.12);el.style.transform=`scaleX(${eo(p)})`}});
+  arw("a7a6",W(u,5600,6100));pop($("a7rrf"),W(u,5900,6400),10);for(let j=0;j<8;j++){const el=$("fz"+j),p=W(u,6300+j*70,6800+j*70);el.style.opacity=eo(p)*(1-j*.05);el.style.transform=`scaleX(${eo(p)})`}
+  arw("a7a7",W(u,7300,7700));pop($("a7sel"),W(u,7500,8000),0,-14);arw("a7a8",W(u,8200,8600));pop($("a7ans"),W(u,8400,9000),12);arw("a7a9",W(u,3600,4600));
+  pop($("a7txt"),W(u,9200,9700),12);TYPE($("a7tt"),A7,W(u,9500,14500));pop($("a7why"),W(u,13200,14000),12)},
+ s8:()=>{pop($("r8q"),W(u,200,900),16);P8.forEach((_,i)=>{arw("r8a"+i,W(u,1300+i*300,1900+i*300));pop($("rp"+i),W(u,1700+i*300,2300+i*300),0,-30);pop($("rs"+i),W(u,3400+i*500,4000+i*500),0,10)});
+  pop($("r8pause"),W(u,5600,6300),16);pop($("r8yes"),W(u,7300,7900),6);pop($("r8rep"),W(u,9000,9800),16)},
+ s9:()=>{const hd=$("d9head");const hp=W(u,800,8200);op(hd,hp>0&&hp<1?1:0);hd.style.top=(96+hp*370)+"px";
+  D9.forEach((_,i)=>{const el=$("dl"+i);const on=(i in HL9)&&u>1200+i*900;el.style.background=on?"#FCF1DF":"transparent";el.style.boxShadow=on?"inset 4px 0 0 #C98A12":"none"});
+  F9.forEach((_,i)=>{const k=[2,3,4,5][i];pop($("df"+i),W(u,1500+k*900,2100+k*900),0,-30)});
+  pop($("d9q"),W(u,8800,9400),14);F9.forEach((_,i)=>op($("dv"+i),eo(W(u,9400+i*450,9800+i*450))));$("d9ok").textContent=u>11200?"✓ the 4 quotes above: found word for word":"";
+  pop($("d9bad"),W(u,11800,12500),8);pop($("d9end"),W(u,13600,14400),12)},
+ s10:()=>{const sw=W(u,8600,9400);swap("x10A","x10B",sw);
+  if(sw<1){pop($("x10k"),W(u,200,800),14);$("x10btn").style.boxShadow=u>1300&&u<2200?"0 0 0 4px rgba(20,92,110,.25)":"none";arw("x10a",W(u,1400,2000));pop($("x10s"),W(u,1800,2500),0,-20);
+   pop($("x10dat"),W(u,2900,3500),14);X10.forEach((_,i)=>op($("xr"+i),eo(W(u,3200+i*120,3500+i*120))));pop($("x10m"),W(u,3800,4400),0,-24);
+   op($("x10plot"),eo(W(u,4600,5100)));$("xz").style.transform=`scaleX(${eio(W(u,5000,5900))})`;$("xzl").setAttribute("opacity",eo(W(u,5700,6200)));
+   $("xci").setAttribute("opacity",eo(W(u,6200,6800)));$("xci").style.transform=`translateY(${(1-eo(W(u,6200,6800)))*-30}px)`;$("xpass").setAttribute("opacity",eo(W(u,7200,7700)))}
+  if(sw>0){$("x10doc").style.transform=`translateY(${(1-eo(sw))*30}px)`;R10.forEach((_,i)=>pop($("xp"+i),W(u,9600+i*520,10200+i*520),12));op($("x10foot"),eo(W(u,13600,14300)))}},
+ s11:()=>{const ab=W(u,12600,13400),bc=W(u,21400,22200);swap("v11A","v11B",ab);if(ab>=1)swap("v11B","v11C",bc);else{op($("v11C"),0);$("v11C").style.visibility="hidden"}
+  if(ab<1){pop($("v11h"),W(u,200,800),10);op($("v11hd"),eo(W(u,700,1200)));L11.forEach((_,i)=>pop($("vl"+i),W(u,1100+i*1100,1800+i*1100),0,-30));
+   pop($("v11nl"),W(u,6200,6800),8);op($("v11q"),1);qgrid(W(u,6400,8200),W(u,8400,9200));pop($("v11nn"),W(u,9600,10300),8)}
+  if(ab>0&&bc<1){pop($("v11bh"),W(u,13200,13800),10);pop($("v11ex"),W(u,13600,14300),16);op($("v11p0"),eo(W(u,15000,15400)));op($("v11p1"),eo(W(u,15700,16100)));op($("v11p2"),eo(W(u,16200,16600)));
+   op($("v11cv"),eo(W(u,14400,14800)));const n=Math.round(eio(W(u,14600,17600))*688);squares(n);$("v11n").textContent=n;pop($("v11sT"),W(u,14700,15200),8);pop($("v11lim"),W(u,18200,18900),14)}
+  if(bc>0){pop($("v11ch"),W(u,22000,22600),10);pop($("v11it"),W(u,22400,23100),18);K11.forEach((_,i)=>pop($("vk"+i),W(u,23200+i*350,23700+i*350),0,-12));
+   pop($("v11mn"),W(u,24700,25200),6);pop($("v11ev"),W(u,25300,25800),6);pop($("v11jd"),W(u,26000,26700),18);
+   S11.forEach((_,i)=>{const el=$("vs"+i);pop(el,W(u,26600+i*250,27100+i*250),0,12);const hi=i===0&&u>28000;el.style.background=hi?"#EEEAFE":"transparent";el.style.boxShadow=hi?"inset 4px 0 0 #5137C8":"none"});
+   pop($("v11cal"),W(u,28400,29000),8);pop($("v11gc"),W(u,29200,29900),18);G11.forEach((_,i)=>{$("gb"+i).style.transform=`scaleY(${eo(W(u,29800+i*50,30400+i*50))})`});pop($("v11gT"),W(u,31500,32100),8);
+   pop($("v11t"),W(u,32600,33300),14);pop($("v11m"),W(u,33400,34100),14)}},
+ s12:()=>{Z.forEach((_,i)=>{pop($("zf"+i),W(u,200+i*150,800+i*150),18);op($("zb"+i),eo(W(u,2200+i*110,2700+i*110)))});op($("z12leg"),eo(W(u,2000,2600)));
+  pop($("z12msg"),W(u,4000,4800),10);Z2.forEach((_,i)=>pop($("zp"+i),W(u,6000+i*450,6700+i*450),16));pop($("z12tl"),W(u,8200,9000),10);pop($("z12big"),W(u,9600,10600),16,0,.04)}
+ })[c.id]();
+ const f=t/TOTAL*100;$("fill").style.width=f+"%";$("knob").style.left=f+"%";$("scrub").setAttribute("aria-valuenow",Math.round(f));
+ const m=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");$("time").textContent=m(t/1000)+" / "+m(TOTAL/1000);
+}
+function caption(i){const c=C[i];$("sideIn").scrollTop=0;requestAnimationFrame(sideFade);$("cN").textContent=i?`Chapter ${i} of ${C.length-1}`:"Introduction";$("cT").textContent=c.t;$("cB").innerHTML=c.b.map(p=>`<p>${p}</p>`).join("");$("cX").innerHTML=c.x.map(p=>`<li>${p.replace(/</g,"&lt;")}</li>`).join("")}
+
+function sideFade(){const e=$("sideIn");e.classList.toggle("more",e.scrollHeight-e.scrollTop-e.clientHeight>4)}
+$("sideIn").addEventListener("scroll",sideFade);addEventListener("resize",sideFade);
+// ================= player =================
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let T=0,playing=!reduce,last=performance.now();
+$("ticks").innerHTML=C.slice(1).map(c=>`<i class="tk" style="left:${c.t0/TOTAL*100}%"></i>`).join("");
+function setPlay(v){playing=v;$("play").textContent=v?"❚❚":"▶";$("play").setAttribute("aria-label",v?"Pause":"Play")}
+function jump(i){const k=cl(i,0,C.length-1);T=reduce?C[k].t1-1:C[k].t0+1;seek(T);if(!reduce)setPlay(true)}
+function cur(){let k=0;C.forEach((c,i)=>{if(T>=c.t0)k=i});return k}
+$("play").onclick=()=>{if(T>=TOTAL-1)T=0;setPlay(!playing)};
+$("prev").onclick=()=>{const k=cur();jump(T-C[k].t0>1500?k:k-1)};
+$("next").onclick=()=>jump(cur()+1);
+$("rail").addEventListener("click",e=>{const s=e.target.closest(".st");if(s){e.stopPropagation();jump(+s.dataset.i+1)}});
+// a click anywhere on the film pauses or plays, like a video
+$("vp").style.cursor="pointer";$("vp").addEventListener("click",()=>$("play").click());
+const sc=$("scrub");let drag=false;
+const at=e=>{const r=sc.getBoundingClientRect();T=cl((e.clientX-r.left)/r.width,0,1)*TOTAL;seek(T)};
+sc.addEventListener("pointerdown",e=>{drag=true;try{sc.setPointerCapture(e.pointerId)}catch(_){}at(e)});
+sc.addEventListener("pointermove",e=>{if(drag)at(e)});
+sc.addEventListener("pointerup",()=>{drag=false});
+sc.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){T=cl(T+5000,0,TOTAL);seek(T);e.preventDefault()}if(e.key==="ArrowLeft"){T=cl(T-5000,0,TOTAL);seek(T);e.preventDefault()}});
+document.addEventListener("keydown",e=>{if(e.target===sc||e.target.closest("button,input,textarea"))return;if(e.key===" "){setPlay(!playing);e.preventDefault()}else if(e.key==="ArrowRight"){$("next").click()}else if(e.key==="ArrowLeft"){$("prev").click()}});
+const vp=$("vp"),stg=$("stage");const fit=()=>{stg.style.transform=`scale(${vp.clientWidth/1600})`};new ResizeObserver(fit).observe(vp);fit();
+const RATES=[1,1.5,.75];let ri=0;
+$("spd").onclick=()=>{ri=(ri+1)%RATES.length;$("spd").textContent=RATES[ri]+"×"};
+function loop(now){const dt=now-last;last=now;if(playing&&!drag){T+=Math.min(dt,100)*RATES[ri];if(T>=TOTAL){T=TOTAL;setPlay(false)}seek(T)}requestAnimationFrame(loop)}
+if(reduce){T=C[0].t1-1}seek(T);requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

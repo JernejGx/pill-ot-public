@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover: draw under the iOS home indicator (we pad with safe-area insets).
+         interactive-widget=resizes-content: the on-screen keyboard shrinks the layout viewport
+         so the composer stays visible above it instead of being covered. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Pill-ot Knows — regulatory assistant for generic drugs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <meta name="description" content="Regulatory assistant for generic drug development, grounded in FDA product-specific and general guidances." />
+    <script>
+      // set theme before paint to avoid a flash of the wrong theme
+      (function () {
+        try {
+          var t = localStorage.getItem('pillot_theme') ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

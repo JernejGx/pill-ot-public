@@ -1,0 +1,1922 @@
+/* Palette — warm paper and clay, agreed 2026-08-15.
+   The corpus is paper: FDA guidance documents. A warm ground and a clay accent are
+   grounded in that rather than borrowed from a generic SaaS blue. Every component below
+   reads these tokens, so the whole app follows from this block — do not hardcode a
+   colour in a rule. --positive is semantic (scope is active) and deliberately NOT the
+   accent, so "you are in scope" cannot be confused with "click this". */
+/* Pill-ot 8 palette (owner-approved mockup, 2026-10-17): a cool grey-green ground, white
+   panels, petrol for product-specific guidances and the one primary action, amber for
+   general guidances. PSG and general colours differ in lightness too, and every tile also
+   SAYS which it is — colour is never the only signal. */
+:root {
+  --bg: #F4F6F5;
+  --panel: #FFFFFF;
+  --border: #DCE2DF;
+  /* item 4: a question Pill-ot asks — amber, distinct from the teal of answers and links */
+  --ask: #8A5A00;
+  --ask-soft: #FCF3E2;
+  --ask-border: #E8C98A;
+  --divider: #DCE2DF;
+  --text: #15201E;
+  --muted: #56635F;
+  --accent: #145C6E;
+  --accent-soft: #E3EFF2;
+  --user: #145C6E;
+  --input-border: #C9D2CE;
+  --faint: #6F7C78;
+  --faint-border: #E3E8E6;
+  --surface: #FFFFFF;
+  --positive: #2F6B3A;
+  --positive-soft: #E1EFE3;
+  --danger: #A8422B;
+  --psg: #145C6E;
+  --psg-soft: #E3EFF2;
+  --gen: #9A4A0A;
+  --gen-soft: #FBEFE3;
+  --tint: #EAF1EF;
+  --track: #E9EDEB;
+  --radius: 14px;
+  --maxw: 760px;
+
+  /* Type scale. The app had EIGHTEEN distinct font sizes — 9, 10, 10.5, 11, 11.5, 12,
+     12.5, 13, 13.5, 14, 14.5, 15, 16, 17, 18, 20, 25, 30 — and half-pixel neighbours
+     read as sloppiness rather than hierarchy: nobody perceives 12 vs 12.5 as a level,
+     they perceive it as two things that failed to line up. Five steps, each a real one.
+     Nothing outside this scale, and no new value without removing one. */
+  --fs-xs: 11px;    /* meta, badges, eyebrow labels, counts */
+  --fs-sm: 12px;    /* secondary UI text, small buttons */
+  --fs-md: 13px;    /* card titles, list names, body UI */
+  --fs-lg: 14px;    /* primary controls, section heads */
+  --fs-xl: 15px;    /* chat body, composer, send */
+  --fs-2xl: 18px;   /* brand, glyph controls */
+  --fs-hero: 25px;  /* welcome heading only */
+
+  /* Shape. Eleven radii became two plus a pill: 8px is a control (button, input, small
+     box), 12px is a container (card, panel, popover, bubble, composer). 999px is
+     RESERVED FOR CHIPS — a pill says "this is a token/tag you can toggle", so spending
+     it on ordinary buttons spends the only shape that carried meaning. 4px is inline
+     (code, a highlighted match), which is a texture, not a shape. */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-pill: 999px;
+
+  /* Control padding. Three sizes, not the ~14 ad-hoc pairs that were here. */
+  --pad-ctl-sm: 4px 10px;
+  --pad-ctl-md: 7px 12px;
+  --pad-ctl-lg: 10px 18px;
+}
+* { box-sizing: border-box; }
+/* App-shell scrolling: the document itself never scrolls — only the message list does.
+   Without this, dragging on the header or composer scrolls the whole page on iOS and
+   pushes them off-screen (100vh is taller than the visible area when the URL bar shows). */
+html, body, #root {
+  height: 100%; margin: 0;
+  overflow: hidden;              /* no document-level scroll */
+  overscroll-behavior: none;     /* no rubber-band bounce of the page */
+}
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text); background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 100dvh tracks the *visible* viewport as the mobile URL bar shows/hides, so the header
+   and composer stay pinned. 100vh is the fallback for older browsers. */
+.app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+
+/* top bar */
+/* BRAND LEFT. The bar had the brand centred in the WHOLE width with .actions pinned
+   right, so the two owned the same space and collided as soon as the controls grew — at
+   125% zoom the switch printed over the name. A three-column grid was tried first and
+   still overflowed: centring needs a clear column the width of the controls on BOTH
+   sides, which at ~610px of controls means ~1540px of window before it can hold.
+   Left-aligning removes the arithmetic entirely; there is nothing left to collide. */
+.topbar {
+  position: relative; display: flex; align-items: center; gap: 14px;
+  padding: 9px 16px; border-bottom: 1px solid var(--divider); flex: 0 0 auto;
+  background: var(--panel);
+}
+.brand { font-weight: 700; font-size: var(--fs-2xl); letter-spacing: -.2px;
+  white-space: nowrap; flex: 0 0 auto; }
+.subtitle { font-weight: 400; font-size: var(--fs-md); color: var(--muted); margin-left: 8px; }
+/* The subtitle explains the name; the name is already on screen. It is the first thing
+   to go, and now only because the WINDOW is small - never because a control grew. */
+@media (max-width: 1100px) { .subtitle { display: none; } }
+.actions { margin-left: auto; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+/* mobile: stack so the centered brand+subtitle stays fully visible above the buttons */
+/* PHONE. Two things have to fit beside the name: the way into the lists and the way into
+   the references. On 2026-09-14 the Refs tab's right edge sat at 470px in a 390px window —
+   off screen, so the panel could not be opened at all. Two causes, both here:
+   the block below used to re-show the subtitle it had just hidden (the brand measured
+   458px on a 390px bar), and the command labels took 356px on their own.
+   Labels go; the controls stay, as icons. Nothing is hidden behind an overflow. */
+@media (max-width: 640px) {
+  .topbar { flex-wrap: wrap; gap: 6px; padding: 9px 12px; }
+  .actions { margin-left: auto; gap: 4px; }
+  .brand { font-size: var(--fs-xl); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .settings-btn .settings-text,
+  .icon-btn .btn-text { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; }   /* still read aloud, just not drawn */
+  .settings-btn, .actions > .icon-btn { width: 34px; padding: 0; justify-content: center; }
+  /* The chip keeps its job — showing that external reading is ON — but not its width.
+     A dot is enough when the tooltip and the settings panel carry the words. */
+  .state-chip { padding: 0 7px; }
+  .state-chip .chip-text { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; }
+  /* EVERY HEADER BUTTON ONE 34px SQUARE. `.icon-btn.help` and `.icon-btn.theme` carry
+     their own padding and sat later in the file at equal specificity, so on 2026-09-22 the
+     row came out in three heights. Export had no icon at all: its word was squeezed into
+     34px and spilled over the New chat button. */
+  .topbar .actions > .icon-btn, .topbar .settings-wrap > .icon-btn {
+    width: 34px; height: 34px; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center; }
+  /* The popover hangs from the HEADER, not from the gear. The gear sits mid-bar, so a
+     full-width panel anchored to it ran off the left edge of the screen. */
+  .topbar .session-tools, .topbar .settings-wrap { position: static; }
+  /* `.topbar` in the selector: the base .settings-pop rule sits later in the file. */
+  .topbar .settings-pop { top: 100%; left: 12px; right: 12px; width: auto; }
+}
+@media (min-width: 641px) { .btn-icon { display: none; } }
+.refs-toggle, .icon-btn {
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  border-radius: var(--r-sm); padding: var(--pad-ctl-md); font-size: var(--fs-sm); cursor: pointer;
+}
+.refs-toggle:hover, .icon-btn:hover { border-color: var(--accent); }
+.icon-btn.theme { padding: var(--pad-ctl-md); font-size: var(--fs-lg); line-height: 1; }
+.scopelink { display: inline-block; margin: 0 0 22px; font-size: var(--fs-md); color: var(--accent); text-decoration: none; }
+.scopelink:hover { text-decoration: underline; }
+.send.stop { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+.send.stop:hover { border-color: var(--accent); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 3px 14px; justify-content: center; margin-top: 6px; }
+.footer-links a { color: var(--muted); text-decoration: none; }
+.footer-links a:hover { color: var(--accent); text-decoration: underline; }
+/* Phone: the footer is one line (owner, 2026-11-22); the corpus link shows its date only, the
+   contact moves into the opened disclaimer. */
+.foot-short, .disc-contact { display: none; }
+@media (max-width: 640px) {
+  .foot-long, .foot-contact, .foot-how, .footer-links .version-label { display: none; }
+  .foot-short { display: inline; }
+  .disc-contact { display: block; text-align: center; color: var(--muted); font-size: var(--fs-xs); margin-top: 4px; }
+  .footer-links { gap: 2px 12px; font-size: var(--fs-xs); }
+}
+.version-label { color: var(--muted); cursor: default; }
+
+/* layout */
+.main { display: flex; flex: 1 1 auto; min-height: 0; }
+.chat { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+/* The only scrollable region. overscroll-behavior: contain stops a scroll that reaches
+   the top/bottom of the thread from chaining to the page underneath. */
+.scroll {
+  flex: 1 1 auto; overflow-y: auto; padding: 24px 16px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* welcome */
+.welcome { max-width: var(--maxw); margin: 8vh auto 0; padding: 0 8px; }
+.welcome h1 { font-size: var(--fs-hero); letter-spacing: -.5px; margin: 0 0 10px; }
+.welcome .sub { color: var(--muted); font-size: var(--fs-xl); line-height: 1.55; margin: 0 0 22px; }
+.examples { display: grid; gap: 10px; }
+.examples-label { font-size: var(--fs-sm); color: var(--faint); margin: 2px 0 2px; }
+.ex {
+  text-align: left; border: 1px solid var(--border); background: transparent;
+  border-radius: var(--r-md); padding: 10px 14px; font-size: var(--fs-md); color: var(--muted);
+  cursor: pointer; transition: border-color .15s, background .15s, color .15s;
+  display: flex; flex-direction: column; gap: 3px;
+}
+.ex:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+
+/* Who is asking: picks the welcome examples (one role at a time, remembered). */
+.roles {
+  display: inline-flex; gap: 2px; padding: 3px; margin: 0 0 10px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--panel);
+}
+.role {
+  border: none; background: none; color: var(--muted); cursor: pointer;
+  border-radius: 999px; padding: 5px 14px; font-size: var(--fs-sm); font-weight: 600;
+  transition: background .15s, color .15s;
+}
+.role:hover { color: var(--text); }
+.role.on { background: var(--accent); color: var(--bg); }
+.role:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ex-label {
+  font-size: var(--fs-xs); letter-spacing: .04em; text-transform: uppercase;
+  color: var(--accent); font-weight: 600;
+}
+.ex-prompt { line-height: 1.45; }
+
+/* getting-the-best-answers tips */
+.tips { margin-top: 26px; }
+.tips-label { font-size: var(--fs-sm); color: var(--faint); margin-bottom: 8px; }
+.tips ul { margin: 0; padding-left: 18px; display: grid; gap: 7px; }
+.tips li { font-size: var(--fs-md); line-height: 1.5; color: var(--muted); }
+
+/* thread */
+.thread { max-width: var(--maxw); margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.msg { display: flex; }
+.msg.user { justify-content: flex-end; }
+.msg.assistant { justify-content: flex-start; }
+.bubble { position: relative; max-width: 92%; }
+.msg.user .bubble {
+  background: var(--user); padding: 10px 14px; border-radius: var(--r-md) var(--r-md) var(--r-xs) var(--r-md);
+  font-size: var(--fs-lg); white-space: pre-wrap; line-height: 1.45;
+}
+.msg.assistant .bubble { padding: 2px 2px 22px; font-size: var(--fs-lg); }
+
+.copy {
+  position: absolute; bottom: 0; left: 0; border: none; background: none;
+  color: var(--muted); font-size: var(--fs-sm); cursor: pointer; padding: 2px 0;
+}
+.copy:hover { color: var(--text); }
+
+/* thinking dots */
+.thinking { display: inline-flex; gap: 4px; padding: 6px 0; }
+.thinking i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); opacity: .5; animation: blink 1.2s infinite; }
+.thinking i:nth-child(2) { animation-delay: .2s; }
+.thinking i:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 60%, 100% { opacity: .25; } 30% { opacity: .9; } }
+
+/* What the server is doing, beside the dots. Deliberately quiet — it is reassurance
+   during a wait, not content, and it disappears the moment the answer starts. */
+.status { margin-left: 8px; color: var(--muted); font-size: var(--fs-sm); }
+.status-after { display: block; margin: 8px 0 0; font-style: italic; }
+
+/* A turn that could not be finished. It stays in the thread ON PURPOSE: the empty bubble
+   used to be deleted, so a failed question left no trace and read as a missing feature. */
+.turn-failed { margin: 0; color: var(--muted); font-style: italic; }
+
+/* markdown */
+.markdown { line-height: 1.5; }
+
+/* The answer as a flow (useSmoothText paces the text). Each new paragraph, list item or
+   table row fades in as it mounts - React keeps the ones already shown, so only new ones
+   animate - and a soft caret sits at the end while it writes. */
+.markdown.live > *, .markdown.live li, .markdown.live tr {
+  animation: flow-in .32s ease-out both;
+}
+@keyframes flow-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.markdown.live > p:last-child::after,
+.markdown.live > :is(ul, ol):last-child > li:last-child::after {
+  content: ''; display: inline-block; width: .45em; height: 1.05em; margin-left: 2px;
+  vertical-align: text-bottom; border-radius: 2px; background: var(--accent);
+  opacity: .55; animation: caret 1s ease-in-out infinite;
+}
+@keyframes caret { 0%, 100% { opacity: .15; } 50% { opacity: .6; } }
+
+/* How a list answer cut the corpus (Funnel.jsx): a quiet provenance line, the final count
+   in the accent colour because it is the answer's own number. */
+.funnel {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px;
+  margin: 2px 0 10px; font-size: var(--fs-sm); color: var(--muted);
+}
+.funnel-step { display: inline-flex; align-items: baseline; gap: 5px; animation: flow-in .3s ease-out both; }
+.funnel-step b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.funnel-step.last b { color: var(--accent); }
+.funnel-arrow { color: var(--muted); opacity: .7; }
+@media (prefers-reduced-motion: reduce) { .funnel-step { animation: none; } }
+
+/* A question Pill-ot asks, answered with a click (typing still works). */
+.choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.choice {
+  border: 1px solid var(--border); background: var(--panel); color: var(--text);
+  border-radius: 999px; padding: 7px 14px; font-size: var(--fs-md); cursor: pointer;
+  text-align: left; transition: border-color .15s, background .15s;
+  animation: flow-in .3s ease-out both;
+}
+.choice:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+/* Follow-up questions under an answer: quieter than reply buttons - a suggestion, not a
+   question waiting for an answer. */
+.next-qs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 2px; }
+.next-q {
+  border: 1px dashed var(--border); background: none; color: var(--muted);
+  border-radius: 999px; padding: 5px 12px; font-size: var(--fs-sm); cursor: pointer;
+  transition: color .15s, border-color .15s; animation: flow-in .3s ease-out both;
+}
+.next-q::before { content: '↳ '; opacity: .6; }
+.next-q:hover { color: var(--text); border-color: var(--accent); border-style: solid; }
+.next-q:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .next-q { animation: none; } }
+.choice:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .markdown.live > *, .markdown.live li, .markdown.live tr, .choice { animation: none; }
+  .markdown.live > p:last-child::after,
+  .markdown.live > :is(ul, ol):last-child > li:last-child::after { animation: none; }
+}
+.markdown h1 { font-size: var(--fs-2xl); margin: 6px 0 6px; }
+.markdown h2 { font-size: var(--fs-xl); margin: 14px 0 5px; }
+.markdown h3 { font-size: var(--fs-lg); margin: 11px 0 4px; }
+.markdown p { margin: 6px 0; }
+.markdown ul, .markdown ol { margin: 6px 0; padding-left: 20px; }
+.markdown li { margin: 2px 0; }
+.markdown code { background: var(--panel); padding: 1px 5px; border-radius: var(--r-xs); font-size: 90%; }
+.markdown pre { background: var(--panel); padding: 12px; border-radius: var(--r-md); overflow-x: auto; }
+.markdown table { border-collapse: collapse; margin: 10px 0; display: block; overflow-x: auto; font-size: var(--fs-lg); }
+.markdown th, .markdown td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; }
+.markdown th { background: var(--panel); }
+.markdown a { color: var(--accent); }
+.cite {
+  display: inline-block; font-size: var(--fs-xs); font-weight: 700; line-height: 1;
+  color: var(--accent); background: var(--accent-soft); border-radius: var(--r-sm);
+  padding: 2px 5px; margin: 0 1px; text-decoration: none; vertical-align: 1px;
+}
+.cite:hover { background: var(--accent); color: #fff; }
+
+/* notice / composer */
+.notice {
+  max-width: var(--maxw); margin: 0 auto; width: 100%; padding: 10px 14px;
+  background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412;
+  border-radius: var(--r-md); font-size: var(--fs-lg);
+}
+.notice-retry {
+  margin-left: 10px; border: 1px solid currentColor; background: transparent; color: inherit;
+  border-radius: var(--r-sm); padding: 3px 10px; font-size: var(--fs-md); cursor: pointer; font-weight: 600;
+}
+
+.composer {
+  max-width: var(--maxw); margin: 10px auto 0; width: 100%; display: flex; gap: 8px;
+  align-items: flex-end; padding: 12px 14px; border: 2px solid var(--input-border);
+  border-radius: var(--r-md); background: var(--bg); box-shadow: 0 2px 12px rgba(15,23,42,.08);
+  transition: border-color .15s, box-shadow .15s;
+}
+.composer:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 2px 14px rgba(37,99,235,.16);
+}
+.composer textarea {
+  flex: 1; border: none; outline: none; resize: none; font: inherit; font-size: var(--fs-xl);
+  line-height: 1.45; padding: 9px 6px; background: transparent; color: var(--text);
+  min-height: 46px; max-height: 200px;
+}
+.composer textarea::placeholder { color: var(--muted); }
+.send {
+  align-self: flex-end; border: none; background: var(--accent); color: #fff;
+  border-radius: var(--r-sm); padding: var(--pad-ctl-lg); font-size: var(--fs-xl); font-weight: 600; cursor: pointer;
+}
+.send:disabled { opacity: .4; cursor: default; }
+/* 8.18.0: attach a document (N8) — the paper-clip in the composer and the file's chip above it */
+.attach {
+  align-self: flex-end; border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+  border-radius: var(--r-sm); padding: 8px 10px; font-size: var(--fs-lg); line-height: 1; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.attach:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.attach:focus-visible, .doc-chip-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.attach:disabled { opacity: .45; cursor: default; }
+.doc-chip {
+  max-width: var(--maxw); margin: 10px auto 0; width: 100%; box-sizing: border-box; display: flex;
+  align-items: center; gap: 8px; padding: 7px 10px 7px 12px; border: 1px solid var(--accent);
+  border-radius: var(--r-md); background: var(--accent-soft); color: var(--text); font-size: var(--fs-md);
+}
+.doc-chip-icon { flex: none; }
+.doc-chip-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-chip-note { color: var(--muted); white-space: nowrap; }
+.doc-chip-x {
+  margin-left: auto; flex: none; border: none; background: none; color: var(--muted); font-size: 18px;
+  line-height: 1; padding: 2px 6px; border-radius: var(--r-sm); cursor: pointer;
+}
+.doc-chip-x:hover:not(:disabled) { color: var(--text); background: var(--panel); }
+@media (max-width: 640px) {
+  .doc-chip { width: auto; margin-left: 12px; margin-right: 12px; }
+  .doc-chip-note { display: none; }
+}
+.disclaimer { max-width: var(--maxw); margin: 8px auto 14px; width: 100%; color: var(--muted); font-size: var(--fs-sm); text-align: center; padding: 0 8px; }
+.disc-full { margin: 0 0 6px; }
+.disc-toggle { border: none; background: none; color: var(--muted); font-size: var(--fs-sm);
+  cursor: pointer; padding: 0; text-decoration: underline; }
+.disc-toggle:hover { color: var(--accent); }
+
+/* references panel — desktop: in-flow, hidden when not .open. Width is dragged. */
+/* A FLEX COLUMN, like .rail — the panel now holds two zones that share its height, and
+   the scrolling belongs to each zone's body, not to the panel. It was `display: block`
+   with `overflow-y: auto`, so the zones stacked in normal flow: the references zone grew
+   to its full content height and pushed the external zone 170px BELOW the fold, which is
+   the complaint that started this — you could not see the external references when the
+   internal list was long. The padding moves inward for the same reason: a padded flex
+   column cannot give its children the full height. */
+.refs {
+  flex: 0 0 auto; position: relative;
+  border-left: 1px solid var(--divider); background: var(--panel);
+  display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+}
+.refs > .refs-head { padding: 16px 16px 12px; margin: 0; flex: 0 0 auto; }
+.refs .bulk-bar, .refs .bulk-picker { margin-left: 10px; margin-right: 10px; }
+.refs:not(.open) { display: none; }
+.refs-head { font-weight: 700; font-size: var(--fs-lg); margin-bottom: 12px; display: flex;
+  justify-content: space-between; align-items: center; }
+.refs-empty { color: var(--muted); font-size: var(--fs-md); line-height: 1.5; }
+.refcard {
+  display: flex; gap: 10px; align-items: flex-start; text-decoration: none; color: var(--text);
+  border: 1px solid var(--border); background: var(--bg); border-radius: var(--r-md);
+  padding: 10px 11px; margin-bottom: 9px; transition: border-color .15s;
+}
+.refcard:hover { border-color: var(--accent); }
+.refcard.flash { animation: flash 1.2s; }
+@keyframes flash { 0%, 100% { background: var(--bg); } 20% { background: var(--accent-soft); } }
+.refn {
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: var(--r-sm); background: var(--accent-soft);
+  color: var(--accent); font-weight: 700; font-size: var(--fs-sm); display: grid; place-items: center;
+}
+.refbody { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.refdrug { font-size: var(--fs-md); font-weight: 600; }
+.refmeta { font-size: var(--fs-sm); color: var(--muted); }
+
+@media (max-width: 820px) {
+  .welcome h1 { font-size: var(--fs-hero); }
+  .composer, .notice { width: auto; margin-left: 12px; margin-right: 12px; }
+  .composer { padding: 8px 10px; }
+  /* 16px on mobile: iOS Safari zooms in on focus for any input below 16px */
+  .composer textarea { font-size: var(--fs-xl); line-height: 1.35; min-height: 54px; }
+  .send { padding: var(--pad-ctl-md); font-size: var(--fs-lg); }
+  .disclaimer {
+    padding-left: 14px; padding-right: 14px;
+    /* clear the iOS home indicator (we draw under it via viewport-fit=cover) */
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* theme — manual toggle via data-theme on <html> (set before paint in index.html) */
+:root[data-theme="dark"] {
+  --bg: #0F1513; --panel: #151D1B; --border: #2A3532; --divider: #2A3532; --text: #E4EBE8;
+  --muted: #9AA8A3; --accent: #5FB3C4; --accent-soft: #16343B; --user: #1D5563;
+  --input-border: #3A4744; --faint: #8A9792; --faint-border: #26302D;
+  --surface: #182220; --positive: #7CC08A; --positive-soft: #1D3324; --danger: #E08A72;
+  --psg: #6CC0D2; --psg-soft: #16343B; --gen: #E3A36A; --gen-soft: #3A2716;
+  --tint: #18302B; --track: #1F2A27;
+  --ask: #E6B65C; --ask-soft: #2E2516; --ask-border: #6B5527;
+  /* Measured 2026-10-01: faint text was 3.3:1 on the page (below the 4.5:1 reading
+     minimum), now 5.1:1; the faint border was 1.17:1 - invisible - now 1.5:1, the same
+     step as --border. color-scheme makes the browser draw its own controls and
+     scrollbars dark: without it Windows drew a white scroll track on the dark rail. */
+  color-scheme: dark;
+}
+:root[data-theme="dark"] .notice { background: #3a2a12; border-color: #7c4a1e; color: #fdba74; }
+
+/* ==========================================================================
+   Pathways rail — search (later) and lists (now).
+   ========================================================================== */
+/* Width comes from an inline style the user dragged; flex must not fight it. */
+.rail {
+  flex: 0 0 auto; position: relative;
+  border-right: 1px solid var(--divider); background: var(--panel);
+  display: flex; flex-direction: column; min-height: 0;
+}
+.rail:not(.open) { display: none; }
+
+/* ---- resize handles ----
+   A 7px grab target straddling the border, invisible until pointed at. Wider than the
+   1px border it sits on, because a 1px target is unhittable in practice. */
+.edge-handle {
+  position: absolute; top: 0; bottom: 0; width: 7px; z-index: 5;
+  cursor: col-resize; background: transparent;
+}
+.edge-handle.right { right: -4px; }
+.edge-handle.left { left: -4px; }
+.split-handle {
+  flex: 0 0 auto; height: 7px; margin: -4px 0; z-index: 5;
+  cursor: row-resize; background: transparent;
+}
+/* Pointed at, the handle lights the DIVIDER it sits on - a 1px line like every other
+   divider - not its whole 7px grab area, which read as a thick bar beside thin lines. */
+.edge-handle::after, .split-handle::after {
+  content: ''; position: absolute; background: transparent; pointer-events: none;
+}
+/* Each line lands ON its border. The rail's handle spans 3px inside to 4px outside its
+   border-right, so the border is 2px in; the references handle is mirrored AND the panel
+   clips (overflow:hidden), so its border-left is 4px in - one offset for both put one line
+   a pixel off its divider and the other outside the clip, invisible. */
+.edge-handle::after { top: 0; bottom: 0; width: 1px; }
+.edge-handle.right::after { left: 2px; }
+.edge-handle.left::after { left: 4px; }
+.split-handle { position: relative; }
+.split-handle::after { left: 0; right: 0; top: 3px; height: 1px; }
+.edge-handle:hover::after, .split-handle:hover::after,
+body.is-resizing .edge-handle::after, body.is-resizing .split-handle::after {
+  background: var(--accent);
+}
+/* While dragging, keep the resize cursor everywhere and stop the drag from selecting the
+   conversation text it passes over. */
+body.is-resizing { cursor: col-resize; user-select: none; }
+body.is-resizing * { pointer-events: none; }
+body.is-resizing .edge-handle, body.is-resizing .split-handle { pointer-events: auto; }
+.rail-head {
+  flex: 0 0 auto; font-weight: 700; font-size: var(--fs-lg); padding: 14px 16px 10px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+/* One collapse control per panel, on the panel itself. A chevron pointing the way the
+   panel will go reads as "tuck this away", where an × reads as "destroy this". */
+/* Both panel headers are buttons now, so they need the button reset — and the whole row
+   must show it is pressable, not just the glyph. */
+.panel-head {
+  width: 100%; border: none; background: none; font: inherit; font-weight: 700;
+  text-align: left; cursor: pointer; color: inherit;
+}
+.panel-head:hover { color: var(--accent); }
+.panel-head:hover .panel-collapse { color: var(--accent); background: var(--surface); }
+.panel-collapse {
+  color: var(--muted); font-size: var(--fs-2xl); line-height: 1;
+  padding: 2px 6px; border-radius: var(--r-sm);
+}
+
+/* The collapsed panel: a persistent edge the eye can find and the cursor can hit. */
+.edge-strip {
+  flex: 0 0 44px; width: 44px; align-self: stretch;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 14px 0; cursor: pointer;
+  background: var(--panel); color: var(--muted);
+  border: none; border-right: 1px solid var(--divider);
+}
+.edge-strip.right { border-right: none; border-left: 1px solid var(--divider); }
+.edge-strip:hover { color: var(--accent); background: var(--surface); }
+.strip-chev { font-size: var(--fs-xl); line-height: 1; opacity: .75; }
+.strip-label {
+  writing-mode: vertical-rl; font-size: var(--fs-sm); font-weight: 600; letter-spacing: .04em;
+}
+.edge-strip.right .strip-label { rotate: 180deg; }
+.strip-badge {
+  font-size: var(--fs-xs); font-weight: 700; color: #fff; background: var(--accent);
+  border-radius: var(--r-pill); min-width: 18px; padding: 1px 5px; text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+/* Two zones sharing the rail's height. Search is a task and lists are state, so neither
+   is allowed to starve the other: each takes half and scrolls internally. */
+/* overflow:hidden is load-bearing, not tidiness. The zones are flex items with a fixed
+   basis (the drag splitter sets one); without it, content taller than that basis spills
+   OUT of the zone and paints over the one below — the new-list form landed on top of the
+   Lists header and its buttons, making a second list impossible to create.
+   min-height:min-content is the other half: the zone grows to fit whatever cannot
+   scroll, so the form is never clipped either. Only .hit-list scrolls, and it declares
+   min-height:0, so it contributes nothing to min-content and absorbs the difference. */
+.rail-zone { display: flex; flex-direction: column; min-height: 0; flex: 1 1 50%;
+  overflow: hidden; }
+.rail-zone.search { border-bottom: 1px solid var(--divider); min-height: min-content; }
+.zone-head {
+  flex: 0 0 auto; display: flex; align-items: baseline; justify-content: space-between;
+  padding: 4px 16px 8px;
+}
+/* The section title doubles as the collapse control, so it must look pressable while
+   still reading as a heading. */
+.zone-title {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: none; background: none; padding: 2px 4px 2px 0; cursor: pointer;
+  font-size: var(--fs-xs); font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--faint); font-family: inherit;
+}
+.zone-title:hover { color: var(--accent); }
+.zone-caret { font-size: var(--fs-xs); opacity: .8; letter-spacing: 0; }
+.zone-n {
+  font-size: var(--fs-xs); font-weight: 700; color: #fff; background: var(--accent);
+  border-radius: var(--r-pill); min-width: 16px; padding: 0 5px; letter-spacing: 0;
+}
+/* A collapsed zone keeps only its header, handing every remaining pixel to the other
+   half — which is the whole point on a phone, where the drag splitter is hidden. */
+.rail-zone.is-collapsed { flex: 0 0 auto !important; }
+.zone-action {
+  border: none; background: none; color: var(--accent); font-size: var(--fs-sm);
+  font-weight: 500; cursor: pointer; padding: 2px 4px;
+}
+.zone-action:hover { text-decoration: underline; }
+.rail-empty { color: var(--muted); font-size: var(--fs-md); line-height: 1.5; padding: 4px 16px 14px; margin: 0; }
+
+/* ---- search zone ---- */
+.search-box { position: relative; margin: 0 16px 9px; flex: 0 0 auto; }
+.search-box input {
+  width: 100%; font-size: var(--fs-lg); font-weight: 500; color: var(--text);
+  background: var(--surface); border: 1px solid var(--input-border);
+  border-radius: var(--r-md); padding: 9px 11px 9px 32px;
+}
+.search-box input::placeholder { color: var(--faint); font-weight: 400; }
+.search-box input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.search-box svg {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  width: 14px; height: 14px; stroke: var(--faint); stroke-width: 2; fill: none;
+  pointer-events: none;
+}
+/* The live count is the guardrail — it makes a dead-end query visible before the user
+   commits to it, which a character minimum cannot do. */
+.search-count {
+  flex: 0 0 auto; margin: 0 16px 8px; font-size: var(--fs-sm); color: var(--muted);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.sort-select {
+  flex: 0 0 auto; font: inherit; font-size: var(--fs-sm); color: var(--muted);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 3px 5px; cursor: pointer; max-width: 52%;
+}
+.sort-select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.search-count b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.search-note {
+  flex: 0 0 auto; margin: 0 16px 9px; font-size: var(--fs-sm); line-height: 1.45;
+  color: var(--muted); background: var(--accent-soft); border-radius: var(--r-sm); padding: 7px 9px;
+}
+/* contain:size is what makes the zone's min-content honest. Without it the result list
+   reports the height of all 100 cards as its intrinsic size, the zone's min-content
+   becomes that, and the search half swallows the rail. With it the list has no intrinsic
+   height at all — so the zone sizes to the things that CANNOT scroll (box, counts,
+   picker) and this list takes whatever is left. flex:1 1 0 is the other half: basis auto
+   plus contain:size would resolve to zero and collapse the list entirely. */
+.hit-list { flex: 1 1 0; contain: size; overflow-y: auto; overflow-x: hidden; min-height: 0; padding: 0 10px 12px;
+  overscroll-behavior: contain; display: flex; flex-direction: column; gap: 7px; }
+/* While the picker is open the zone grows to fit it — but not by eating every result.
+   Adding documents to a list without being able to see any of them is a worse trade. */
+.rail-zone.search.picking .hit-list { min-height: 92px; }
+/* Each result is its own card. Undivided rows ran together into one grey column — the
+   card is what makes "these are separate documents" legible at a glance. */
+.hit {
+  /* min-width:0 + overflow-wrap: a long name or an unbroken excerpt wraps inside the card.
+     overflow-y:auto on the list makes overflow-x auto too (CSS rule), so ONE long word
+     used to put a horizontal slider under the whole result list. */
+  min-width: 0; overflow-wrap: anywhere;
+  padding: 9px 10px; border-radius: var(--r-md);
+  background: var(--surface); border: 1px solid var(--faint-border);
+  transition: border-color .12s;
+}
+.hit:hover { border-color: var(--input-border); }
+.hit-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.hit-name {
+  font-size: var(--fs-md); font-weight: 600; color: var(--text);
+  text-decoration: none;
+}
+.hit-name:hover { color: var(--accent); text-decoration: underline; }
+.hit-ext { font-size: var(--fs-xs); color: var(--faint); }
+.hit-name:hover .hit-ext { color: var(--accent); }
+
+/* Which field the results matched on, with counts. A filter over a filter — and the
+   honest replacement for a label that used to assert "product name" whatever matched. */
+.kind-chips {
+  flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 5px; margin: 0 16px 8px;
+}
+.kind-chip {
+  border: 1px solid var(--faint-border); background: var(--surface); color: var(--muted);
+  border-radius: var(--r-pill); padding: 2px 9px; font-size: var(--fs-xs);
+  font-family: inherit; cursor: pointer; white-space: nowrap;
+}
+.kind-chip b { color: var(--text); font-variant-numeric: tabular-nums; }
+.kind-chip:hover { border-color: var(--input-border); }
+.kind-chip.on {
+  border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+}
+.kind-chip.on b { color: var(--accent); }
+.hit-rld { font-size: var(--fs-xs); color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hit-meta { font-size: var(--fs-xs); color: var(--faint); margin-top: 1px; }
+/* The excerpt, never the chunk it came from. */
+.hit-excerpt { margin-top: 4px; font-size: var(--fs-sm); line-height: 1.5; color: var(--muted); }
+.hit-excerpt mark {
+  background: var(--accent-soft); color: var(--accent); font-weight: 600;
+  border-radius: var(--r-xs); padding: 0;   /* 2px side padding split "warfar|in" into two words */
+}
+.hit-excerpt.matched-name { font-style: italic; color: var(--faint); }
+.hit-actions { margin-top: 7px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+/* How much of the match set is on screen, said BEFORE the list rather than at the far
+   end of a scroll — finding out you were looking at 50 of 110 required reaching the
+   bottom of the 50. */
+.page-bar {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin: 0 16px 8px; font-size: var(--fs-sm); color: var(--faint);
+}
+.page-bar b { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.page-all {
+  border: none; background: none; color: var(--accent); font: inherit; font-size: var(--fs-sm);
+  font-weight: 600; cursor: pointer; padding: 2px 4px;
+}
+.page-all:hover { text-decoration: underline; }
+.more-row { display: flex; gap: 6px; margin-top: 6px; }
+.show-more {
+  flex: 1 1 0; border: 1px dashed var(--input-border); background: none;
+  color: var(--muted); border-radius: var(--r-sm); padding: var(--pad-ctl-md); font-size: var(--fs-sm);
+  font-weight: 600; cursor: pointer;
+}
+.show-more:hover { color: var(--accent); border-color: var(--accent); }
+.rail-empty.small { font-size: var(--fs-sm); padding: 4px 8px 8px; }
+/* A button that reads as a link — used for Retry inside a sentence, where a real button
+   would carry more weight than the action deserves. */
+.linklike {
+  background: none; border: 0; padding: 0; font: inherit; cursor: pointer;
+  color: var(--accent, #2563eb); text-decoration: underline;
+}
+.linklike:hover { opacity: .8; }
+.rail-foot {
+  flex: 0 0 auto; padding: 9px 16px 12px; border-top: 1px solid var(--divider);
+  font-size: var(--fs-xs); color: var(--faint);
+}
+/* Search inside one list — the same matcher as the panel above, over fewer documents. */
+.list-filter { margin: 2px 8px 8px; }
+.search-box.small { margin: 0; }
+.search-box.small input { font-size: var(--fs-sm); padding: 6px 9px 6px 28px; }
+.search-box.small svg { left: 9px; width: 12px; height: 12px; }
+.clear-in {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  font-size: var(--fs-xs); text-decoration: none;
+}
+.kind-chips.in-list { margin: 6px 0 0; }
+.list-filter-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 5px; font-size: var(--fs-xs); color: var(--faint);
+}
+.list-filter-bar b { color: var(--text); font-variant-numeric: tabular-nums; }
+
+.lists-scroll { overflow-y: auto; min-height: 0; padding: 0 8px 10px; overscroll-behavior: contain; }
+
+.list-block { margin-bottom: 2px; }
+.list-row {
+  display: flex; align-items: center; gap: 8px; padding: 8px 8px; border-radius: var(--r-sm);
+}
+.list-row:hover { background: var(--surface); }
+.list-row.is-scoped { background: var(--positive-soft); }
+.member-pick { flex: 0 0 auto; display: flex; align-items: center; cursor: pointer; }
+.member-pick input { width: 16px; height: 16px; accent-color: var(--positive); cursor: pointer; }
+/* The named scope control. Reads as an action ("Ask within") rather than a selection
+   idiom, and states the live state once on ("✓ Asking within"). */
+.ask-within {
+  flex: 0 0 auto; align-self: center; cursor: pointer; white-space: nowrap;
+  border: 1px solid var(--input-border); background: var(--surface); color: var(--muted);
+  border-radius: var(--r-sm); padding: var(--pad-ctl-sm); font-size: var(--fs-sm); font-weight: 600;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.ask-within:hover { border-color: var(--positive); color: var(--positive); }
+.ask-within.on {
+  background: var(--positive); border-color: var(--positive); color: #fff;
+}
+.ask-within.on:hover { opacity: .88; }
+.list-row-main {
+  flex: 1 1 auto; min-width: 0; text-align: left; border: none; background: none;
+  cursor: pointer; padding: 0; display: flex; flex-direction: column; gap: 1px;
+}
+.list-name { font-size: var(--fs-lg); font-weight: 600; color: var(--text); }
+.list-purpose {
+  font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Closed, the purpose is one line — a list of eight would otherwise be a wall of text.
+   Open, it wraps in full: a purpose like "route = Nasal; dosage form = spray; study
+   approach = clinical_endpoint" IS the provenance of the list, and truncating it meant the
+   only way to read your own filter was to press rename. */
+.list-row.is-open .list-purpose { white-space: normal; overflow: visible; }
+.list-scoped-note { color: var(--positive); font-weight: 600; }
+.list-count {
+  flex: 0 0 auto; font-size: var(--fs-xs); font-weight: 600; color: var(--muted);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-pill);
+  padding: 1px 8px; font-variant-numeric: tabular-nums;
+}
+.members { margin: 2px 0 10px; padding: 4px 4px 2px; border-top: 1px dashed var(--divider); }
+.list-tools { display: flex; gap: 14px; padding: 4px 8px 8px; }
+
+.member { display: flex; gap: 8px; padding: 9px 8px; border-radius: var(--r-sm); }
+.member:hover { background: var(--surface); }
+.member.is-selected { background: var(--positive-soft); }
+.member-body { min-width: 0; flex: 1 1 auto; }
+.member-name { font-size: var(--fs-md); font-weight: 600; color: var(--text); text-decoration: none; }
+.member-name:hover { color: var(--accent); text-decoration: underline; }
+.member-name:hover .hit-ext { color: var(--accent); }
+.member-meta { font-size: var(--fs-xs); color: var(--faint); margin-top: 1px; }
+.chip-row { display: flex; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+.chip {
+  font-size: var(--fs-xs); font-weight: 600; color: var(--muted); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--r-pill); padding: 2px 8px;
+}
+/* Overlap, stated. Deliberately quiet — it is provenance, not a state you can act on,
+   so it must not compete with the chip that says what the document IS. */
+.chip.also {
+  background: none; border-style: dashed; border-color: var(--faint-border);
+  color: var(--faint); font-weight: 500;
+}
+.why {
+  margin-top: 7px; font-size: var(--fs-sm); line-height: 1.5; color: var(--muted);
+  padding-left: 9px; border-left: 2px solid var(--accent-soft); font-style: italic;
+}
+.why.full { font-style: normal; white-space: pre-wrap; }
+.why.full p { margin: 0 0 6px; }
+.member-links { margin-top: 7px; display: flex; gap: 13px; align-items: center; flex-wrap: wrap; }
+.link-btn {
+  border: none; background: none; padding: 0; cursor: pointer; font-size: var(--fs-xs);
+  font-weight: 600; color: var(--muted); text-decoration: underline;
+  text-underline-offset: 2px; text-decoration-color: var(--input-border);
+}
+.link-btn:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.link-btn.pdf { text-decoration: none; }
+.link-btn.danger:hover { color: var(--danger); text-decoration-color: var(--danger); }
+.link-btn.danger.armed { color: var(--danger); text-decoration-color: var(--danger); }
+
+/* add-to-list picker — in-page, never a native dialog */
+.picker {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md);
+  padding: 10px; margin-top: 8px; box-shadow: 0 4px 16px rgba(35,33,28,.10);
+}
+.picker-host { flex: 0 0 auto; padding: 0 16px 14px; }
+.picker-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: var(--fs-xs); font-weight: 600; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--faint); margin-bottom: 7px;
+}
+/* The × is the escape that needs no reading. Back/Cancel says the same thing in words
+   for anyone who does read; both are always present. */
+.picker-close {
+  border: none; background: none; color: var(--faint); cursor: pointer;
+  font-size: var(--fs-2xl); line-height: 1; padding: 0 2px; margin: -2px -2px 0 0;
+  letter-spacing: 0;
+}
+.picker-close:hover { color: var(--text); }
+.picker-lists { display: flex; flex-direction: column; gap: 2px; max-height: 210px; overflow-y: auto; }
+.picker-row {
+  display: flex; gap: 8px; align-items: flex-start; text-align: left; width: 100%;
+  border: none; background: none; border-radius: var(--r-sm); padding: 7px 8px; cursor: pointer;
+}
+.picker-row:hover { background: var(--panel); }
+.picker-tick { flex: 0 0 14px; color: var(--positive); font-weight: 700; font-size: var(--fs-sm); }
+.picker-row-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.picker-name { font-size: var(--fs-md); font-weight: 600; color: var(--text); }
+.picker-sub { font-size: var(--fs-xs); color: var(--muted); }
+.picker-new {
+  width: 100%; margin-top: 6px; border: 1px dashed var(--input-border); background: none;
+  color: var(--accent); border-radius: var(--r-sm); padding: var(--pad-ctl-md); font-size: var(--fs-sm);
+  font-weight: 600; cursor: pointer;
+}
+.picker-new:hover { background: var(--accent-soft); }
+.picker-form { display: flex; flex-direction: column; gap: 7px; }
+.picker-form.inline { padding: 4px 8px 10px; }
+.picker-form input {
+  border: 1px solid var(--input-border); background: var(--bg); color: var(--text);
+  border-radius: var(--r-sm); padding: 8px 10px; font: inherit; font-size: var(--fs-md);
+}
+.picker-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.picker-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 2px; }
+.picker-create {
+  border: none; background: var(--accent); color: #fff; border-radius: var(--r-sm);
+  padding: var(--pad-ctl-md); font-size: var(--fs-sm); font-weight: 600; cursor: pointer;
+}
+.picker-create:disabled { opacity: .45; cursor: default; }
+.picker-cancel {
+  border: 1px solid var(--border); background: none; color: var(--muted);
+  border-radius: var(--r-sm); padding: var(--pad-ctl-md); font-size: var(--fs-sm); cursor: pointer;
+}
+
+/* reference card gains an add control */
+.refcard { display: flex; flex-direction: column; gap: 0; }
+.refcard-link { display: flex; gap: 10px; align-items: flex-start; text-decoration: none; color: var(--text); }
+.refcard-add { display: flex; align-items: center; gap: 9px; margin-top: 8px; flex-wrap: wrap; }
+.add-btn {
+  border: 1px solid var(--accent-soft); background: none; color: var(--accent);
+  border-radius: var(--r-sm); padding: var(--pad-ctl-sm); font-size: var(--fs-sm); font-weight: 600; cursor: pointer;
+}
+.add-btn:hover { background: var(--accent-soft); }
+.member-of { font-size: var(--fs-xs); color: var(--positive); font-weight: 600; }
+.stats-link { font-size: var(--fs-sm); font-weight: 600; color: var(--accent); text-decoration: none; }
+.stats-link:hover { text-decoration: underline; }
+
+/* scope: a STATUS pill and, beside it, an ACTION button — never the same object */
+.scope-bar {
+  max-width: var(--maxw); margin: 10px auto 0; width: fit-content;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  justify-content: center;
+}
+.scope-line {
+  display: flex; align-items: center; gap: 8px;
+  font-size: var(--fs-sm); color: var(--muted); font-weight: 500;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--r-pill); padding: 5px 12px;
+}
+.scope-line.is-scoped { background: var(--positive-soft); border-color: transparent; }
+.scope-line b { color: var(--text); font-weight: 700; }
+.scope-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); flex: 0 0 auto; }
+.scope-line.is-scoped .scope-dot { background: var(--positive); }
+.scope-clear {
+  border: none; background: none; cursor: pointer; color: var(--muted);
+  font-size: var(--fs-xl); line-height: 1; padding: 0 2px;
+}
+.scope-clear:hover { color: var(--accent); }
+/* Scope changed somewhere else on screen — say so here, once. */
+.scope-line.flash { animation: scopeflash .9s ease-out; }
+@keyframes scopeflash {
+  0%   { box-shadow: 0 0 0 0 var(--positive); }
+  25%  { box-shadow: 0 0 0 4px var(--positive-soft); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .scope-line.flash { animation: none; } }
+/* Header tabs into the two panels. Not buttons: a place you go, not a command you
+   issue — so no border and no fill, and they sit on the side the panel opens from. */
+.edge-tab {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: none; background: none; cursor: pointer; padding: 4px 2px;
+  font-size: var(--fs-md); font-weight: 600; color: var(--muted);
+}
+.edge-tab:hover, .edge-tab[aria-expanded="true"] { color: var(--accent); }
+.tab-caret { font-size: var(--fs-lg); line-height: 1; opacity: .6; }
+.tab-count {
+  font-size: var(--fs-xs); font-weight: 700; color: #fff; background: var(--accent);
+  border-radius: var(--r-pill); min-width: 17px; padding: 1px 5px; text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+/* The sheet's drag affordance. Tapping it closes; it is also the visual cue that the
+   panel is a sheet resting over the conversation rather than a new screen. */
+.sheet-grab { display: none; }
+
+/* tips — reference material, on demand, never in the conversation */
+.icon-btn.help { padding: var(--pad-ctl-md); font-weight: 700; }
+.tips-backdrop {
+  position: fixed; inset: 0; z-index: 40; background: rgba(20,18,14,.34);
+  border: none; padding: 0; cursor: pointer;
+}
+.tips-panel {
+  position: fixed; top: 0; right: 0; height: 100%; width: min(92vw, 420px); z-index: 41;
+  background: var(--bg); border-left: 1px solid var(--divider);
+  box-shadow: -10px 0 34px rgba(0,0,0,.18);
+  overflow-y: auto; padding: 16px 20px 28px; overscroll-behavior: contain;
+}
+.tips-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: var(--fs-xl); font-weight: 700; margin-bottom: 4px;
+}
+.tips-section { margin-top: 16px; }
+.tips-section h3 {
+  font-size: var(--fs-xs); font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 7px;
+}
+.tips-section ul { margin: 0; padding-left: 17px; display: grid; gap: 8px; }
+.tips-section li { font-size: var(--fs-md); line-height: 1.55; color: var(--muted); }
+.tips-section li b { color: var(--text); font-weight: 600; }
+
+/* "Add these N to a list" under an enumerated answer */
+.result-set { position: relative; margin-top: 10px; }
+.result-set > .picker { max-width: 340px; }     /* the picker keeps its compact width */
+.rs-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.add-btn.quiet { color: var(--muted); border-color: var(--border); }
+.add-btn.quiet:hover { color: var(--text); background: var(--panel); }
+
+/* A list answer as a table (ResultTable.jsx): all members, sortable, own scroll so the
+   page never scrolls sideways. */
+.rt { margin-top: 10px; }
+.rt-scroll {
+  max-height: 420px; overflow: auto; border: 1px solid var(--border);
+  border-radius: var(--r-md); background: var(--bg);
+}
+.rt table { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
+.rt th {
+  position: sticky; top: 0; z-index: 1; background: var(--panel); text-align: left;
+  border-bottom: 1px solid var(--border); padding: 0;
+}
+.rt th button {
+  all: unset; display: block; padding: 7px 10px; cursor: pointer; font-weight: 600;
+  color: var(--text); white-space: nowrap;
+}
+.rt th button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.rt-arrow { margin-left: 4px; font-size: 9px; color: var(--accent); }
+.rt td { padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.rt tbody tr:hover td { background: var(--panel); }
+.rt td a { color: var(--text); font-weight: 600; text-decoration: none; }
+.rt td a:hover { color: var(--accent); text-decoration: underline; }
+.rt-brand { display: block; color: var(--muted); font-size: var(--fs-xs); }
+.rt-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rt-note { margin: 6px 0 0; font-size: var(--fs-xs); color: var(--muted); }
+.rt-snip-h { padding: 7px 10px; font-weight: 600; color: var(--text); white-space: nowrap; }
+.rt-snip { min-width: 260px; color: var(--muted); font-size: var(--fs-xs); line-height: 1.45; }
+
+/* "Charcoal block is mentioned in 24 PSGs. This answer draws on 6." under a content answer */
+.coverage { display: flex; flex-direction: column; gap: 8px; }
+.cov-line { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+.cov-line b { color: var(--text); font-weight: 600; }
+.cov-g { margin: 0; font-size: var(--fs-xs); color: var(--muted); line-height: 1.5; }
+.cov-g a { color: var(--accent); }
+
+/* The scope's suggestions: the same small chips as an answer's follow-ups, in one row
+   directly above the input (they were large cards that covered the end of the answer). */
+.next-qs.scope-row {
+  max-width: var(--maxw); width: 100%; margin: 6px auto 0; justify-content: center;
+}
+.scope-note {
+  max-width: var(--maxw); margin: 6px auto 0; text-align: center;
+  font-size: var(--fs-sm); color: var(--muted);
+}
+
+.scope-pick-wrap { position: relative; display: inline-flex; }
+/* Looks pressable — a bordered pill, not underlined text inside a sentence. */
+.scope-pick {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  border: 1px solid var(--accent-soft); background: var(--surface); color: var(--accent);
+  border-radius: var(--r-sm); padding: var(--pad-ctl-md); font-size: var(--fs-sm); font-weight: 600;
+  transition: background .12s, border-color .12s;
+}
+.scope-pick:hover { background: var(--accent-soft); border-color: var(--accent); }
+.scope-pick .caret { font-size: var(--fs-xs); opacity: .8; }
+.scope-menu-head {
+  font-size: var(--fs-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--faint); padding: 3px 9px 6px;
+}
+.scope-menu {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  min-width: 220px; max-height: 260px; overflow-y: auto; z-index: 30;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md);
+  padding: 6px; box-shadow: 0 8px 26px rgba(35,33,28,.16);
+}
+.scope-menu-row {
+  display: flex; flex-direction: column; gap: 1px; width: 100%; text-align: left;
+  border: none; background: none; border-radius: var(--r-sm); padding: 7px 9px; cursor: pointer;
+}
+.scope-menu-row:hover { background: var(--panel); }
+.scope-menu-name { font-size: var(--fs-md); font-weight: 600; color: var(--text); }
+.scope-menu-sub { font-size: var(--fs-xs); color: var(--muted); }
+
+/* (the rail's narrow-width behaviour is defined with the references panel's, in the
+   unified breakpoint block above — keeping them together is what stops the two from
+   drifting apart again) */
+
+/* =========================================================================
+   RESPONSIVE — deliberately LAST in the file.
+   These override panel/strip display, and the rules they override are defined above.
+   Keeping them at the end is what makes them win; moved earlier, `.edge-strip`'s own
+   `display: flex` silently beat the `display: none` here and the strips stayed visible
+   on a phone.
+   ======================================================================= */
+
+/* Three layouts, one breakpoint each — the old CSS had the two panels changing behaviour
+   at DIFFERENT widths (refs at 820px, rail at 1100px), so between them one panel floated
+   while the other still took 320px in-flow and crushed the conversation. That band is
+   exactly where zooming lands you. */
+
+/* 760–1099px: not enough room for two in-flow panels — an open panel floats over the
+   conversation, and opening one closes the other (see openRail/openRefs). */
+@media (max-width: 1099px) {
+  .rail.open, .refs.open {
+    /* !important overrides the dragged inline width: a floating panel is sized to the
+       viewport, and a width tuned for a wide desktop would run off a phone. */
+    position: fixed; top: 0; height: 100%; width: min(90vw, 350px) !important;
+    z-index: 21; flex: none;
+  }
+  /* Nothing to resize when the panels float over the conversation. */
+  .edge-handle, .split-handle { display: none; }
+  /* :not() so a COLLAPSED zone is not forced back to half height — both rules carry
+     !important and this one is later in the file, so without the guard it wins. */
+  .rail-zone.search:not(.is-collapsed) { flex: 1 1 50% !important; }
+  .rail.open { left: 0; box-shadow: 8px 0 30px rgba(0,0,0,.16); }
+  .refs.open { right: 0; box-shadow: -8px 0 30px rgba(0,0,0,.16); }
+  .panel-backdrop {
+    position: fixed; inset: 0; z-index: 20; background: rgba(20,18,14,.34);
+    border: none; padding: 0; cursor: pointer;
+  }
+}
+/* Above it, panels sit in the layout and no backdrop is needed. */
+@media (min-width: 1100px) { .panel-backdrop { display: none; } }
+
+/* Under 760px two 44px strips would eat a quarter of a phone screen, so the panels are
+   reached from the header instead. */
+@media (max-width: 759px) {
+  .edge-strip { display: none; }
+
+  /* Header: brand on its own line; below it the two panel tabs pinned to the edges they
+     open from, with the three commands centred between them. */
+  .topbar {
+    display: grid; flex-direction: unset;
+    grid-template-areas: "brand brand brand" "left actions right";
+    grid-template-columns: auto 1fr auto;
+    align-items: center; row-gap: 4px; column-gap: 8px; padding: 8px 12px;
+  }
+  .brand { grid-area: brand; }
+  .edge-tab.left  { grid-area: left;  justify-self: start; }
+  .edge-tab.right { grid-area: right; justify-self: end; }
+  .actions { grid-area: actions; justify-self: center; position: static; transform: none; }
+  .icon-btn { padding: var(--pad-ctl-sm); font-size: var(--fs-sm); }
+  /* One height for the whole row; ? and theme carried their own padding and stood taller. */
+  .topbar .actions > .icon-btn, .topbar .settings-wrap > .icon-btn {
+    height: 30px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+
+  /* PANELS BECOME BOTTOM SHEETS. A drawer is for navigating away; a sheet is for acting
+     without leaving — which is what a list does to a conversation. Capped so the last
+     exchange stays visible above it, and it lands in the thumb zone. */
+  .rail.open, .refs.open {
+    top: auto; bottom: 0; left: 0; right: 0;
+    width: 100% !important; height: 80dvh; max-height: 80dvh;
+    border: 1px solid var(--divider); border-bottom: none;
+    border-radius: var(--r-md) var(--r-md) 0 0;
+    box-shadow: 0 -12px 34px rgba(0,0,0,.22);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .refs.open { padding-left: 14px; padding-right: 14px; }
+  /* A 4px bar is the visual; the touch target around it is 22px, because a 4px target
+     cannot be hit with a thumb. touch-action stops the browser scrolling the sheet's
+     content while the drag is meant to be moving the sheet itself. */
+  .sheet-grab {
+    display: block; flex: 0 0 auto; align-self: center; cursor: grab;
+    width: 64px; height: 22px; margin: 2px auto 0; padding: 0;
+    border: none; background: none; position: relative; touch-action: none;
+  }
+  .sheet-grab::before {
+    content: ""; position: absolute; left: 12px; right: 12px; top: 9px; height: 4px;
+    border-radius: var(--r-pill); background: var(--input-border);
+  }
+  .sheet-grab:active { cursor: grabbing; }
+  .sheet-grab:active::before { background: var(--muted); }
+  /* Follows the finger while dragging, then eases back if the drag was too short. */
+  .rail.open, .refs.open { transition: transform .18s ease-out; }
+  .rail.open.is-dragging, .refs.open.is-dragging { transition: none; }
+    .refs.open .sheet-grab { margin-bottom: 4px; }
+
+  /* One line, scrolled sideways: wrapping these to three rows would eat the conversation
+     on a phone, which is the opposite of what a suggestion is for. */
+  .next-qs.scope-row {
+    flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
+    padding-bottom: 2px; -webkit-overflow-scrolling: touch;
+  }
+  .next-qs.scope-row .next-q { flex: 0 0 auto; max-width: 78vw; }
+  .scope-bar { width: 100%; justify-content: flex-start; }
+
+  /* iOS zooms the page on focus for any input under 16px. The composer already had this;
+     the search box and the list forms did not, so tapping them jumped the layout. */
+  /* 16px exactly: iOS zooms the page on focus for anything smaller. This is the one
+     font-size in the file that is a platform requirement, not a design choice. */
+  .search-box input, .picker-form input { font-size: 16px; }
+
+  /* On a phone each sheet scrolls as ONE page. Split into two half-height zones, the
+     search controls (box, sort, All/PSGs/General, select all, count) filled the upper half
+     and left the result tiles a sliver of a scroll box (owner, 2026-10-18: "almost
+     impossible to scroll between tiles"). Zones now take their natural height and the
+     sheet itself scrolls; the carets still fold a zone away. */
+  .rail.open, .refs.open { overflow-y: auto; overscroll-behavior: contain; }
+  .rail.open > *, .refs.open > * { flex-shrink: 0; }
+  .rail.open .rail-zone, .refs.open .rail-zone {
+    flex: 0 0 auto !important; min-height: auto; overflow: visible; }
+  .rail.open .hit-list { flex: none; contain: none; overflow: visible; }
+  .rail.open .lists-scroll, .refs.open .zone-body,
+  .rail.open .search .bulk-picker { overflow: visible; }
+}
+@media (min-width: 760px) {
+  .only-narrow { display: none; }
+}
+
+/* The greeting-line disclaimer: present on arrival, gone once a question is asked. Small
+   and quiet — it is a legal necessity, not something to read twice. */
+.welcome-disclaimer {
+  margin: 22px 0 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--faint);
+}
+
+/* Bulk selection — search results and references alike. */
+.bulk-bar {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin: 0 16px 8px; font-size: var(--fs-sm); color: var(--muted);
+}
+.refs .bulk-bar { margin: 0 0 10px; }
+.bulk-all { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.bulk-all input { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+.bulk-add {
+  border: 1px solid var(--accent); background: var(--accent); color: #fff;
+  border-radius: var(--r-sm); padding: var(--pad-ctl-sm); font-size: var(--fs-sm); font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+}
+.bulk-add:hover { background: var(--accent-strong, var(--accent)); opacity: .9; }
+.bulk-picker { flex: 0 0 auto; padding: 0 12px 8px; }
+.search .bulk-picker { flex: 0 1 auto; overflow-y: auto; }
+.refs .bulk-picker { padding: 0 0 10px; }
+.hit-pick, .ref-pick { display: inline-flex; align-items: center; cursor: pointer; }
+.hit-pick input, .ref-pick input {
+  width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer;
+}
+.hit-top { gap: 7px; }
+.hit.is-picked, .refcard.is-picked { border-color: var(--accent); background: var(--accent-soft); }
+.refcard { position: relative; }
+.ref-pick { position: absolute; top: 9px; right: 9px; }
+.refcard-link { padding-right: 22px; }
+
+/* ---- testing-phase tools -------------------------------------------------
+   Model choice + transcript export. Open to everyone while testing, so they sit in
+   the header with the other commands — quiet, but not hidden. They must survive to
+   mobile: most testers are on a phone, and the export is the whole point. */
+.session-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+  padding-right: 8px;
+  border-right: 1px solid var(--border);
+}
+.model-pick {
+  font: inherit;
+  font-size: var(--fs-sm);
+  max-width: 200px;
+  padding: 4px 6px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--input-border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+.model-pick:hover { color: var(--text); }
+
+/* Narrow: the header is already carrying Lists / Refs / New chat / ? / theme, so the
+   labels are dropped to their model name and the divider goes. The control stays. */
+@media (max-width: 760px) {
+  .session-tools { margin-right: 4px; padding-right: 0; border-right: none; gap: 4px; }
+  .model-pick { max-width: 96px; font-size: var(--fs-xs); padding: 3px 4px; }
+}
+
+/* Stale-bundle notice. Only rendered when a reload has already been attempted and the
+   bundle still disagrees with the server, so it means "something is genuinely wrong with
+   this deploy" rather than "you need to refresh" — which the reload handled silently. */
+.stale-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 10px 16px; font-size: 13.5px; line-height: 1.45;
+  background: #7a2e12; color: #fff;
+}
+.stale-bar button {
+  font: inherit; font-weight: 600; padding: 5px 12px; cursor: pointer;
+  background: #fff; color: #7a2e12; border: none; border-radius: 3px;
+}
+.stale-bar button:hover { background: #ffe9df; }
+
+/* External guidances — the corpus's own citations, fetched from FDA. The distinction
+   is carried by the HEADING and the per-item LABEL, both text: colour dies on
+   copy-paste, in Export and in a printout, and this panel gets pasted into
+   submission documents. The tint below is decoration on top of that, never the signal. */
+/* No top rule here: the division between the two halves is the refs zone's own solid
+   --divider border, exactly as on the left rail. A second dashed line on top of it was
+   the "dotted separator" that read as a seam. */
+.extrefs { margin-top: 0; padding-top: 0; }
+.extrefs-head { margin: 0 0 4px; font-size: 12px; text-transform: uppercase;
+  letter-spacing: .06em; color: #8a6d00; }
+.extrefs-note { margin: 0 0 10px; font-size: 12px; color: #6b6b66; line-height: 1.45; }
+.extref { display: block; padding: 8px 10px; margin-bottom: 6px; border: 1px solid #e6dcc0;
+  border-left: 3px solid #c9a227; border-radius: 6px; background: #fffdf6;
+  text-decoration: none; color: inherit; }
+.extref:hover { background: #fdf8e8; }
+.extref-title { display: block; font-size: 13px; font-weight: 600; line-height: 1.35; }
+.extref-meta { display: block; font-size: 12px; color: #6b6b66; margin-top: 2px; }
+.extref-label { display: block; font-size: 11px; color: #8a6d00; margin-top: 3px;
+  font-style: italic; }
+
+.extref { position: relative; padding-left: 30px; }
+.extrefn { position: absolute; left: 9px; top: 8px; font-size: 11px; font-weight: 700;
+  color: #8a6d00; font-style: normal; }
+
+/* A switch reads as a mode you are in; a checkbox reads as a form field you filled
+   in once. This is a mode — it changes where the next answer may look. */
+/* ---- answer settings: one control, and a chip so the STATE never hides -------- */
+.settings-wrap { position: relative; display: inline-flex; }
+.settings-btn { gap: 6px; }
+.settings-pop {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; width: 320px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md);
+  box-shadow: 0 10px 30px rgba(0,0,0,.14); padding: 6px;
+}
+.setting { padding: 10px 10px 12px; }
+.setting + .setting { border-top: 1px solid var(--faint-border); }
+.setting-label { display: block; font-size: var(--fs-sm); font-weight: 600;
+  color: var(--muted); margin: 0 0 6px; }
+.setting-note { margin: 7px 0 0; font-size: var(--fs-sm); color: var(--muted); line-height: 1.5; }
+.settings-pop .model-pick { width: 100%; }
+.setting-reset { width: 100%; justify-content: center; }
+
+/* Answering model: three option cards. The whole card is the target; the radio stays
+   visible so the choice reads at a glance and keyboard focus has somewhere to show. */
+.option-cards { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.option-card {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  cursor: pointer;
+}
+.option-card:hover { border-color: var(--divider); }
+.option-card.on { border-color: var(--accent); background: var(--accent-soft); }
+.option-card input { margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+.option-card input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.option-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.option-name { font-size: var(--fs-md); font-weight: 600; color: var(--text); }
+.option-default {
+  margin-left: 6px; padding: 0 6px;
+  font-size: var(--fs-xs); font-weight: 500; letter-spacing: .02em;
+  color: var(--muted); border: 1px solid var(--faint-border); border-radius: var(--r-pill);
+}
+.option-blurb { font-size: var(--fs-sm); color: var(--muted); }
+.option-models { font-variant-numeric: tabular-nums; }
+/* A SETTING THAT CHANGES WHAT AN ANSWER IS MADE FROM MUST NOT BE INVISIBLE. The control
+   folds away; the state does not. */
+.state-chip {
+  appearance: none; display: inline-flex; align-items: center; gap: 6px;
+  background: #F6EFD5; border: 1px solid #E2CE86; color: #6F5A10;
+  font: inherit; font-size: var(--fs-xs); font-weight: 600;
+  height: 26px; padding: 0 10px; border-radius: var(--r-pill); cursor: pointer;
+  white-space: nowrap;
+}
+.state-chip:hover { border-color: #C9A227; }
+.state-dot { width: 6px; height: 6px; border-radius: 50%; background: #C9A227; flex: none; }
+/* One filled control in the bar — the one people press most. */
+.icon-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff;
+  font-weight: 600; }
+.icon-btn.primary:hover { filter: brightness(1.07); color: #fff; }
+
+.ext-switch { display: inline-flex; align-items: center; gap: 7px; background: none;
+  border: 1px solid transparent; border-radius: 20px; padding: 3px 9px 3px 4px;
+  cursor: pointer; font: inherit; font-size: 12px; color: #6b6b66; }
+.ext-switch:hover { border-color: var(--line, #e2e0dc); color: #1a1a19; }
+.ext-switch-track { width: 26px; height: 15px; border-radius: 9px; background: #cfcdc7;
+  position: relative; transition: background .15s; flex: none; }
+.ext-switch-knob { position: absolute; top: 2px; left: 2px; width: 11px; height: 11px;
+  border-radius: 50%; background: #fff; transition: transform .15s;
+  box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.ext-switch.on .ext-switch-track { background: #c9a227; }
+.ext-switch.on .ext-switch-knob { transform: translateX(11px); }
+.ext-switch.on { color: #8a6d00; }
+.ext-switch-label { white-space: nowrap; }
+
+/* the rail splits like the left one does — same classes, same hook, same handle */
+.extrefs { display: flex; flex-direction: column; position: relative; min-height: 0; }
+/* THE SAME SOLID DIVIDER THE LEFT RAIL HAS. This was a 2px DASHED rule, which read as
+   a dotted seam rather than the panel division it is; the left rail draws a solid 1px
+   --divider on the zone itself and lets a transparent .split-handle sit over it. One
+   look, one behaviour, and .ext-grip is gone with its hand-rolled dragger. */
+.refs .rail-zone { display: flex; flex-direction: column; min-height: 0; }
+.refs .refs-zone { flex: 1 1 auto; border-bottom: 1px solid var(--divider); }
+.refs .rail-zone.is-collapsed { flex: 0 0 auto !important; }
+.refs .zone-body { overflow-y: auto; min-height: 0; padding: 0 10px 10px; }
+.refs .rail-zone.is-collapsed .zone-body { display: none; }
+/* The external half keeps its dashed CARD borders — that distinction is about the
+   documents, not about the layout, and it survives a printout. */
+.extref.unused { opacity: .62; border-left-color: #d9d4c4; }
+.extref.unused .extref-label { font-style: italic; color: #6b6b66; }
+
+/* An external citation is a chip like [1], in the external colour. Same affordance,
+   different provenance — and the letter still carries the distinction in plain text
+   when the answer is copied out. */
+.cite.ext { background: #fffaf0; border-color: #c9a227; color: #8a6d00; }
+.cite.ext:hover { background: #fdf1cf; }
+
+/* Scrollbars that belong to the page: thin, in the theme's own divider colour, no arrow
+   buttons. The default Windows bar was a bright block beside every scrolling panel and the
+   loudest thing on screen in dark mode. */
+:root { color-scheme: light; }
+* { scrollbar-width: thin; scrollbar-color: var(--divider) transparent; }
+
+/* Orange Book facts under an answer (FactsCard.jsx). Set apart from the answer on purpose:
+   approval records, not guidance. A quiet panel, label/value rows, the source at the foot. */
+.facts { margin: 14px 0 6px; padding: 10px 12px; border: 1px solid var(--faint-border);
+  border-radius: var(--r-md); background: var(--panel); font-size: var(--fs-md); display: grid; gap: 8px; }
+.facts-title { font-size: var(--fs-sm); font-weight: 600; color: var(--muted); letter-spacing: .02em; }
+.facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.facts-product { display: grid; gap: 4px; min-width: 0; padding: 8px 10px; background: var(--surface);
+  border: 1px solid var(--faint-border); border-radius: var(--r-sm); }
+.facts-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.facts-name b { font-size: var(--fs-lg); }
+.facts-sub { color: var(--muted); font-size: var(--fs-sm); font-weight: 400; }
+.facts-status { font-size: var(--fs-xs); padding: 1px 8px; border-radius: var(--r-pill);
+  background: var(--positive-soft); color: var(--positive); white-space: nowrap; }
+.facts-status.off { background: var(--accent-soft); color: var(--accent); }
+.facts-row { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.facts-k { color: var(--muted); font-size: var(--fs-sm); }
+.facts-v { min-width: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.facts-note { color: var(--muted); font-size: var(--fs-sm); }
+.facts a { color: var(--accent); }
+.facts-source { font-size: var(--fs-xs); color: var(--muted); }
+@media (max-width: 520px) { .facts-row { grid-template-columns: 1fr; gap: 0; } }
+
+/* References header row: collapse + reset panel sizes (moved out of Answer settings) */
+.panel-head-row { display: flex; align-items: center; }
+.panel-head-row .panel-head { flex: 1; min-width: 0; }
+.panel-reset {
+  all: unset; cursor: pointer; padding: 4px 10px; color: var(--muted); font-size: 15px;
+  line-height: 1; border-radius: var(--r-sm, 6px);
+}
+.panel-reset:hover { color: var(--text); background: var(--panel); }
+.panel-reset:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.option-models { display: block; margin-top: 3px; font-size: var(--fs-xs); color: var(--muted); }
+
+/* What the chat answers from: All · PSGs · General guidances (owner, 2026-10-17) */
+.source-seg {
+  display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden;
+  background: var(--bg); margin-left: 6px;
+}
+.source-seg .seg {
+  all: unset; cursor: pointer; padding: 3px 11px; font-size: var(--fs-xs); color: var(--muted);
+  white-space: nowrap;
+}
+.source-seg .seg + .seg { border-left: 1px solid var(--border); }
+.source-seg .seg:hover { color: var(--text); background: var(--panel); }
+.source-seg .seg.on { background: var(--accent); color: var(--bg); font-weight: 600; }
+.source-seg .seg:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Guidances from: FDA · ICH (owner, 2026-11-03, option B) - independent toggles, one stays on */
+.issuer-row { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; }
+.issuer-chip {
+  all: unset; cursor: pointer; padding: 2px 10px; font-size: var(--fs-xs); color: var(--muted);
+  border: 1px solid var(--border); border-radius: 999px; background: var(--bg); white-space: nowrap;
+}
+.issuer-chip b { font-weight: 500; margin-left: 5px; opacity: .75; }
+.issuer-chip:hover { color: var(--text); background: var(--panel); }
+.issuer-chip.on { color: var(--text); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.issuer-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Search: PSGs and general guidances together; the filter decides what is shown */
+.doc-type-seg {
+  display: flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden;
+  background: var(--bg); margin: 6px 0;
+}
+.doc-type-seg .seg {
+  all: unset; flex: 1; text-align: center; cursor: pointer; padding: 4px 6px;
+  font-size: var(--fs-xs); color: var(--muted); white-space: nowrap;
+}
+.doc-type-seg .seg + .seg { border-left: 1px solid var(--border); }
+.doc-type-seg .seg b { font-weight: 600; color: inherit; margin-left: 2px; }
+.doc-type-seg .seg.on { background: var(--accent); color: var(--bg); }
+.doc-type-seg .seg:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* a general guidance is marked by colour AND by its label (never colour alone) */
+.hit.is-gen { border-left: 3px solid var(--gen, #6b5bd2); }
+
+/* General-guidance tiles in the lower references panel: the PSG tile's layout and controls,
+   with a different marker colour (and the words "General guidance") */
+.refcard.gencard { border-left: 3px solid var(--gen, #6b5bd2); }
+.refcard.gencard.unused, .refcard.unused { opacity: .65; }
+.refn.gen { background: var(--gen, #6b5bd2); }
+
+
+/* =========================================================================================
+   PILL-OT 8 SKIN (owner-approved mockup, 2026-10-17). Placed last: it restyles components
+   defined above through the same tokens; layout and behaviour rules above are unchanged.
+   ========================================================================================= */
+body { font-family: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.topbar { background: var(--panel); border-bottom: 1px solid var(--border); padding: 10px 20px; }
+.brand { font-size: 21px; letter-spacing: -.02em; }
+.subtitle { font-size: var(--fs-lg); }
+.icon-btn, .refs-toggle {
+  border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-weight: 500; min-height: 38px;
+}
+.icon-btn:hover, .refs-toggle:hover { border-color: var(--input-border); background: var(--bg); }
+.icon-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.icon-btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
+:root[data-theme="dark"] .icon-btn.primary { color: #0F1513; }
+.model-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.model-caret { font-size: 10px; color: var(--muted); }
+.settings-btn { display: inline-flex; align-items: center; gap: 8px; }
+
+/* side panels are white sheets on the grey ground */
+.rail, .refs { background: var(--panel); }
+
+/* start screen */
+.welcome { margin-top: 7vh; }
+/* Phone: half the space above the greeting (owner, 2026-11-22) */
+@media (max-width: 640px) { .welcome { margin-top: 3vh; } }
+.welcome-title {
+  font-size: 32px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em;
+  margin: 0 0 10px; text-wrap: balance;
+}
+.welcome .sub { font-size: 16px; margin: 0 0 24px; max-width: 62ch; }
+.welcome .sub .psg-word { color: var(--psg); font-weight: 600; text-decoration: none; }
+.welcome .sub .psg-word:hover { text-decoration: underline; }
+.welcome .sub .gen-word { color: var(--gen); font-weight: 600; }
+.examples { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 640px) { .examples { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+/* Research examples are long: one per row, a size smaller (owner, 2026-11-21) */
+.examples.research { grid-template-columns: minmax(0, 1fr); }
+.examples.research .ex { font-size: var(--fs-md); }
+.ex {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 16px; gap: 6px; color: var(--text); font-size: var(--fs-xl);
+}
+.ex:hover { border-color: var(--accent); background: var(--surface); box-shadow: 0 4px 16px rgba(21,32,30,.06); }
+.ex-label { color: var(--psg); letter-spacing: .06em; }
+.ex-label.gen { color: var(--gen); }
+.ex-label.both { color: var(--text); }
+.welcome-disclaimer { font-size: var(--fs-sm); color: var(--muted); line-height: 1.6; margin-top: 22px; }
+
+/* conversation */
+.msg.user .bubble {
+  background: var(--user); color: #fff; border-radius: 16px 16px 4px 16px; padding: 11px 16px;
+}
+:root[data-theme="dark"] .msg.user .bubble { color: var(--text); }
+.msg.assistant .bubble { font-size: 15.5px; line-height: 1.65; }
+.markdown table { border-radius: 12px; border: 1px solid var(--border); border-collapse: separate;
+  border-spacing: 0; overflow-x: auto; background: var(--surface); max-width: 100%; }
+/* overflow was "hidden" (for the rounded corners), which cut a wide table off on a phone with
+   no way to scroll to its last column (Q1A's storage table, 8.2.0, 2026-11-04) */
+.markdown th, .markdown td { border: 0; border-bottom: 1px solid var(--border); padding: 8px 12px; }
+.markdown tr:last-child td { border-bottom: 0; }
+.markdown th { background: var(--bg); }
+.cite { color: var(--psg); background: var(--psg-soft); border-radius: 6px; padding: 3px 6px; }
+.cite:hover { background: var(--psg); color: #fff; }
+.cite.ext { color: var(--gen); background: var(--gen-soft); border: 0; }
+.cite.ext:hover { background: var(--gen); color: #fff; }
+.next-q { border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+.next-q:hover { border-color: var(--accent); }
+.add-btn { border-radius: 8px; }
+
+/* "mentioned in N" */
+.result-set.coverage { background: var(--tint); border-radius: 12px; padding: 12px 14px; }
+.cov-line { font-size: var(--fs-lg); color: var(--text); }
+.coverage .next-q { background: var(--accent); color: #fff; border-color: var(--accent); }
+:root[data-theme="dark"] .coverage .next-q { color: #0F1513; }
+
+/* input row */
+.scope-line { gap: 10px; }
+/* "Answer from" and "Guidances from" on one pill ran off a phone's right edge, and cut
+   "General guidances" in the middle column with both rails open (8.2.0, owner, 2026-11-04):
+   the bar wraps when it runs out of room */
+.scope-line { flex-wrap: wrap; row-gap: 6px; border-radius: 16px; max-width: 100%; }
+.source-seg { background: var(--track); border: 0; padding: 3px; gap: 3px; border-radius: 10px; }
+.source-seg .seg { border-radius: 8px; padding: 5px 12px; font-size: var(--fs-md); }
+.source-seg .seg + .seg { border-left: 0; }
+.source-seg .seg.on { background: var(--surface); color: var(--text);
+  box-shadow: 0 1px 2px rgba(21,32,30,.14); }
+.scope-pick { border: 1px dashed var(--input-border); border-radius: 8px; background: transparent; }
+.composer {
+  border: 1px solid var(--input-border); border-radius: 16px; background: var(--surface);
+  box-shadow: 0 6px 24px rgba(21,32,30,.06); padding: 8px 8px 8px 16px;
+}
+.composer:focus-within { border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 6px 24px rgba(21,32,30,.06); }
+.send { border-radius: 12px; padding: 12px 18px; }
+:root[data-theme="dark"] .send { color: #0F1513; }
+
+/* tiles: search results, PSG sources and general-guidance sources share one shape */
+.hit, .refcard {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+}
+.hit:hover, .refcard:hover { border-color: var(--input-border); }
+.hit.is-gen, .refcard.gencard { border-left: 1px solid var(--border); }
+.hit-top { align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 8px; }
+.hit-name { display: block; margin-top: 4px; font-size: var(--fs-lg); }
+.hit-rld { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: var(--fs-xs); color: var(--muted); }
+.doc-badge {
+  font-size: var(--fs-xs); font-weight: 600; letter-spacing: .03em; padding: 2px 8px;
+  border-radius: 999px; white-space: nowrap;
+}
+.doc-badge.psg { background: var(--psg-soft); color: var(--psg); }
+.doc-badge.gen { background: var(--gen-soft); color: var(--gen); }
+.refn { background: var(--psg); color: #fff; border-radius: 6px; }
+.refn.gen { background: var(--gen); color: #fff; }
+:root[data-theme="dark"] .refn, :root[data-theme="dark"] .refn.gen { color: #0F1513; }
+.zone-title { letter-spacing: .08em; }
+.doc-type-seg { background: var(--track); border: 0; padding: 3px; gap: 3px; border-radius: 10px; }
+.doc-type-seg .seg { border-radius: 8px; padding: 5px 4px; }
+.doc-type-seg .seg + .seg { border-left: 0; }
+.doc-type-seg .seg.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(21,32,30,.14); }
+.search-box { border-radius: 10px; }
+.welcome .sub a { color: var(--accent); }
+/* controls take the page font (browsers give buttons and fields their own) */
+button, input, textarea, select { font-family: inherit; }
+
+/* Panel headers line up across the page (owner, 2026-10-17): "Sources" sits in a row
+   with the reset control, so it takes the same padding as "Search & lists". */
+.refs > .panel-head-row { flex: 0 0 auto; padding: 14px 8px 10px 16px; }
+.refs > .panel-head-row .refs-head { margin: 0; padding: 0; font-size: var(--fs-lg); }
+.rail-head { font-size: var(--fs-lg); }
+/* The two halves of each panel read as two sections: a band of the page ground between
+   them, and each second section starts with air. */
+.rail-zone.search, .refs .rail-zone.refs-zone { border-bottom: 8px solid var(--bg); }
+.rail-zone.lists, .rail-zone.extrefs { padding-top: 8px; }
+/* One text style for both empty notes */
+.extrefs-note { font-size: var(--fs-md); color: var(--muted); line-height: 1.5; margin: 0 0 10px; }
+
+/* Phone: Search and Lists as two tabs in one sheet (8.0.1). Stacked, whichever came second
+   sat under 50 result tiles. Desktop keeps both panels, split — the tabs never show there. */
+.rail-tabs, .rail-note { display: none; }
+@media (max-width: 759px) {
+  .rail-tabs { display: flex; flex: 0 0 auto; margin: 2px 16px 10px; }
+  .rail-tabs .seg { padding: 7px 6px; font-size: var(--fs-sm); }
+  .rail.tab-search .rail-zone.lists, .rail.tab-lists .rail-zone.search { display: none; }
+  /* Sources: PSGs OR general guidances, the same way. */
+  .refs .rail-tabs { margin: 0 0 10px; }
+  .refs.tab-psg .rail-zone.extrefs, .refs.tab-gen .rail-zone.refs-zone { display: none; }
+  .refs.open .rail-zone .zone-title { visibility: hidden; }
+  .refs.open .rail-zone .zone-head { padding-top: 0; padding-bottom: 2px; min-height: 0; }
+  .refs.open .rail-zone.refs-zone, .refs.open .rail-zone.extrefs { border-bottom: none; padding-top: 0; }
+  /* The tab already names the section; its caret header would only repeat it. */
+  .rail.open .rail-zone .zone-title { visibility: hidden; }
+  .rail.open .rail-zone .zone-head { padding-top: 0; padding-bottom: 2px; min-height: 0; }
+  .rail.open .rail-zone.search, .rail.open .rail-zone.lists { border-bottom: none; padding-top: 0; }
+  .rail-note {
+    display: block; flex: 0 0 auto; margin: -4px 16px 8px; padding: 6px 10px;
+    border-radius: 8px; background: var(--tint, var(--panel)); color: var(--text);
+    font-size: var(--fs-sm);
+  }
+  /* on a phone the chips take their own line */
+  .scope-line .issuer-row { margin-left: 0; flex-basis: 100%; }
+}
+
+/* ---- what Pill-ot answers from: the (?) note and pill-ot.com/sources (8.0.5) ---- */
+/* The note is placed against the whole "Answer from" bar, centred above it, not against the
+   (?) button: once the bar wraps, the button can sit at the left edge and a note anchored to
+   its right ran off the screen (8.2.1, owner's phone, 2026-11-04). */
+.scope-line { position: relative; }
+.inc-wrap { position: static; display: inline-flex; }
+.inc-q {
+  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--input-border);
+  background: var(--surface); color: var(--muted); font-size: var(--fs-sm); font-weight: 600;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0;
+}
+.inc-q:hover, .inc-q[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+.inc-q:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.inc-pop {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 30;
+  width: min(330px, calc(100vw - 32px)); background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 14px;
+  box-shadow: 0 8px 26px rgba(21,32,30,.16); font-size: var(--fs-md); line-height: 1.45;
+  text-align: left;
+}
+.inc-pop p { margin: 6px 0 0; }
+.inc-head { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+.inc-minor { color: var(--muted); font-size: var(--fs-sm); }
+.inc-pop a { color: var(--accent); }
+
+.src-page { height: 100%; overflow-y: auto; background: var(--bg); color: var(--text); }
+.src-inner {
+  max-width: var(--maxw); margin: 0 auto;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 18px; line-height: 1.5; font-size: var(--fs-xl);
+}
+.src-inner h1 { font-size: var(--fs-hero); margin: 0; text-wrap: balance; }
+.src-inner h2 { font-size: var(--fs-2xl); margin: 0 0 6px; display: flex; align-items: baseline; gap: 8px; }
+.src-inner h3 { font-size: var(--fs-lg); margin: 18px 0 6px; color: var(--muted); }
+.src-inner section { background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-md); padding: 16px 18px; }
+.src-inner section p { margin: 0 0 6px; }
+.src-inner a { color: var(--accent); }
+.src-back { font-size: var(--fs-md); text-decoration: none; }
+.src-note { color: var(--muted); font-size: var(--fs-md); }
+.src-count { font-size: var(--fs-md); color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.src-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.src-tools input {
+  flex: 1 1 220px; min-width: 0; border: 1px solid var(--input-border); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--text); padding: 7px 10px; font: inherit; font-size: var(--fs-md);
+}
+.src-tools input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.src-sort { display: inline-flex; background: var(--track); border-radius: 10px; padding: 3px; gap: 3px; }
+.src-sort button { border: 0; background: transparent; color: var(--muted); border-radius: 8px; padding: 5px 12px; font: inherit; font-size: var(--fs-md); cursor: pointer; }
+.src-sort button.on { background: var(--surface); color: var(--text); font-weight: 600; }
+.src-list { margin: 4px 0 0; padding-left: 1.6em; display: flex; flex-direction: column; gap: 8px; font-size: var(--fs-md); }
+.src-list li { padding-left: 2px; }
+.src-list li::marker { color: var(--faint); font-variant-numeric: tabular-nums; }
+.src-list a { text-decoration: none; }
+.src-list a:hover { text-decoration: underline; }
+.src-meta { display: block; color: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.src-list.minor { list-style: disc; }
+
+/* =========================================================================================
+   SHARED HEADER (owner, 2026-11-10): the same in Pill-ot Knows and Pill-ot Stats. Brand
+   "Pill-ot" + the product word in teal; the product switch at the far right, after a thin
+   divider, apart from the chat commands. Placed last so it wins over the 8.0 skin above.
+   ========================================================================================= */
+.topbar { padding: 9px 16px; border-bottom: 1px solid var(--divider); background: var(--panel); }
+.brand { font-weight: 700; font-size: var(--fs-2xl); letter-spacing: -.2px; color: var(--text); }
+.brand-product { color: var(--accent); }
+.subtitle { font-size: var(--fs-md); color: var(--muted); }
+.switch-divider { width: 1px; height: 20px; background: var(--border); flex: 0 0 auto; }
+/* The same box as the other header buttons (it carries .icon-btn); only the colours differ. */
+.topbar .icon-btn.stats-btn {
+  display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; white-space: nowrap;
+  font-size: var(--fs-sm); font-weight: 600; text-decoration: none;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent);
+}
+.topbar .icon-btn.stats-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* Dark: the teal is light, so white text on it would be faint; as .primary does there. */
+:root[data-theme="dark"] .topbar .icon-btn.stats-btn:hover { color: #0F1513; }
+.switch-short { display: none; }
+/* Narrow layouts are a grid (brand row, then tabs and commands): the switch takes the right
+   end of the brand row, so the second row keeps Lists, the commands and Sources. */
+@media (max-width: 759px) {
+  .topbar { grid-template-areas: "brand brand switch" "left actions right"; }
+  .switch-divider { display: none; }
+  .topbar .icon-btn.stats-btn { grid-area: switch; justify-self: end; height: 30px; min-height: 30px; }
+}
+@media (max-width: 640px) {
+  .switch-long { display: none; }
+  .switch-short { display: inline; }
+}
+
+/* =========================================================================================
+   RESEARCH MODE (8.7.0, RESEARCH_MODE_PLAN.md). The switch sits with Answer from and
+   Guidances from (R2). In an answer, a block quote is a MARKED block (R16): Reasoning applied to
+   the user's case, or Beyond the guidances; it must never read like the cited guidance text.
+   ========================================================================================= */
+.research-switch {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: 4px;
+  border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+  border-radius: 999px; padding: 2px 10px; font: inherit; font-size: var(--fs-sm); font-weight: 600; cursor: pointer;
+}
+.research-switch i { width: 22px; height: 12px; border-radius: 6px; background: var(--border); position: relative; display: inline-block; }
+.research-switch i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 8px; height: 8px; border-radius: 50%; background: var(--panel); transition: left .15s; }
+.research-switch.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.research-switch.on i { background: var(--accent); }
+.research-switch.on i::after { left: 12px; }
+.research-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.research-switch .beta { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; margin-left: 2px; opacity: .85; }
+.research-note { margin: 4px 2px 0; font-size: var(--fs-xs); color: var(--muted); max-width: 70ch; }
+.markdown blockquote {
+  margin: 8px 0; padding: 6px 12px; border-left: 3px solid var(--accent);
+  background: var(--accent-soft); border-radius: 0 var(--r-sm) var(--r-sm) 0; color: var(--text);
+}
+.markdown blockquote p { margin: 4px 0; }
+.markdown blockquote.beyond { border-left-color: var(--amber, #9A4A0A); background: var(--amber-soft, #FBEFE3); }
+:root[data-theme="dark"] .markdown blockquote.beyond { background: #3A2716; border-left-color: #E3A36A; }
+
+/* ---- item 4 (owner's tester review, 2026-11-20): the question box and the offer box ---- */
+.askbox { border: 1.5px solid var(--ask-border); background: var(--ask-soft); border-radius: 12px;
+  padding: 10px 12px; margin: 12px 0 4px; display: flex; flex-direction: column; gap: 8px; }
+.askbox-head { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ask);
+  font-size: var(--fs-md); }
+.ask-mark { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+  border-radius: 50%; background: var(--ask); color: var(--panel); font-size: 12px; font-weight: 700; flex: none; }
+.ask-q { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ask-for { font-size: var(--fs-sm); color: var(--muted); }
+.ask-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ask-chip { border: 1px dashed var(--ask-border); background: var(--panel); color: var(--ask);
+  border-radius: 999px; padding: 4px 11px; font-size: var(--fs-sm); cursor: pointer; text-align: left; }
+.ask-chip.on { border-style: solid; background: var(--ask-soft); font-weight: 600; }
+.ask-field { width: 100%; border: 1px solid var(--input-border); border-radius: 8px; padding: 7px 9px;
+  font: inherit; font-size: var(--fs-md); background: var(--panel); color: var(--text); }
+.ask-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.choice.primary { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.choice.primary:hover { background: var(--accent); filter: brightness(1.08); }
+.choice:disabled { opacity: .5; cursor: not-allowed; }
+.ask-edit { border: 0; background: none; color: var(--accent); text-decoration: underline;
+  font-size: var(--fs-sm); cursor: pointer; padding: 4px 2px; }
+.ask-chip:focus-visible, .ask-edit:focus-visible, .ask-field:focus-visible
+  { outline: 2px solid var(--accent); outline-offset: 2px; }
+.offerbox { border: 1.5px solid var(--accent); background: var(--accent-soft); border-radius: 12px;
+  padding: 10px 12px; margin: 12px 0 4px; display: flex; flex-direction: column; gap: 6px; }
+.offer-head { font-weight: 600; color: var(--accent); font-size: var(--fs-md); }
+.offer-why { font-size: var(--fs-md); color: var(--text); }
+@media (max-width: 700px) { .ask-field { font-size: 16px; } }
+
+/* =========================================================================================
+   8.18.1 — UX review (owner, 2026-11-28, X1-X13): one box with its options inside, History and
+   ⋯ in the header, trust in one line, Research progress, Sources as tabs, wide tables.
+   ========================================================================================= */
+/* header: History, New chat, ⋯ */
+.hist-wrap { position: relative; display: inline-flex; }
+.hist-btn { display: inline-flex; align-items: center; gap: 6px; }
+.hist-n { font-size: var(--fs-xs); font-weight: 600; background: var(--accent-soft); color: var(--accent);
+  border-radius: var(--r-pill); padding: 0 6px; }
+.more-btn { font-size: var(--fs-lg); line-height: 1; padding: 4px 10px; }
+.hist-pop, .more-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; width: min(340px, calc(100vw - 24px));
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md);
+  box-shadow: 0 10px 30px rgba(0,0,0,.14); padding: 8px; text-align: left;
+}
+.menu-head { display: block; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted); margin: 6px 6px 6px; }
+.menu-sub { display: block; font-size: var(--fs-xs); font-weight: 400; color: var(--muted); }
+.option-sub { font-weight: 400; color: var(--muted); }
+.more-menu .setting { padding: 2px 4px 8px; border-bottom: 1px solid var(--border); }
+.menu-items { display: flex; flex-direction: column; padding-top: 4px; }
+.menu-items > button, .menu-items > a {
+  text-align: left; border: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-md);
+  padding: 7px 8px; border-radius: var(--r-sm); cursor: pointer; text-decoration: none;
+}
+.menu-items > button:hover:not(:disabled), .menu-items > a:hover { background: var(--accent-soft); }
+.menu-items > button:disabled { opacity: .45; cursor: default; }
+/* the other Pill-ot tool: a card in the brand colours, not a menu line (owner, 2026-11-28) */
+.menu-tools { border-top: 1px solid var(--border); margin-top: 6px; padding: 4px 2px 2px; }
+.tool-card { display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: var(--text);
+  border: 1.5px solid var(--accent); background: var(--accent-soft); border-radius: var(--r-md);
+  padding: 10px 12px; margin: 0 4px 4px; }
+.tool-card:hover { background: var(--accent); color: #fff; }
+:root[data-theme="dark"] .tool-card:hover { color: #0F1513; }
+.tool-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tool-card-name { font-size: var(--fs-lg); font-weight: 700; }
+.tool-card-name b { color: var(--accent); }
+.tool-card:hover .tool-card-name b { color: inherit; }
+.tool-card-sub { font-size: var(--fs-sm); color: var(--muted); line-height: 1.4; }
+.tool-card:hover .tool-card-sub { color: inherit; opacity: .9; }
+.hist-list { list-style: none; margin: 0; padding: 0; max-height: 50vh; overflow-y: auto; }
+.hist-list li { display: flex; align-items: center; gap: 4px; border-radius: var(--r-sm); }
+.hist-list li.on { background: var(--accent-soft); }
+.hist-open { flex: 1; min-width: 0; display: flex; justify-content: space-between; gap: 8px; text-align: left;
+  border: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-md); padding: 7px 8px;
+  border-radius: var(--r-sm); cursor: pointer; }
+.hist-open:hover:not(:disabled) { background: var(--panel); }
+.hist-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hist-time { flex: none; color: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.hist-del { flex: none; border: 0; background: none; color: var(--muted); font-size: 16px; cursor: pointer;
+  padding: 2px 6px; border-radius: var(--r-sm); }
+.hist-del:hover { color: var(--text); background: var(--panel); }
+.hist-empty, .hist-note { font-size: var(--fs-sm); color: var(--muted); margin: 4px 8px 6px; line-height: 1.45; }
+.hist-clear { border: 0; background: none; color: var(--accent); font: inherit; font-size: var(--fs-sm);
+  text-decoration: underline; cursor: pointer; margin: 0 8px 4px; padding: 0; }
+@media (max-width: 640px) {
+  /* History and New chat keep their words on a phone: there are three controls now, not six */
+  .topbar .actions > .icon-btn.primary, .topbar .hist-wrap > .icon-btn { width: auto; padding: 0 10px; height: 34px; }
+  .topbar .hist-wrap { position: static; }
+  .topbar .hist-pop, .topbar .more-menu { top: 100%; left: 12px; right: 12px; width: auto; }
+}
+
+/* the question box: text on top, its tools on one row under it */
+.composer { flex-direction: column; align-items: stretch; gap: 2px; padding: 8px 8px 8px 12px; }
+.composer textarea { min-height: 40px; padding: 7px 4px; }
+.composer-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.tools-sp { flex: 1 1 auto; }
+.composer .attach { align-self: center; padding: 6px 8px; }
+.composer .send { align-self: center; padding: 8px 18px; font-size: var(--fs-lg); }
+.tool-chip {
+  display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); background: var(--panel);
+  color: var(--muted); border-radius: var(--r-pill); padding: 5px 12px; font: inherit; font-size: var(--fs-sm);
+  font-weight: 600; cursor: pointer; white-space: nowrap; max-width: 100%;
+}
+.tool-chip:hover:not(:disabled) { border-color: var(--accent); color: var(--text); }
+.tool-chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.tool-chip:disabled { opacity: .45; cursor: default; }
+.tool-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tool-chip .caret { font-size: 10px; }
+.src-chip-wrap { position: relative; display: inline-flex; min-width: 0; }
+.src-menu {
+  position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 40; width: min(320px, calc(100vw - 32px));
+  max-height: 62vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-md); box-shadow: 0 10px 30px rgba(0,0,0,.16); padding: 6px; text-align: left;
+}
+.src-row { display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; border: 0;
+  background: none; color: var(--text); font: inherit; font-size: var(--fs-md); padding: 6px 8px;
+  border-radius: var(--r-sm); cursor: pointer; }
+.src-row:hover { background: var(--accent-soft); }
+.src-row.on { font-weight: 600; }
+.src-tick { flex: none; width: 14px; color: var(--accent); }
+.src-issuers { display: flex; gap: 6px; padding: 0 8px 6px; }
+.src-menu-note { margin: 0 8px 6px; font-size: var(--fs-md); }
+.src-foot { display: block; border-top: 1px solid var(--border); margin-top: 6px; padding: 8px 8px 4px;
+  font-size: var(--fs-sm); color: var(--accent); text-decoration: none; }
+.src-foot:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .src-chip-wrap { position: static; }
+  .composer { position: relative; }
+  .src-menu { left: 0; right: 0; width: auto; }
+  .composer .send { padding: 8px 14px; }
+}
+
+/* start screen: the document card, and trust in the footer */
+.ex-label.doc { color: var(--accent); }
+.ex.ex-doc { border-style: dashed; }
+.footer-links .trust { color: var(--muted); }
+@media (max-width: 640px) { .footer-links .trust { flex-basis: 100%; } }
+
+/* X7: Research's checklist while it runs; a box that has been acted on */
+.point-check { margin-top: 8px; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+  background: var(--surface); max-width: 560px; }
+.point-check-head { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-sm);
+  font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.point-time { font-variant-numeric: tabular-nums; font-weight: 400; }
+.point-check ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.point-check li { display: flex; gap: 8px; align-items: flex-start; font-size: var(--fs-md); }
+.point-check li.done { color: var(--muted); }
+.pc-mark { flex: none; width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center;
+  justify-content: center; font-size: 11px; font-weight: 700; margin-top: 2px;
+  border: 2px solid var(--accent); color: var(--panel); }
+.point-check li.done .pc-mark { background: var(--accent); }
+.point-check li.running .pc-mark { border-right-color: transparent; animation: pc-spin 1s linear infinite; }
+@keyframes pc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .point-check li.running .pc-mark { animation: none; } }
+.askbox.past { padding: 6px 10px; border-style: dashed; background: transparent; }
+.askbox.past .askbox-head { color: var(--muted); font-weight: 500; }
+.askbox.past .ask-mark { background: var(--muted); }
+.ask-actions .choice.primary { padding: 8px 18px; font-weight: 600; opacity: 1; }
+.answer-actions { position: absolute; bottom: 0; left: 0; display: flex; gap: 14px; align-items: center; }
+.answer-actions .copy { position: static; }
+
+/* X9: Sources as two tabs at every width; read-but-not-cited folded */
+.refs .rail-tabs.refs-tabs { display: flex; flex: 0 0 auto; margin: 0 12px 10px; }
+.refs .rail-tabs.refs-tabs .seg { padding: 6px 6px; font-size: var(--fs-sm); }
+.refs.tab-psg .rail-zone.extrefs, .refs.tab-gen .rail-zone.refs-zone { display: none; }
+.refs .rail-zone .zone-head { display: none; }
+.refs .split-handle { display: none; }
+.refs .rail-zone.extrefs, .refs .rail-zone.refs-zone { flex: 1 1 auto !important; border-bottom: none; padding-top: 0; }
+.also-read { margin: 4px 0 10px; }
+.also-read > summary { cursor: pointer; font-size: var(--fs-sm); color: var(--muted); padding: 4px 2px 8px; }
+.also-read > summary:hover { color: var(--text); }
+@media (max-width: 759px) { .refs .rail-tabs.refs-tabs { margin: 0 0 10px; } }
+
+/* X10: a table can open across the whole window */
+.table-wrap { position: relative; margin: 10px 0; }
+.table-expand { display: block; margin: 0 0 4px auto; border: 1px solid var(--border); background: var(--panel);
+  color: var(--muted); border-radius: var(--r-pill); padding: 2px 10px; font: inherit; font-size: var(--fs-xs);
+  cursor: pointer; }
+.table-expand:hover { color: var(--accent); border-color: var(--accent); }
+.table-wrap .markdown table, .table-scroll table { margin: 0; }
+.table-overlay { position: fixed; inset: 0; z-index: 120; background: var(--bg); overflow: auto;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px))
+    16px max(16px, env(safe-area-inset-left, 0px)); }
+.table-close { position: sticky; top: 0; float: right; z-index: 1; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); border-radius: var(--r-pill); padding: 5px 14px; font: inherit;
+  font-size: var(--fs-sm); cursor: pointer; }
+.table-overlay-body { clear: both; padding-top: 8px; }
+.table-overlay-body table { display: table; width: 100%; font-size: var(--fs-md); }
+
+/* 8.20.0 (owner 2026-11-30): "Check a document" opens a chooser: your own file, or a fictional example */
+.doc-pick { margin: 12px auto 0; max-width: var(--maxw); background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 10px; text-align: left; }
+.doc-pick-own { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; padding: 10px 12px;
+  border: 1px dashed var(--accent); border-radius: 10px; background: var(--accent-soft); color: var(--text);
+  cursor: pointer; font: inherit; }
+.doc-pick-own span, .doc-pick-desc { color: var(--muted); font-size: var(--fs-sm); }
+.doc-pick-head { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.doc-pick-ex { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between;
+  padding: 10px 12px; border: 1px solid var(--faint-border); border-radius: 10px; }
+.doc-pick-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 260px; }
+.doc-pick-tag { display: inline-block; font-size: var(--fs-xs); font-weight: 600; color: var(--danger);
+  border: 1px solid currentColor; border-radius: 999px; padding: 0 7px; margin-left: 4px; }
+.doc-pick-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: var(--fs-sm); }
+.doc-pick-actions a { color: var(--accent); }
+.doc-pick-actions button { font: inherit; font-weight: 600; color: #fff; background: var(--accent); border: 0;
+  border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.doc-pick-actions button:disabled, .doc-pick-own:disabled { opacity: .5; cursor: default; }
+.doc-pick-note { margin: 0; font-size: var(--fs-xs); color: var(--muted); }
+.doc-chip-note a { color: var(--accent); }
+.doc-pick-text .doc-pick-tag { align-self: flex-start; margin-left: 0; }
+.doc-chip-note .doc-pick-tag { margin-right: 6px; }

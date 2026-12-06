@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.env
+*.key
+key.txt
+secrets/
+webapp/backend/stats.json
+webapp/backend/_build.json
+.claude/settings.local.json
